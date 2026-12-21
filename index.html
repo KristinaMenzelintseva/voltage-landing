@@ -140,8 +140,6 @@ html.mo .chips:hover .chip.on::after{animation-play-state:paused}
 /* hero: cursor light, parallax, live packets */
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(520px circle at var(--hx,50%) var(--hy,50%),#1147ff2e,transparent 65%);opacity:0;transition:opacity .6s;pointer-events:none}
 .hero.lit::before{opacity:1}
-.grid i{transition:background .4s}
-.grid i.near{background:#6c98ff66}
 html.mo .pipe>.bolt,html.mo .pipe>.rec{transition:transform 1.4s cubic-bezier(.22,.61,.36,1)}
 html.mo .pipe>.bolt{transform:translate(calc(var(--px,0) * -6px),calc(var(--py,0) * -4px))}
 html.mo .pipe>.rec{transform:translate(calc(var(--px,0) * 6px),calc(var(--py,0) * 4px))}
@@ -399,7 +397,7 @@ html.mo .shead.in h2 .w>span{translate:none}
 #features{position:relative;isolation:isolate}
 #features::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(720px circle at var(--mx,70%) var(--my,20%),#ffffff26,transparent 62%);opacity:.6;transition:opacity .8s}
 #features.spot::before{opacity:1}
-#features::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;background-image:linear-gradient(#ffffff0f 1px,transparent 1px),linear-gradient(90deg,#ffffff0f 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(900px circle at var(--mx,70%) var(--my,20%),#000,transparent 70%);mask-image:radial-gradient(900px circle at var(--mx,70%) var(--my,20%),#000,transparent 70%)}
+#features::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;background-image:linear-gradient(#ffffff0f 1px,transparent 1px),linear-gradient(90deg,#ffffff0f 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(900px circle at 70% 20%,#000,transparent 70%);mask-image:radial-gradient(900px circle at 70% 20%,#000,transparent 70%)}
 .run{position:relative;box-shadow:0 40px 80px -40px #0008}
 .run::before{content:"";position:absolute;inset:-1px;border:1px solid #6c98ff;opacity:0;pointer-events:none}
 html.mo .run.in::before{animation:runRing 1.6s var(--ease) .4s}
@@ -1078,16 +1076,14 @@ html.mo .livepill{animation:pillIn .8s var(--ease) 1.2s backwards}
   // hero pointer: cursor light, nearest grid line, layered parallax
   const hero = $('.hero');
   if (MO && window.self === window.top && matchMedia('(pointer:fine)').matches) {
-    const gi = $$('.grid i'); let raf = 0, ev;
+    let raf = 0, ev;
     const upd = () => {
       raf = 0; const r = hero.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
       hero.style.setProperty('--hx', (x * 100).toFixed(2) + '%'); hero.style.setProperty('--hy', (y * 100).toFixed(2) + '%');
       hero.style.setProperty('--px', ((x - .5) * 2).toFixed(3)); hero.style.setProperty('--py', ((y - .5) * 2).toFixed(3));
-      let best = null, bd = 1e9; gi.forEach(i => { const b = i.getBoundingClientRect(), d = Math.abs(b.left - ev.clientX); if (d < bd) { bd = d; best = i; } });
-      gi.forEach(i => i.classList.toggle('near', i === best));
     };
     hero.addEventListener('pointermove', e => { ev = e; hero.classList.add('lit'); if (!raf) raf = requestAnimationFrame(upd); });
-    hero.addEventListener('pointerleave', () => { hero.classList.remove('lit'); hero.style.setProperty('--px', 0); hero.style.setProperty('--py', 0); gi.forEach(i => i.classList.remove('near')); });
+    hero.addEventListener('pointerleave', () => { hero.classList.remove('lit'); hero.style.setProperty('--px', 0); hero.style.setProperty('--py', 0); });
   }
 
   // 1:1 design is 1920 wide: scale between 1100 and 1920
