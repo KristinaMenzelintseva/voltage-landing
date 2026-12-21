@@ -39,7 +39,8 @@ img{display:block}
 .ulink:hover img{translate:4px 0}
 
 /* ===== header ===== */
-.hdr{position:sticky;top:0;z-index:50;height:64px;background:var(--hdr);--bg:var(--hdr);border-bottom:1px solid var(--w07);display:flex;align-items:center;padding:0 64px}
+.hdr{position:sticky;top:0;z-index:50;height:64px;isolation:isolate;display:flex;align-items:center;padding:0 64px}
+.hdr::before{content:"";position:absolute;inset:0 -100vmax;background:var(--hdr);border-bottom:1px solid var(--w07);z-index:-1}
 .hdr .logo{width:128px;height:21px;flex:none}
 .nav1{display:flex;gap:28px;align-items:center;margin-left:32px;height:40px}
 .nav2{display:flex;gap:28px;align-items:center;margin-left:auto}
@@ -299,7 +300,8 @@ html.mo [data-r]{opacity:0;translate:0 28px;filter:blur(8px);transition:opacity 
 html.mo [data-r=fade]{translate:none}
 html.mo [data-r].in{opacity:1;translate:none;filter:none}
 html.mo .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
-html.mo .w>span{display:inline-block;animation:wordUp 1.1s var(--ease) backwards;animation-delay:calc(.15s + var(--i) * .07s)}
+html.mo .w>span{display:inline-block}
+html.mo .hrow .w>span{animation:wordUp 1.1s var(--ease) backwards;animation-delay:calc(.15s + var(--i) * .07s)}
 html.mo .hside>*{animation:fadeUp .9s var(--ease) backwards}
 html.mo .hside>:nth-child(1){animation-delay:.5s}
 html.mo .hside>:nth-child(2){animation-delay:.62s}
@@ -327,14 +329,92 @@ html.mo .ix:nth-of-type(3n+1){animation-delay:.8s}
 @keyframes blink{50%{opacity:.25}}
 html.mo .stp{opacity:0;translate:-8px 0;transition:opacity .5s var(--ease),translate .5s var(--ease);transition-delay:calc(var(--k) * .12s)}
 html.mo .stp.in{opacity:1;translate:none}
+
+/* nav: dropdowns, inactive items, scroll-spy */
+.dd{position:relative;height:40px;display:flex;align-items:center}
+.dd .menu{position:absolute;top:40px;left:-14px;min-width:260px;padding:8px;background:#0b0e14;border:1px solid var(--line);display:flex;flex-direction:column;opacity:0;translate:0 -6px;pointer-events:none;transition:opacity .3s var(--ease),translate .4s var(--ease)}
+.dd .menu::before{content:"";position:absolute;left:0;right:0;top:-13px;height:13px}
+.dd:hover .menu,.dd:focus-within .menu{opacity:1;translate:none;pointer-events:auto}
+.dd.shut .menu{opacity:0;translate:0 -6px;pointer-events:none}
+.dd:hover>.nl{color:var(--fg)}
+.dd:hover>.nl img{rotate:180deg}
+.menu a{display:flex;flex-direction:column;gap:2px;padding:10px 12px;font:500 15px/20px var(--sans);color:var(--muted);white-space:nowrap;transition:background .25s,color .25s}
+.menu a small{font:400 12px/16px var(--sans);color:var(--muted2)}
+.menu a:hover{background:#ffffff0d;color:var(--fg)}
+.nl.act{color:var(--fg)}
+.nl{position:relative}
+.dd>.nl::after{content:"";position:absolute;left:0;right:16px;bottom:-11px;height:2px;background:var(--blue);scale:0 1;transform-origin:left;transition:scale .5s var(--ease)}
+.dd>.nl.act::after{scale:1}
+span.nl{cursor:default}
+span.nl:hover{color:var(--muted)}
+span.nl:hover img{rotate:none}
+span.ulink{cursor:default}
+span.ulink::after{display:none}
+span.ulink:hover img,span.btn:hover img{translate:none}
+span.btn{cursor:default}
+span.btn.pri::before{display:none}
+span.btn.out:hover{border-color:var(--line)}
+.fcol span,.fbot .links span{font:500 18px/28px var(--sans);letter-spacing:-.09px;color:var(--muted);white-space:nowrap;cursor:default}
+.ind{cursor:default}
+.ind.flash::before,.cell.flash{animation:flashRow 1.6s var(--ease)}
+.cell.flash{background:#fff}
+@keyframes flashRow{0%,40%{opacity:1;background-color:#1147ff33}100%{}}
+
+/* section headers: line draws, words rise */
+.shead{position:relative}
+html.mo .shead{border-top-color:transparent}
+html.mo .shead::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--lc,var(--line));scale:0 1;transform-origin:left;transition:scale 1.6s var(--ease)}
+html.mo .shead.in::before{scale:1}
+#assets .shead{--lc:var(--linel)}
+#features .shead{--lc:#fff}
+html.mo .shead h2 .w>span{translate:0 105%;transition:translate 1.1s var(--ease);transition-delay:calc(.2s + var(--i) * .06s)}
+html.mo .shead.in h2 .w>span{translate:none}
+
+/* 05 features: spotlight, live run, drawn grid */
+#features{position:relative;isolation:isolate}
+#features::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(720px circle at var(--mx,70%) var(--my,20%),#ffffff26,transparent 62%);opacity:.6;transition:opacity .8s}
+#features.spot::before{opacity:1}
+#features::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;background-image:linear-gradient(#ffffff0f 1px,transparent 1px),linear-gradient(90deg,#ffffff0f 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(900px circle at var(--mx,70%) var(--my,20%),#000,transparent 70%);mask-image:radial-gradient(900px circle at var(--mx,70%) var(--my,20%),#000,transparent 70%)}
+.run{position:relative;box-shadow:0 40px 80px -40px #0008}
+.run::before{content:"";position:absolute;inset:-1px;border:1px solid #6c98ff;opacity:0;pointer-events:none}
+html.mo .run.in::before{animation:runRing 1.6s var(--ease) .4s}
+@keyframes runRing{0%{opacity:1;inset:-1px}100%{opacity:0;inset:-14px}}
+.run .bar .lbl:last-child span{display:inline-block;min-width:9ch;text-align:right}
+.pay .pb{position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--bluel);scale:0 1;transform-origin:left;pointer-events:none}
+html.mo .run.vis .pay.on .pb{animation:pbar 6.5s linear forwards}
+html.mo .run.vis:hover .pay.on .pb{animation-play-state:paused}
+@keyframes pbar{to{scale:1 1}}
+html.mo .pay{opacity:0;translate:-14px 0;transition:opacity .6s var(--ease),translate .6s var(--ease);transition-delay:calc(.2s + var(--k) * .08s)}
+html.mo .run.in .pay{opacity:1;translate:none}
+.pay.on em{animation:amt .9s var(--ease)}
+@keyframes amt{0%{text-shadow:0 0 0 transparent}30%{text-shadow:0 0 14px #6c98ffcc}}
+html.mo .stp{transition-delay:calc(.15s + var(--k) * .3s)}
+html.mo .stp b{display:inline-grid;place-items:center;width:18px;height:18px;margin:-1px}
+html.mo .stp.in b{animation:stepPing .7s var(--ease) backwards;animation-delay:calc(.15s + var(--k) * .3s)}
+@keyframes stepPing{0%{background:#1147ff;color:#fff;scale:1.5}100%{background:transparent;scale:1}}
+.det{position:relative}
+.det .dp{position:absolute;left:0;right:0;top:-3px;height:3px;background:var(--bluel);scale:0 1;transform-origin:left;pointer-events:none}
+html.mo .det.run .dp{animation:dprog 1.5s cubic-bezier(.45,.05,.3,1) forwards}
+@keyframes dprog{0%{scale:0 1;opacity:1}85%{scale:1 1;opacity:1}100%{scale:1 1;opacity:0}}
+.stt.wait{color:var(--muted)}
+.stt.wait::after{content:"";display:inline-block;width:6px;height:6px;margin-left:10px;background:var(--bluel);vertical-align:middle;animation:blink .6s steps(2) infinite}
+.stt.done{animation:okFlash .9s var(--ease)}
+@keyframes okFlash{0%{text-shadow:0 0 18px #6c98ff;letter-spacing:.4px}100%{text-shadow:none}}
+html.mo .feat{border-top-color:transparent}
+.feat::after{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:#fff}
+html.mo .feat::after{scale:0 1;transform-origin:left;transition:scale 1.3s var(--ease) calc(var(--d,0s) + .15s)}
+html.mo .feat.in::after{scale:1}
+html.mo .feat .lbl{opacity:0;transition:opacity .6s var(--ease) calc(var(--d,0s) + .5s),translate .5s var(--ease)}
+html.mo .feat.in .lbl{opacity:1}
 html:not(.mo) .amb{display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ===== responsive (<1100px: flow layout) ===== */
 @media (max-width:1099px){
+  .dd{height:auto}
   body{width:auto}
   .hdr{padding:0 20px;height:56px}
-  .nav1,.nav2>a:not(.btn),.nav2 .div{display:none}
+  .nav1,.nav2>.nl,.nav2 .div{display:none}
   .hdr .btn{height:36px;font-size:14px;padding:0 14px}
   .hero{height:auto;padding:48px 20px 56px;display:flex;flex-direction:column;gap:40px}
   .hero>*{position:relative;left:auto!important;top:auto!important}
@@ -414,20 +494,26 @@ html:not(.mo) .amb{display:none}
 </head>
 <body>
 
-<header class="hdr bleed">
+<header class="hdr">
   <a href="#top" class="logo" aria-label="Voltage home"><img src="a/logo.svg" alt="Voltage" width="128" height="21"></a>
   <nav class="nav1" aria-label="Primary">
-    <a class="nl" href="#product">Product <img src="a/chev.svg" alt="" width="8" height="4"></a>
-    <a class="nl" href="#features">Credit</a>
-    <a class="nl" href="#solutions">Solutions <img src="a/chev.svg" alt="" width="8" height="4"></a>
-    <a class="nl" href="#assets">Resources <img src="a/chev.svg" alt="" width="8" height="4"></a>
+    <div class="dd" data-spy="product assets features">
+      <a class="nl" href="#product">Product <img src="a/chev.svg" alt="" width="8" height="4"></a>
+      <div class="menu"><a href="#product">Overview<small>Designed for modern business</small></a><a href="#assets">Assets &amp; networks<small>BTC, USDT, USDC, USD</small></a><a href="#features">Features<small>Real-time payments</small></a></div>
+    </div>
+    <span class="nl">Credit</span>
+    <div class="dd" data-spy="solutions">
+      <a class="nl" href="#solutions">Solutions <img src="a/chev.svg" alt="" width="8" height="4"></a>
+      <div class="menu"><a href="#solutions" data-ind="0">Financial exchanges</a><a href="#solutions" data-ind="1">iGaming</a><a href="#solutions" data-ind="2">Digital wallets</a><a href="#solutions" data-ind="3">Neo-banks</a><a href="#solutions" data-ind="4">Payment service providers</a></div>
+    </div>
+    <span class="nl">Resources <img src="a/chev.svg" alt="" width="8" height="4"></span>
   </nav>
   <nav class="nav2" aria-label="Secondary">
-    <a class="nl" href="#assets">Pricing</a>
-    <a class="nl" href="#features">Developers ↗</a>
-    <a class="nl" href="#footer">Support</a>
+    <span class="nl">Pricing</span>
+    <span class="nl">Developers ↗</span>
+    <span class="nl">Support</span>
     <i class="div"></i>
-    <a class="nl" href="#start">Log In</a>
+    <span class="nl">Log In</span>
     <a class="btn pri" href="#start">Contact Sales</a>
   </nav>
 </header>
@@ -716,7 +802,7 @@ html:not(.mo) .amb{display:none}
     <div class="tags"><span class="tag"><i></i>SOC 2 Type II</span><span class="tag"><i></i>NMLS</span></div>
     <div class="links">
       <a class="ulink" href="#product">The Product <img src="a/arrow-ink.svg" alt="" width="16" height="16"></a>
-      <a class="ulink" href="#start">Pricing <img src="a/arrow-ink.svg" alt="" width="16" height="16"></a>
+      <span class="ulink">Pricing <img src="a/arrow-ink.svg" alt="" width="16" height="16"></span>
     </div>
   </div>
 </section>
@@ -728,11 +814,11 @@ html:not(.mo) .amb{display:none}
     <div class="sttl"><h2>Serving the financial <br>platforms of the future</h2></div>
   </div>
   <div class="inds">
-    <a class="ind" href="#start" data-r><div class="nm"><span>Financial exchanges</span></div><div class="tg"><span>Compliance</span><span>Easy Lightning integration</span><span>Fee mitigation</span><span>Stablecoins</span></div><img class="ar" src="a/arrow-ne.svg" alt="" width="20" height="20"></a>
-    <a class="ind" href="#start" data-r><div class="nm"><span>iGaming</span></div><div class="tg"><span>Global reach</span><span>Easy Lightning integration</span><span>Fee mitigation</span><span>Stablecoins</span></div><img class="ar" src="a/arrow-ne.svg" alt="" width="20" height="20"></a>
-    <a class="ind" href="#start" data-r><div class="nm"><span>Digital wallets</span></div><div class="tg"><span>Fee mitigation</span><span>Easy Lightning integration</span></div><img class="ar" src="a/arrow-ne.svg" alt="" width="20" height="20"></a>
-    <a class="ind" href="#start" data-r><div class="nm"><span>Neo-banks</span></div><div class="tg"><span>Compliance</span><span>Fee mitigation</span><span>Instant settlement</span></div><img class="ar" src="a/arrow-ne.svg" alt="" width="20" height="20"></a>
-    <a class="ind" href="#start" data-r><div class="nm"><span>Payment service providers</span></div><div class="tg"><span>Instant settlement</span><span>Easy Lightning integration</span><span>Stablecoins</span></div><img class="ar" src="a/arrow-ne.svg" alt="" width="20" height="20"></a>
+    <div class="ind" data-r><div class="nm"><span>Financial exchanges</span></div><div class="tg"><span>Compliance</span><span>Easy Lightning integration</span><span>Fee mitigation</span><span>Stablecoins</span></div><img class="ar" src="a/arrow-ne.svg" alt="" width="20" height="20"></div>
+    <div class="ind" data-r><div class="nm"><span>iGaming</span></div><div class="tg"><span>Global reach</span><span>Easy Lightning integration</span><span>Fee mitigation</span><span>Stablecoins</span></div><img class="ar" src="a/arrow-ne.svg" alt="" width="20" height="20"></div>
+    <div class="ind" data-r><div class="nm"><span>Digital wallets</span></div><div class="tg"><span>Fee mitigation</span><span>Easy Lightning integration</span></div><img class="ar" src="a/arrow-ne.svg" alt="" width="20" height="20"></div>
+    <div class="ind" data-r><div class="nm"><span>Neo-banks</span></div><div class="tg"><span>Compliance</span><span>Fee mitigation</span><span>Instant settlement</span></div><img class="ar" src="a/arrow-ne.svg" alt="" width="20" height="20"></div>
+    <div class="ind" data-r><div class="nm"><span>Payment service providers</span></div><div class="tg"><span>Instant settlement</span><span>Easy Lightning integration</span><span>Stablecoins</span></div><img class="ar" src="a/arrow-ne.svg" alt="" width="20" height="20"></div>
   </div>
 </section>
 
@@ -754,21 +840,21 @@ html:not(.mo) .amb{display:none}
     <div class="cols">
       <div class="col" id="wallet">
         <p class="lbl">Wallet activity · Sep 28, 2026 · UTC</p>
-        <button class="pay" data-i="0"><div class="mt"><small>14:32 · Lightning</small><span>Merchant settlement</span></div><em class="pos">+ 245,000 sats</em></button>
-        <button class="pay on" data-i="1"><div class="mt"><small>14:18 · Lightning</small><span>Supplier payment</span></div><em>- 84,012 sats</em></button>
-        <button class="pay" data-i="2"><div class="mt"><small>14:18 · Lightning</small><span>Customer invoice</span></div><em class="pos">+ 84,000 sats</em></button>
-        <button class="pay" data-i="3"><div class="mt"><small>12:07 · Lightning</small><span>Weekly settlement</span></div><em class="pos">+ 362,000 sats</em></button>
-        <button class="pay" data-i="4"><div class="mt"><small>11:24 · On-chain</small><span>Treasury transfer</span></div><em>- 150,012 sats</em></button>
+        <button class="pay" data-i="0"><div class="mt"><small>14:32 · Lightning</small><span>Merchant settlement</span></div><em class="pos">+ 245,000 sats</em><i class="pb"></i></button>
+        <button class="pay on" data-i="1"><div class="mt"><small>14:18 · Lightning</small><span>Supplier payment</span></div><em>- 84,012 sats</em><i class="pb"></i></button>
+        <button class="pay" data-i="2"><div class="mt"><small>14:18 · Lightning</small><span>Customer invoice</span></div><em class="pos">+ 84,000 sats</em><i class="pb"></i></button>
+        <button class="pay" data-i="3"><div class="mt"><small>12:07 · Lightning</small><span>Weekly settlement</span></div><em class="pos">+ 362,000 sats</em><i class="pb"></i></button>
+        <button class="pay" data-i="4"><div class="mt"><small>11:24 · On-chain</small><span>Treasury transfer</span></div><em>- 150,012 sats</em><i class="pb"></i></button>
       </div>
       <div class="col mid" id="hist">
         <p class="lbl">Payment history · Latest first · Times in UTC</p>
-        <div class="stp" style="--k:0"><b>1</b><span>Captured</span><i>14:18:01.000</i></div>
-        <div class="stp" style="--k:1"><b>2</b><span>Sent</span><i>14:18:00.450</i></div>
-        <div class="stp" style="--k:2"><b>3</b><span>Approved</span><i>14:18:00.100</i></div>
-        <div class="stp" style="--k:3"><b>4</b><span>Initiated</span><i>14:18:00.000</i></div>
+        <div class="stp" style="--k:3"><b>1</b><span>Captured</span><i>14:18:01.000</i></div>
+        <div class="stp" style="--k:2"><b>2</b><span>Sent</span><i>14:18:00.450</i></div>
+        <div class="stp" style="--k:1"><b>3</b><span>Approved</span><i>14:18:00.100</i></div>
+        <div class="stp" style="--k:0"><b>4</b><span>Initiated</span><i>14:18:00.000</i></div>
         <p class="note">Completed payments · Amounts include paid fees</p>
       </div>
-      <div class="col det" id="det">
+      <div class="col det" id="det"><i class="dp"></i>
         <p class="lbl swap" id="dT">Supplier payment · Payment details</p>
         <p class="stt swap" id="dS">Completed</p>
         <p class="txt swap" id="dX">Total sent 84,000 sats. Total debited 84,012 sats. Wallet: Bitcoin operations. Type: Lightning.</p>
@@ -786,7 +872,7 @@ html:not(.mo) .amb{display:none}
     <div class="feat r2" data-r style="--d:.16s"><p class="lbl">07</p><p>Send and receive BTC, USDT, and USDC</p></div>
     <div class="feat r2" data-r style="--d:.24s"><p class="lbl">08</p><p>Easy and intuitive engineering integration</p></div>
   </div>
-  <a class="ulink" href="#start" data-r>Developers <img src="a/arrow-dev.svg" alt="" width="16" height="16"></a>
+  <span class="ulink" data-r>Developers <img src="a/arrow-dev.svg" alt="" width="16" height="16"></span>
 </section>
 
 <!-- 06 CTA — Start -->
@@ -796,9 +882,9 @@ html:not(.mo) .amb{display:none}
   <div class="ctarow" data-r>
     <p>Every payment rail is stuck in the past. Voltage is how you move into the future—instant, global, unstoppable.</p>
     <div class="ctaact">
-      <a class="btn pri" href="#top">Get Started Now <img src="a/arrow-cta.svg" alt="" width="18" height="18"></a>
-      <a class="btn out" href="#top">Contact Sales</a>
-      <a class="ulink" href="#assets">See pricing <img src="a/arrow-cta2.svg" alt="" width="18" height="18"></a>
+      <span class="btn pri">Get Started Now <img src="a/arrow-cta.svg" alt="" width="18" height="18"></span>
+      <span class="btn out">Contact Sales</span>
+      <span class="ulink">See pricing <img src="a/arrow-cta2.svg" alt="" width="18" height="18"></span>
     </div>
   </div>
 </section>
@@ -813,10 +899,10 @@ html:not(.mo) .amb{display:none}
       <div class="tags"><span class="tag"><i></i>SOC 2 Type II</span><span class="tag"><i></i>NMLS</span></div>
     </div>
     <div class="fcols">
-      <div class="fcol" data-r style="--d:0s"><p class="lbl">Industries</p><a href="#solutions">iGaming</a><a href="#solutions">Exchanges</a><a href="#solutions">Payment service providers</a><a href="#solutions">Neo-banks</a><a href="#solutions">Digital Wallets</a></div>
-      <div class="fcol" data-r style="--d:.08s"><p class="lbl">Use cases</p><a href="#assets">Simplified Lightning</a><a href="#assets">Compliance</a><a href="#assets">Fee mitigation</a><a href="#assets">Instant settlement</a><a href="#assets">USD settlement</a><a href="#assets">Stablecoins</a><a href="#assets">Global reach</a></div>
-      <div class="fcol" data-r style="--d:.16s"><p class="lbl">Company</p><a href="#product">Product</a><a href="#top">About Us</a><a href="#top">Blog</a><a href="#top">Webinars</a><a href="#top">Support</a><a href="#top">Licensing</a><a href="#top">Brand Guide</a></div>
-      <div class="fcol" data-r style="--d:.24s"><p class="lbl">Developers</p><a href="#features">Documentation</a><a href="#features" style="font-family:var(--geist);font-weight:400">Status</a><a href="#features" style="font-family:var(--geist);font-weight:400">llms.txt</a></div>
+      <div class="fcol" data-r style="--d:0s"><p class="lbl">Industries</p><a href="#solutions" data-ind="1">iGaming</a><a href="#solutions" data-ind="0">Exchanges</a><a href="#solutions" data-ind="4">Payment service providers</a><a href="#solutions" data-ind="3">Neo-banks</a><a href="#solutions" data-ind="2">Digital Wallets</a></div>
+      <div class="fcol" data-r style="--d:.08s"><p class="lbl">Use cases</p><a href="#assets" data-cell="0">Simplified Lightning</a><a href="#assets" data-cell="1">Compliance</a><a href="#assets" data-cell="2">Fee mitigation</a><a href="#assets" data-cell="3">Instant settlement</a><a href="#assets" data-cell="4">USD settlement</a><a href="#assets" data-cell="5">Stablecoins</a><a href="#assets" data-cell="6">Global reach</a></div>
+      <div class="fcol" data-r style="--d:.16s"><p class="lbl">Company</p><a href="#product">Product</a><span>About Us</span><span>Blog</span><span>Webinars</span><span>Support</span><span>Licensing</span><span>Brand Guide</span></div>
+      <div class="fcol" data-r style="--d:.24s"><p class="lbl">Developers</p><span>Documentation</span><span style="font-family:var(--geist);font-weight:400">Status</span><span style="font-family:var(--geist);font-weight:400">llms.txt</span></div>
     </div>
   </div>
   <div class="fbot">
@@ -825,7 +911,7 @@ html:not(.mo) .amb{display:none}
       <small>Design concept for a portfolio, not affiliated with or endorsed by Voltage.</small>
       <small>Voltage Credit, LLC | NMLS ID: 2676234 | CA License #60DBO-206268. California loans are made or arranged pursuant to a California Financing Law License.</small>
     </div>
-    <div class="links"><a href="#top">Privacy Policy</a><a href="#top">Terms of Service</a><a href="#top">Cookie settings</a><a href="#top">LinkedIn</a><a href="#top">X</a><a href="#top">YouTube</a><a href="#top">GitHub</a></div>
+    <div class="links"><span>Privacy Policy</span><span>Terms of Service</span><span>Cookie settings</span><span>LinkedIn</span><span>X</span><span>YouTube</span><span>GitHub</span></div>
   </div>
 </footer>
 
@@ -860,7 +946,7 @@ html:not(.mo) .amb{display:none}
   fit(); addEventListener('resize', fit);
 
   // smooth scroll + anchors
-  const lenis = (MO && window.Lenis) ? new Lenis({lerp: .08, smoothWheel: true, autoRaf: true}) : null;
+  const lenis = window.Lenis ? new Lenis({lerp: .075, wheelMultiplier: .9, smoothWheel: true, autoRaf: true}) : null;
   window.__lenis = lenis;
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
     const id = a.getAttribute('href'), el = id === '#top' ? document.body : $(id);
@@ -868,8 +954,44 @@ html:not(.mo) .amb{display:none}
     e.preventDefault();
     const z = parseFloat(document.body.style.zoom) || 1;
     const top = id === '#top' ? 0 : (el.getBoundingClientRect().top + scrollY) - 64 * z + 1;
-    lenis ? lenis.scrollTo(top, {duration: 1.2, easing: t => 1 - Math.pow(1 - t, 3)}) : scrollTo({top, behavior: MO ? 'smooth' : 'auto'});
+    lenis ? lenis.scrollTo(top, {duration: 1.4, easing: t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2}) : scrollTo({top, behavior: 'smooth'});
+    a.blur();
+    const dd = a.closest('.dd');
+    if (dd) { dd.classList.add('shut'); dd.addEventListener('pointerleave', () => dd.classList.remove('shut'), {once: true}); }
+    // pointing at a specific row / cell: flash it once we arrive
+    const tgt = a.dataset.ind != null ? $$('.ind')[+a.dataset.ind] : a.dataset.cell != null ? $$('.cell')[+a.dataset.cell] : null;
+    if (tgt) setTimeout(() => { tgt.classList.remove('flash'); void tgt.offsetWidth; tgt.classList.add('flash'); }, 1250);
   }));
+
+  // scroll-spy for the header
+  const spy = $$('.dd[data-spy]');
+  const secs = ['product','assets','solutions','features'].map(id => $('#' + id));
+  const onScroll = () => {
+    const z = parseFloat(document.body.style.zoom) || 1, mid = innerHeight * .4;
+    let cur = '';
+    secs.forEach(s => { const r = s.getBoundingClientRect(); if (r.top * (z === 1 ? 1 : 1) <= mid && r.bottom >= mid) cur = s.id; });
+    spy.forEach(d => d.querySelector('.nl').classList.toggle('act', d.dataset.spy.split(' ').includes(cur)));
+  };
+  lenis ? lenis.on('scroll', onScroll) : addEventListener('scroll', onScroll, {passive: true});
+  onScroll();
+
+  // split section titles into words (rise in when the header is revealed)
+  if (MO) $$('.shead h2').forEach(h => {
+    let n = 0;
+    h.innerHTML = [...h.childNodes].map(nd => nd.nodeType === 3
+      ? nd.textContent.split(/(\s+)/).map(t => t.trim() ? `<span class="w"><span style="--i:${n++}">${t}</span></span>` : t).join('')
+      : nd.outerHTML).join('');
+  });
+
+  // features: spotlight follows the cursor
+  const feat = $('#features');
+  feat.addEventListener('pointermove', e => {
+    const r = feat.getBoundingClientRect();
+    feat.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(2) + '%');
+    feat.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(2) + '%');
+    feat.classList.add('spot');
+  });
+  feat.addEventListener('pointerleave', () => feat.classList.remove('spot'));
 
   // reveal
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
@@ -952,25 +1074,44 @@ html:not(.mo) .amb{display:none}
     {n:'Weekly settlement', t:'12:07', type:'Lightning', x:'Total received 362,000 sats. Batch of 1,284 payments. Wallet: Bitcoin operations. Type: Lightning.', f:'0 sats', st:['Settled','Received','Confirmed','Invoice created']},
     {n:'Treasury transfer', t:'11:24', type:'On-chain', x:'Total sent 150,000 sats. Total debited 150,012 sats. Wallet: Bitcoin operations. Type: On-chain.', f:'12 sats', st:['Confirmed','Broadcast','Approved','Initiated']}
   ];
-  const pays = $$('#wallet .pay'), steps = $$('#hist .stp'), sw = $$('#det .swap');
+  const pays = $$('#wallet .pay'), steps = $$('#hist .stp'), sw = $$('#det .swap'), run = $('#run'), det = $('#det'), dS = $('#dS');
+  pays.forEach((p, k) => p.style.setProperty('--k', k));
+  let cur = 1, done;
   const show = i => {
-    const d = D[i];
-    pays.forEach((p, k) => p.classList.toggle('on', k === i));
+    const d = D[i]; cur = i;
+    pays.forEach(p => p.classList.remove('on')); void run.offsetWidth; pays[i].classList.add('on');
     sw.forEach(s => s.classList.add('out'));
     steps.forEach(s => s.classList.remove('in'));
+    det.classList.remove('run'); clearTimeout(done);
     setTimeout(() => {
       $('#dT').textContent = d.n + ' · Payment details';
       $('#dX').textContent = d.x;
       $('#dFv').textContent = d.f;
       const ms = ['01.000','00.450','00.100','00.000'];
       steps.forEach((s, k) => { s.querySelector('span').textContent = d.st[k]; s.querySelector('i').textContent = `${d.t}:${ms[k]}`; });
+      if (MO) { dS.textContent = 'Processing'; dS.classList.add('wait'); dS.classList.remove('done'); }
       sw.forEach(s => s.classList.remove('out'));
+      void det.offsetWidth; det.classList.add('run');
       requestAnimationFrame(() => steps.forEach(s => s.classList.add('in')));
+      done = setTimeout(() => { dS.textContent = 'Completed'; dS.classList.remove('wait'); dS.classList.add('done'); }, MO ? 1500 : 0);
     }, MO ? 220 : 0);
   };
-  pays.forEach(p => p.addEventListener('click', () => show(+p.dataset.i)));
-  const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { steps.forEach(s => s.classList.add('in')); rio.disconnect(); } }), {threshold: .3});
-  rio.observe($('#run'));
+  pays.forEach(p => {
+    p.addEventListener('click', () => show(+p.dataset.i));
+    p.querySelector('.pb').addEventListener('animationend', () => show((cur + 1) % pays.length));
+  });
+  // balance ticks up when the panel first shows
+  const countBal = () => {
+    const el = $('#bal'), to = 1284500, t0 = performance.now();
+    const f = now => { const q = Math.min(1, (now - t0) / 1600), e = 1 - Math.pow(1 - q, 4); el.textContent = Math.round(to * e).toLocaleString('en-US'); if (q < 1) requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+  };
+  let first = true;
+  const rio = new IntersectionObserver(es => es.forEach(e => {
+    run.classList.toggle('vis', e.isIntersecting);
+    if (e.isIntersecting && first) { first = false; if (MO) { countBal(); setTimeout(() => show(cur), 500); } else steps.forEach(s => s.classList.add('in')); }
+  }), {threshold: .3});
+  rio.observe(run);
 })();
 </script>
 </body>
