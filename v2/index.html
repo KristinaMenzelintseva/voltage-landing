@@ -135,34 +135,32 @@ a:hover .roll .c,.roll.go .c{transform:translateY(-1.25em)}
 .hero .glyph{left:1869px;top:1162px;font:500 16px/18px var(--sans)}
 
 /* ---------- industries (pinned scene) ---------- */
-.ind{height:1800px;background:var(--bg2)}
-.pin{position:sticky;top:0;height:900px;overflow:hidden}
+.ind{height:2000px;background:var(--bg2)}
+.pin{position:sticky;top:0;height:1000px;overflow:hidden}
 .ind .tag{left:421px;top:118px}
 .ind h2{position:absolute;left:418px;top:160px;width:720px;font:500 52px/54px var(--tight);letter-spacing:-2px}
 .icount{position:absolute;right:418px;top:178px;font:400 14px/16px var(--mono);color:#ffffff66;letter-spacing:.04em}
 .icount b{font-weight:400;color:#fff}
-.ilist{position:absolute;left:378px;top:300px;width:466px;height:540px}
-.it{position:relative;display:block;width:100%;height:270px;padding:36px 40px 0 40px;text-align:left;border:0;background:none;color:#fff;font:inherit;cursor:pointer;transition:background-color .6s ease}
+.ilist{position:absolute;left:378px;top:300px;width:466px;height:660px}
+.it{position:relative;display:block;width:100%;height:330px;padding:44px 40px 0 40px;text-align:left;border:0;background:none;color:#fff;font:inherit;cursor:pointer;transition:background-color .6s ease}
 .it+.it{border-top:1px solid #ffffff1a}
 .it>*{transition:opacity .6s ease}
-.it:not(.on)>*:not(.pr){opacity:.38}
-.it:not(.on):hover>*:not(.pr){opacity:.7}
+.it:not(.on)>*{opacity:.38}
+.it:not(.on):hover>*{opacity:.7}
 .it.on{background:#ffffff06}
 .it .num{position:static;display:inline-flex}
-.it .st{position:absolute;right:40px;top:36px;font:400 12px/14px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#ffffff80}
-.it h3{margin-top:28px;font:500 32px/31px var(--tight);letter-spacing:-1px}
-.it p{margin-top:40px;width:380px;font:400 14px/16px var(--tight);color:#ffffff99;letter-spacing:-.28px}
-.it .pr{position:absolute;left:40px;right:40px;bottom:16px;height:1px;background:#ffffff1f}
-.it .pr i{position:absolute;inset:0;background:#8E64FF;transform:scaleX(var(--p,0));transform-origin:left}
-.stage2{position:absolute;left:845px;top:300px;width:697px;height:540px;overflow:hidden}
+.it .st{position:absolute;right:40px;top:44px;font:400 12px/14px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#ffffff80}
+.it h3{margin-top:36px;font:500 36px/35px var(--tight);letter-spacing:-1.2px}
+.it p{margin-top:72px;width:380px;font:400 14px/16px var(--tight);color:#ffffff99;letter-spacing:-.28px}
+.stage2{position:absolute;left:845px;top:300px;width:697px;height:660px;overflow:hidden}
 .stage2 .dots{position:absolute;inset:0;background:url(a/dots.png) 0 0/217px 217px;opacity:.5}
 .scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s linear .5s}
 .scene.on{opacity:1;visibility:visible;transition:opacity .5s ease .15s}
-#as1{position:absolute;left:122px;top:30px;width:454px;height:454px}
+#as1{position:absolute;left:121px;top:90px;width:454px;height:454px;transform:scale(1.22)}
 #as1 .ill{position:absolute;left:0;top:0;width:454px;height:454px}
 #as1 [id="Ellipse 1"]{display:none}
 #as1 .glow{position:absolute;left:-121px;top:-91px;width:696px;height:696px;opacity:.85}
-#as2{position:absolute;left:156px;top:92px;width:386px;height:340px;overflow:visible}
+#as2{position:absolute;left:155px;top:150px;width:386px;height:340px;overflow:visible;transform:scale(1.25)}
 #as2 .ill{position:absolute;left:0;top:0;width:386px;height:340px}
 #as2 .glow{position:absolute;left:-154px;top:64px;width:696px;height:696px}
 .cap{position:absolute;left:24px;bottom:20px;height:14px;font:400 12px/14px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#ffffff99}
@@ -363,7 +361,6 @@ svg.fl{position:absolute;overflow:visible;pointer-events:none}
   .it .st{right:0;top:24px}
   .it h3{margin-top:18px;font-size:28px;line-height:28px}
   .it p{margin-top:14px;width:auto}
-  .it .pr{left:0;right:0;bottom:16px}
   .it.on{background:none}
   .sol h2,.feat h2,.ast h2{width:auto;font-size:40px;line-height:40px;letter-spacing:-2px;margin-top:22px}
   .tag{display:inline-flex}
@@ -474,26 +471,24 @@ svg.fl{position:absolute;overflow:visible;pointer-events:none}
 <!-- INDUSTRIES -->
 <section class="ind" id="industries">
   <div class="pin" id="pin">
-    <i class="abs vl" style="left:377px;top:0;height:900px"></i>
-    <i class="abs vl" style="left:1541px;top:0;height:900px"></i>
+    <i class="abs vl" style="left:377px;top:0;height:1000px"></i>
+    <i class="abs vl" style="left:1541px;top:0;height:1000px"></i>
     <span class="tag" data-f>Industries</span>
     <h2 data-l><span class="ln"><span>Designed for the challenges</span></span><span class="ln" style="--k:1"><span>of <span class="grad">modern business</span></span></span></h2>
     <p class="icount" data-f><b id="icur">01</b> / 02</p>
-    <i class="hl wide dx" style="left:260px;top:300px;width:1400px"></i>
-    <i class="hl wide dx" style="left:260px;top:840px;width:1400px"></i>
-    <i class="abs vl dy t" style="left:844px;top:300px;height:540px"></i>
+    <i class="hl wide" style="left:260px;top:300px;width:1400px"></i>
+    <i class="hl wide" style="left:260px;top:960px;width:1400px"></i>
+    <i class="abs vl dy t" style="left:844px;top:300px;height:660px"></i>
     <div class="ilist" id="ilist">
       <button class="it on" data-i="0" type="button">
         <span class="num"><img src="a/label-line.svg" alt=""><b>01</b></span><span class="st">Today</span>
         <h3>When Payments Hold<br>Your Business Back</h3>
         <p>Many businesses hit a wall: fees eat margins, chargebacks slow momentum, and payment rails limit who they can serve.</p>
-        <i class="pr"><i></i></i>
       </button>
       <button class="it" data-i="1" type="button">
         <span class="num"><img src="a/label-line.svg" alt=""><b>02</b></span><span class="st">With Voltage</span>
         <h3>Move Money<br>Without Limits</h3>
         <p>Many businesses hit a wall: fees eat margins, chargebacks slow momentum, and payment rails limit who they can serve.</p>
-        <i class="pr"><i></i></i>
       </button>
     </div>
     <div class="stage2" id="stage2">
@@ -924,17 +919,15 @@ svg.fl{position:absolute;overflow:visible;pointer-events:none}
     const el = scenes[i].querySelector('.asm');
     if (window.rebuild) rebuild(el);
   };
-  const travel = () => (ind.offsetHeight - 900) * Z();
+  const travel = () => (ind.offsetHeight - 1000) * Z();
   const stackFx = () => {
     if (innerWidth < 1100) return;
     const r = ind.getBoundingClientRect(), t = travel();
     const p = Math.max(0, Math.min(1, -r.top / t));
-    its[0].style.setProperty('--p', Math.min(1, p * 2).toFixed(3));
-    its[1].style.setProperty('--p', Math.max(0, p * 2 - 1).toFixed(3));
     if (r.top < innerHeight * .6 && r.bottom > 0) setScene(p < .5 ? 0 : 1);
   };
   its.forEach((t, k) => t.addEventListener('click', () => {
-    if (innerWidth < 1100) { setScene(k); its.forEach((x, j) => x.style.setProperty('--p', j === k ? 1 : 0)); return; }
+    if (innerWidth < 1100) { setScene(k); return; }
     const y = ind.getBoundingClientRect().top + scrollY + travel() * (k ? .62 : 0) + 2;
     lenis ? lenis.scrollTo(y, { duration: 1.2 }) : scrollTo({ top: y, behavior: 'smooth' });
   }));
