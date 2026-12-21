@@ -321,6 +321,14 @@ svg.fl{position:absolute;overflow:visible;pointer-events:none}
 .a-draw{stroke-dasharray:1}
 .mo .asm:not(.built) .a-draw{stroke-dashoffset:1}
 .mo .asm.armed .a-pop{transition-timing-function:ease,cubic-bezier(.34,1.56,.64,1),ease}
+.mo .asm.scrub [class*="a-"]{transition:none!important}
+/* industries: interactive illustrations */
+.stage2::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(320px circle at var(--sx,50%) var(--sy,50%),#A98BFF26,transparent 70%);opacity:0;transition:opacity .5s ease;mix-blend-mode:screen;z-index:4}
+.stage2.lit::after{opacity:1}
+.stage2.onhot{cursor:pointer}
+.ill [id]{transition:filter .4s ease}
+.ill .hot{filter:brightness(1.55) saturate(1.15)}
+.ill .hot.bad{filter:brightness(1.45)}
 
 /* solutions: active number box fills */
 .row .num b{transition:background-color .5s ease,color .5s ease}
@@ -1035,8 +1043,38 @@ svg.fl{position:absolute;overflow:visible;pointer-events:none}
     requestAnimationFrame(() => requestAnimationFrame(() => { el.classList.add('armed', 'built'); setTimeout(r, RM ? 0 : 2300); }));
   };
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); if (cur < 0) setScene(0, true); else rebuild(scenes[cur].querySelector('.asm')); } }, { threshold: .25 }).observe($('#stage2'));
-  requestAnimationFrame(() => requestAnimationFrame(() => { $$('.asm').forEach(el => { el.classList.add('armed'); if (!el.closest('.scene')) aio.observe(el); }); }));
+  requestAnimationFrame(() => requestAnimationFrame(() => { $$('.asm').forEach(el => { el.classList.add('armed'); if (!el.closest('.scene') && !(el.id === 'as3' && !RM)) aio.observe(el); }); }));
   const ready = el => built.get(el) || Promise.resolve();
+
+  // solutions platform: assembles with the scroll (scrubbed, reversible)
+  const plat3 = $('#as3');
+  if (plat3) plat3._p = RM ? 1 : 0;
+  if (!RM && plat3) {
+    plat3.classList.add('scrub', 'built');
+    const items = [...plat3.querySelectorAll('[class*="a-"]')].filter(e => e.tagName !== 'g').map(e => ({ e, c: e.classList, t: parseFloat(e.style.getPropertyValue('--t')) || 0 }));
+    const T = 2400, cl = v => Math.max(0, Math.min(1, v));
+    let fired = false;
+    const scrub = () => {
+      const r = plat3.getBoundingClientRect(), vh = innerHeight;
+      const p = cl((vh * .95 - r.top) / (vh * .62));
+      plat3._p = p;
+      items.forEach(({ e, c, t }) => {
+        const s0 = t / T * .72, l = cl((p - s0) / .28), k = 1 - Math.pow(1 - l, 3);
+        if (c.contains('a-draw')) { e.style.strokeDashoffset = 1 - k; return; }
+        let tf = '';
+        if (c.contains('a-far')) tf = `translateY(${-70 * (1 - k)}px)`;
+        else if (c.contains('a-drop')) tf = `translateY(${-38 * (1 - k)}px)`;
+        else if (c.contains('a-rise')) tf = `translateY(${30 * (1 - k)}px)`;
+        else if (c.contains('a-pop')) tf = `scale(${.6 + .4 * k})`;
+        else if (c.contains('a-grow')) tf = `scaleY(${k})`;
+        else if (c.contains('a-growx')) tf = `scaleX(${k})`;
+        e.style.transform = tf;
+        if (!c.contains('a-grow') && !c.contains('a-growx')) e.style.opacity = l;
+      });
+      if (p >= 1 && !fired) { fired = true; plat3._done(); }
+    };
+    addEventListener('scroll', scrub, { passive: true }); addEventListener('resize', scrub); scrub();
+  }
 
   // ---------- flowing payments ----------
   const NS = 'http://www.w3.org/2000/svg';
@@ -1105,6 +1143,7 @@ svg.fl{position:absolute;overflow:visible;pointer-events:none}
     const flp = $('#flp'), NODE = [582, 973, 778, 386, 190];
     live($('.plat'), async () => {
       await ready($('#as3'));
+      if ($('#as3')._p < 1) { await wait(300); return; }
       const i = rows.findIndex(r => r.classList.contains('on')), x = NODE[i < 0 ? 4 : i];
       ring(flp, 693, 285, { r: 4, max: 3.5, dur: 800 });
       await comet(flp, `M582 300V337H${x}V398`, { dur: 1500, len: .1, w: 2 });
@@ -1119,6 +1158,55 @@ svg.fl{position:absolute;overflow:visible;pointer-events:none}
       z.addEventListener('pointerleave', () => { hoverRow = null; });
       z.addEventListener('click', () => rows[i].scrollIntoView ? (lenis ? lenis.scrollTo(rows[i], { offset: -200 * Z() }) : rows[i].scrollIntoView({ behavior: 'smooth', block: 'center' })) : 0);
     });
+
+    let burstAt = 0;
+    const hub = mk(flp, 'rect', { x: 505, y: 30, width: 154, height: 290, fill: 'transparent', style: 'pointer-events:auto;cursor:pointer' });
+    hub.addEventListener('pointerenter', () => {
+      if ($('#as3')._p < 1 || Date.now() - burstAt < 1200) return; burstAt = Date.now();
+      ring(flp, 693, 285, { r: 5, max: 5, dur: 900 });
+      NODE.forEach((x, i) => setTimeout(() => comet(flp, `M582 300V337H${x}V398`, { dur: 1000, len: .14, w: 2 }).then(() => ring(flp, x, 405, { r: 5, max: 4 })), i * 70));
+    });
+
+    // industries: hovering a part of the illustration lights it and sends a payment
+    const st2 = $('#stage2'), q2 = id => '[id="' + id + '"]';
+    let busy = false;
+    const blocked = async () => {
+      await comet(f1, 'M63 337L185 267', { dur: 650, len: .3, w: 2 });
+      ring(f1, 185.5, 267.5, { bad: true });
+      await comet(f1, 'M203 257L325 187', { dur: 700, len: .22, w: 1.6, bad: true, stop: .45, ease: 'cubic-bezier(.2,.6,.4,1)' });
+    };
+    const instant = async () => {
+      await comet(f2, 'M58 270L156 213', { dur: 420, len: .34, w: 2 });
+      ring(f2, 156, 213, { max: 4, dur: 600 });
+      await comet(f2, 'M208 183L306 126', { dur: 420, len: .34, w: 2 });
+      ring(f2, 306, 126, { max: 4.5 });
+    };
+    const HOT = [
+      { s: 0, sel: ['Cube / Business'], go: blocked },
+      { s: 0, sel: ['Wall / Chargebacks', 'Wall / Fees', 'Wall / Limits'], go: blocked, bad: true },
+      { s: 0, sel: ['Cube / Customers'], go: async () => ring(f1, 352, 172, { bad: true, max: 4 }) },
+      { s: 1, sel: ['Group 10123671'], go: instant },
+      { s: 1, sel: ['Vector_9', 'Vector_10', 'Vector_11', 'Vector_12'], go: instant },
+      { s: 1, sel: ['Group 10123670'], go: instant },
+    ].map(h => ({ ...h, els: h.sel.map(id => (h.s ? $('#as2 svg') : $('#as1 svg')).querySelector(q2(id))).filter(Boolean) }));
+    let hotNow = null;
+    const setHot = h => {
+      if (h === hotNow) return;
+      if (hotNow) hotNow.els.forEach(e => e.classList.remove('hot', 'bad'));
+      hotNow = h; st2.classList.toggle('onhot', !!h);
+      if (!h) return;
+      h.els.forEach(e => { e.classList.add('hot'); if (h.bad) e.classList.add('bad'); });
+      if (!busy) { busy = true; h.go().finally(() => setTimeout(() => busy = false, 250)); }
+    };
+    st2.addEventListener('pointermove', e => {
+      const r = st2.getBoundingClientRect();
+      st2.style.setProperty('--sx', ((e.clientX - r.left) / r.width * 100) + '%'); st2.style.setProperty('--sy', ((e.clientY - r.top) / r.height * 100) + '%');
+      st2.classList.add('lit');
+      const hit = HOT.find(h => scenes[h.s].classList.contains('on') && h.els.some(el => { const b = el.getBoundingClientRect(); return e.clientX >= b.left - 6 && e.clientX <= b.right + 6 && e.clientY >= b.top - 6 && e.clientY <= b.bottom + 6; }));
+      setHot(hit || null);
+    });
+    st2.addEventListener('pointerleave', () => { st2.classList.remove('lit'); setHot(null); });
+    st2.addEventListener('click', () => { if (busy) return; busy = true; (scenes[0].classList.contains('on') ? blocked() : instant()).finally(() => busy = false); });
 
     // CTA: payments fan out along the rays
     const flc = $('#flc'), RAYS = [[193, 128], [850, 50], [478, 233], [842, 234], [326, 533], [943, 580], [342, 675]];
