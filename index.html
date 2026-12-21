@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voltage — Global money infrastructure. Built on Bitcoin.</title>
+<meta name="description" content="Voltage makes it dead simple to scale your business using the fastest, most permissionless payments network in the entire world.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Inter+Tight:wght@400;500&family=Geist+Mono&display=swap" rel="stylesheet">
+<style>
+html.lenis,html.lenis body{height:auto}.lenis.lenis-stopped{overflow:clip}.lenis.lenis-smooth iframe{pointer-events:none}
+:root{
+  --blue:#1147ff;--bluel:#6c98ff;--ink:#0b0e14;--panel:#11151d;--hdr:#07090d;
+  --fg:#f4f5f7;--muted:#a2aab8;--muted2:#7d8797;--muted3:#566071;
+  --line:#3c424e;--linel:#dfe2e7;--w07:#ffffff12;--w14:#ffffff24;
+  --sans:"Neue Montreal","PP Neue Montreal","Inter Tight","Geist",system-ui,sans-serif;
+  --geist:"Geist",system-ui,sans-serif;
+  --mono:"Geist Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#000;overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{width:1920px;margin:0 auto;background:#000;color:var(--fg);font-family:var(--sans);font-weight:400}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block}
+.bleed{box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
+.mono{font-family:var(--mono);font-weight:400}
+.lbl{font:400 12px/16px var(--mono);letter-spacing:1px;text-transform:uppercase}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);font:400 12px/16px var(--mono);letter-spacing:.96px;text-transform:uppercase;color:var(--muted);transition:border-color .3s,color .3s}
+.tag i{width:8px;height:8px;border:1px solid var(--muted);flex:none;transition:background .3s,border-color .3s}
+.tag:hover{border-color:var(--muted);color:var(--fg)}
+.tag:hover i{background:var(--blue);border-color:var(--blue)}
+.ulink{display:inline-flex;align-items:center;gap:8px;padding-bottom:6px;border-bottom:1px solid var(--line);font:500 18px/24px var(--sans);letter-spacing:-.09px;position:relative}
+.ulink::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:currentColor;scale:0 1;transform-origin:right;transition:scale .5s var(--ease)}
+.ulink:hover::after{scale:1;transform-origin:left}
+.ulink img{transition:translate .4s var(--ease)}
+.ulink:hover img{translate:4px 0}
+
+/* ===== header ===== */
+.hdr{position:sticky;top:0;z-index:50;height:64px;background:var(--hdr);--bg:var(--hdr);border-bottom:1px solid var(--w07);display:flex;align-items:center;padding:0 64px}
+.hdr .logo{width:128px;height:21px;flex:none}
+.nav1{display:flex;gap:28px;align-items:center;margin-left:32px;height:40px}
+.nav2{display:flex;gap:28px;align-items:center;margin-left:auto}
+.nl{font:500 15px/20px var(--sans);color:var(--muted);display:inline-flex;align-items:center;gap:8px;transition:color .25s}
+.nl:hover{color:var(--fg)}
+.nl img{width:8px;height:4px;overflow:visible;transition:rotate .3s var(--ease)}
+.nl:hover img{rotate:180deg}
+.nav2 .div{width:1px;height:16px;background:var(--w14)}
+.btn{display:inline-flex;align-items:center;gap:12px;font:500 18px/24px var(--sans);padding:12px 20px;border:1px solid transparent;position:relative;overflow:hidden;isolation:isolate;transition:border-color .3s,color .3s}
+.btn.pri{background:var(--blue);color:#fff}
+.btn.pri::before{content:"";position:absolute;inset:0;background:var(--bluel);z-index:-1;translate:-101% 0;transition:translate .5s var(--ease)}
+.btn.pri:hover::before{translate:0 0}
+.btn.out{border-color:var(--line);color:var(--fg)}
+.btn.out:hover{border-color:var(--fg)}
+.btn img{transition:translate .4s var(--ease)}
+.btn:hover img{translate:4px 0}
+.hdr .btn{font-size:15px;line-height:20px;height:40px;padding:0 20px}
+
+/* ===== 01 hero ===== */
+.hero{position:relative;height:964px;--bg:#000}
+.hero>*{position:absolute}
+.grid{left:64px;top:48px;width:1792px;height:872px;pointer-events:none}
+.grid i{position:absolute;top:0;width:1px;height:872px;background:var(--w07)}
+.grid b{position:absolute;left:0;top:0;width:1792px;height:1px;background:var(--w07)}
+.hrow{left:64px;top:104px;width:1792px;display:flex;align-items:center;justify-content:space-between}
+.hrow h1{font:500 84px/82px var(--sans);letter-spacing:-2px;white-space:nowrap}
+.hrow h1 .l2{color:#ffffff99;display:block}
+.hrow h1 .l1{display:block}
+.hside{width:580px;display:flex;flex-direction:column;gap:24px;align-items:flex-start}
+.hside p{font:400 20px/28px var(--sans);color:var(--muted)}
+.hact{display:flex;gap:12px}
+.htags{display:flex;gap:8px}
+.htags .tag{height:28px}
+.pipe{left:64px;top:356px;width:1792px;height:488px}
+.pipe>*{position:absolute}
+.bolt{left:0;top:20px;width:408px;height:438px;overflow:hidden}
+.bolt img{width:409px;height:439px}
+.bolt::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 0,#6c98ff33 48%,#ffffff55 50%,#6c98ff33 52%,transparent 100%);background-size:100% 260%;background-repeat:no-repeat;mix-blend-mode:screen;opacity:0;pointer-events:none}
+html.mo .bolt::after{opacity:1;animation:scan 5.5s cubic-bezier(.45,.05,.3,1) 1.4s infinite}
+@keyframes scan{0%{background-position:0 130%}60%,100%{background-position:0 -30%}}
+.cn{background:var(--muted)}
+.lpi{left:8px;top:28px;width:168px;height:40px;background:var(--ink);font-size:11px;line-height:16px;color:var(--muted)}
+.lpi span{position:absolute;left:4px;white-space:nowrap}
+.lpi .mono{top:2px;letter-spacing:.6px}
+.lpi .s{top:20px;font-family:var(--sans)}
+.inv{left:12px;top:404px;width:384px;height:44px;background:var(--ink);border:1px solid var(--muted);display:flex;align-items:center;justify-content:center;font:400 13px/20px var(--sans);color:var(--fg);white-space:pre;overflow:hidden}
+.inv::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#1147ff55,transparent);translate:-100% 0}
+html.mo .inv::before{animation:sweep 4s ease-in-out 2s infinite}
+@keyframes sweep{0%{translate:-100% 0}50%,100%{translate:100% 0}}
+.routes{left:408px;top:0;width:908px;height:488px;overflow:visible}
+.rl{font:400 11px/16px var(--mono);letter-spacing:.6px;color:var(--muted2);white-space:nowrap;transition:color .4s}
+.rl.on{color:var(--bluel)}
+.st{display:flex;gap:8px;font:400 11px/16px var(--mono);letter-spacing:.6px;white-space:nowrap}
+.st b{font-weight:400;color:var(--muted2);transition:color .3s}
+.st span{color:var(--fg);transition:color .3s,text-shadow .3s}
+.st.hot b,.st.hot span{color:var(--bluel)}
+.st.hot span{text-shadow:0 0 12px #6c98ff88}
+#routes .sn{transition:fill .3s}
+#routes .sn.hot{fill:#6c98ff}
+.rec{left:1316px;top:0;width:476px;height:488px;background:var(--panel);border:1px solid var(--w14);overflow:hidden}
+.rec>*{position:absolute}
+.rec .t1{left:15px;top:11px;font:400 12px/16px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.rec .t2{left:15px;top:31px;font:400 11px/16px var(--sans);color:var(--muted2);white-space:nowrap}
+.rec .dv{left:-1px;top:55px;width:476px;height:1px;background:var(--w14)}
+.rec .lk{width:26px}
+.rec .nd{width:40px;height:40px;transition:filter .3s,scale .4s var(--ease)}
+.rec .nd.hot{filter:brightness(1.35) drop-shadow(0 0 10px #6c98ffaa);scale:1.06}
+.rec .ix{width:4px;height:4px}
+.rec .nt{font:400 11px/16px var(--mono);letter-spacing:.6px;color:var(--fg);width:128px;transition:color .3s}
+.rec .nt.r{text-align:right}
+.rec .nt.hot{color:var(--bluel)}
+.rec .core{left:213px;top:173px;width:48px;height:48px}
+.rec .core::after{content:"";position:absolute;inset:-1px;border:1px solid var(--bluel);opacity:0}
+.rec .core.flash::after{animation:ring 1s ease-out}
+@keyframes ring{0%{opacity:1;inset:-1px}100%{opacity:0;inset:-18px}}
+.settle{left:-1px;top:339px;width:476px;height:148px;background:var(--blue)}
+.settle>*{position:absolute}
+.settle .ac{left:0;top:0;width:476px;height:2px;background:var(--bluel);transform-origin:left}
+.settle.flash .ac{animation:acc 1.2s var(--ease)}
+@keyframes acc{0%{scale:0 1}100%{scale:1 1}}
+.settle .k{left:16px;top:16px;font:400 12px/16px var(--mono);letter-spacing:1px;text-transform:uppercase;color:#ffffffcc}
+.settle .h{left:16px;top:36px;font:500 18px/24px var(--sans);letter-spacing:-.2px;color:#fff}
+.settle .p{left:16px;top:68px;width:444px;font:400 13px/20px var(--sans);color:#ffffffe0}
+.settle .f{left:16px;top:120px;font:400 11px/16px var(--mono);letter-spacing:.6px;color:#fff}
+.flbl{left:64px;top:890px;color:var(--muted)}
+.chips{left:156px;top:876px;display:flex;gap:8px}
+.chip{display:flex;align-items:center;gap:8px;padding:12px 16px;border:1px solid var(--w14);font:400 12px/20px var(--mono);color:var(--fg);white-space:nowrap;transition:border-color .4s}
+.chip i{width:8px;height:8px;border:1px solid var(--muted);transition:background .4s,border-color .4s}
+.chip:hover{border-color:var(--muted)}
+.chip.on{border-color:var(--blue)}
+.chip.on i{background:var(--blue);border-color:var(--blue)}
+
+/* ===== section scaffolding ===== */
+.sec{padding:120px 64px;display:flex;flex-direction:column;align-items:flex-start;--bg:#000;background:var(--bg)}
+.shead{width:100%;border-top:1px solid var(--line);padding-top:20px;display:flex;align-items:flex-start}
+.shead .lab{width:448px;flex:none;color:var(--muted)}
+.shead h2{font:500 54px/56px var(--sans);letter-spacing:-2px;white-space:nowrap}
+.sttl{display:flex;flex-direction:column}
+
+/* ===== 02 pillars ===== */
+#product{gap:64px}
+#product .shead .lab{height:16px}
+.pwrap{width:100%;display:flex;flex-direction:column;gap:48px;align-items:flex-start}
+.pillars{width:100%;height:459px;border:1px solid var(--line);display:flex;overflow:hidden}
+.pil{flex:1;min-width:0;display:flex;flex-direction:column;gap:24px;padding:40px 40px 0 32px;position:relative;transition:background .5s var(--ease)}
+.pil+.pil{border-left:1px solid var(--line)}
+.pil:hover{background:#0b0e14}
+.pil .ill{width:300px;height:176px;position:relative;flex:none}
+.pil .ill>*{position:absolute;left:0;top:8px;width:260px;height:152px}
+.pil h3{font:500 40px/40px var(--sans);letter-spacing:-.36px;white-space:nowrap}
+.pil p{font:400 18px/24px var(--sans);letter-spacing:-.09px;color:var(--muted)}
+.rails i{position:absolute;left:0;height:24px;background:var(--fg);transform-origin:left;transition:scale 1.3s var(--ease),width .6s var(--ease)}
+.rails i:nth-child(1){top:24px;width:236px}
+.rails i:nth-child(2){top:64px;width:220px}
+.rails i:nth-child(3){top:104px;width:260px;background:var(--blue);overflow:hidden}
+.rails i:nth-child(3)::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#ffffff55,transparent);translate:-100% 0}
+html.mo .rails i:nth-child(3)::after{animation:sweep 3s ease-in-out 1.5s infinite}
+.pil:hover .rails i:nth-child(1){width:180px}
+.pil:hover .rails i:nth-child(2){width:150px}
+html.mo .rails i{scale:0 1}
+html.mo .in .rails i{scale:1}
+html.mo .in .rails i:nth-child(2){transition-delay:.15s}
+html.mo .in .rails i:nth-child(3){transition-delay:.3s}
+.globe img{transition:scale .8s var(--ease)}
+.pil:hover .globe img{scale:1.04}
+
+/* ===== 03 assets (light) ===== */
+#assets{--bg:#f7f8f9;gap:64px;color:var(--ink)}
+#assets .shead{border-color:var(--linel)}
+#assets .shead .lab{color:var(--muted2)}
+#assets .sttl{gap:32px}
+#assets .sttl p{width:710px;font:400 20px/28px var(--sans);letter-spacing:-.15px;color:var(--muted2)}
+.strip{width:100%;display:flex;border:1px solid var(--linel);overflow:hidden}
+.cell{flex:1;min-width:0;padding:24px;display:flex;flex-direction:column;gap:32px;align-items:flex-start;position:relative;transition:background .4s var(--ease)}
+.cell+.cell{border-left:1px solid var(--linel)}
+.cell img{width:32px;height:32px;transition:translate .5s var(--ease),scale .5s var(--ease)}
+.cell span{font:500 22px/32px var(--sans);letter-spacing:-.36px;white-space:nowrap}
+.cell::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--blue);scale:0 1;transform-origin:left;transition:scale .5s var(--ease)}
+.cell:hover{background:#fff}
+.cell:hover::after{scale:1}
+.cell:hover img{scale:1.15;translate:2px -2px}
+.stats{width:100%;display:flex;border-top:1px solid var(--linel);border-bottom:1px solid var(--linel);overflow:hidden}
+.stat{flex:1;min-width:0;padding:32px;display:flex;flex-direction:column;gap:40px;border:1px solid var(--linel);white-space:nowrap;transition:background .4s}
+.stat+.stat{border-left:0}
+.stat:hover{background:#fff}
+.stat .k{font:400 16px/16px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--blue)}
+.stat .b{display:flex;flex-direction:column;gap:12px}
+.stat .v{font:500 54px/56px var(--sans);letter-spacing:-1.6px}
+.stat .s{font:500 20px/32px var(--sans);letter-spacing:-.15px}
+.stat .m{font:400 20px/24px var(--sans);letter-spacing:-.09px;color:var(--muted2)}
+.pfoot{width:100%;display:flex;align-items:center;justify-content:space-between}
+.pfoot .tags{display:flex;gap:8px}
+.pfoot .tag{border-color:var(--linel);color:var(--muted3)}
+.pfoot .tag i{border-color:var(--muted3)}
+.pfoot .tag:hover{border-color:var(--muted3);color:var(--ink)}
+.pfoot .links{display:flex;gap:32px}
+.pfoot .ulink{border-color:var(--ink);line-height:26px;letter-spacing:-.18px}
+
+/* ===== 04 solutions ===== */
+#solutions{gap:64px}
+.inds{width:100%;border-top:1px solid var(--line)}
+.ind{display:flex;align-items:center;padding:32px 0;border-bottom:1px solid var(--line);position:relative;isolation:isolate}
+.ind::before{content:"";position:absolute;inset:0 -64px;background:linear-gradient(90deg,#1147ff22,#1147ff08 60%,transparent);z-index:-1;opacity:0;transition:opacity .5s var(--ease)}
+.ind:hover::before{opacity:1}
+.ind .nm{width:640px;height:56px;display:flex;align-items:center;flex:none}
+.ind .nm span{font:500 40px/40px var(--sans);letter-spacing:-.36px;white-space:nowrap;transition:translate .5s var(--ease)}
+.ind:hover .nm span{translate:16px 0}
+.ind .tg{flex:1;display:flex;gap:28px;align-items:center;min-width:0}
+.ind .tg span{display:flex;align-items:center;gap:10px;font:400 20px/28px var(--sans);letter-spacing:-.09px;color:var(--muted);white-space:nowrap;transition:color .4s}
+.ind .tg span::before{content:"";width:6px;height:6px;background:var(--blue);flex:none;transition:scale .4s var(--ease)}
+.ind:hover .tg span{color:var(--fg)}
+.ind:hover .tg span::before{scale:1.6}
+.ind .ar{width:20px;height:20px;transition:rotate .5s var(--ease),translate .5s var(--ease)}
+.ind:hover .ar{rotate:45deg;translate:-4px 0}
+
+/* ===== 05 features (blue) ===== */
+#features{--bg:var(--blue);gap:72px;color:#fff}
+#features .shead{border-color:#fff}
+#features .shead .lab{color:#fff}
+#features .sttl{gap:24px}
+#features .sttl p{width:679px;font:400 20px/28px var(--sans);letter-spacing:-.09px}
+.sub{display:flex;flex-direction:column;gap:16px}
+.sub h3{font:500 40px/40px var(--sans);letter-spacing:-.36px}
+.sub p{width:615px;font:400 20px/25px var(--sans);letter-spacing:-.09px}
+.run{width:100%;background:#000;color:var(--fg)}
+.run .bar{display:flex;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line);white-space:nowrap}
+.run .bar .lbl:first-child{color:var(--muted)}
+.cols{display:flex}
+.col{flex:1;min-width:0;padding:24px 20px 28px;display:flex;flex-direction:column;gap:16px;white-space:nowrap}
+.col .lbl{color:var(--muted)}
+.col.mid{border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.pay{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:12px;border-bottom:1px solid var(--line);text-align:left;width:100%;position:relative}
+.pay::before{content:"";position:absolute;left:-20px;top:-6px;bottom:0;width:2px;background:var(--blue);scale:1 0;transition:scale .4s var(--ease)}
+.pay .mt{display:flex;flex-direction:column;gap:4px}
+.pay .mt small{font:400 12px/16px var(--mono);color:var(--muted2)}
+.pay .mt span{font:400 18px/28px var(--geist);letter-spacing:-.09px;color:var(--fg);transition:translate .4s var(--ease),color .3s}
+.pay em{font:400 12px/16px var(--mono);font-style:normal;color:var(--fg)}
+.pay em.pos{color:var(--bluel)}
+.pay:hover .mt span{translate:6px 0}
+.pay.on::before{scale:1}
+.pay.on .mt span{color:#fff}
+.stp{display:flex;gap:16px;align-items:center}
+.stp b{font:400 12px/16px var(--mono);color:var(--bluel)}
+.stp span{font:400 18px/28px var(--geist);letter-spacing:-.09px}
+.stp i{font:400 12px/16px var(--mono);font-style:normal;color:var(--muted)}
+.col .note{font:400 18px/28px var(--geist);letter-spacing:-.09px;color:var(--muted2)}
+.col.det{border-top:3px solid var(--blue);white-space:normal}
+.det .stt{font:500 24px/32px var(--geist);letter-spacing:-.36px;color:var(--bluel)}
+.det .txt{width:540px;max-width:100%;font:400 18px/28px var(--geist);letter-spacing:-.09px;color:var(--muted)}
+.det .fee{display:flex;gap:8px}
+.det .fee .lbl+.lbl{color:var(--bluel)}
+.swap{transition:opacity .35s var(--ease),translate .35s var(--ease),filter .35s}
+.swap.out{opacity:0;translate:0 6px;filter:blur(4px)}
+.fgrid{width:100%;display:grid;grid-template-columns:repeat(4,430px);column-gap:24px}
+.feat{border-top:1px solid #fff;padding:24px 0 40px;display:flex;flex-direction:column;gap:14px;position:relative}
+.feat::before{content:"";position:absolute;left:0;top:-1px;height:3px;width:100%;background:#fff;scale:0 1;transform-origin:left;transition:scale .6s var(--ease)}
+.feat:hover::before{scale:1}
+.feat .lbl{transition:translate .5s var(--ease)}
+.feat:hover .lbl{translate:6px 0}
+.feat p:not(.lbl){width:380px;font:500 24px/28px var(--sans);letter-spacing:-.3px}
+.feat.r2 p:not(.lbl){line-height:32px;letter-spacing:-.36px}
+#features .ulink{border-color:#fff;line-height:26px;letter-spacing:-.18px}
+
+/* ===== 06 cta ===== */
+#start{gap:64px}
+.rail{width:240px;height:4px;background:var(--blue);transform-origin:left}
+#start h2{font:500 92px/90px var(--sans);letter-spacing:-2px;white-space:nowrap}
+#start h2 span{display:block}
+.ctarow{width:100%;display:flex;align-items:center;justify-content:space-between}
+.ctarow p{width:640px;font:400 22px/30px var(--sans);letter-spacing:-.24px;color:var(--muted)}
+.ctaact{display:flex;gap:16px;align-items:center}
+.ctaact .btn{padding:16px 24px;font-size:18px;line-height:26px;letter-spacing:-.18px;gap:10px}
+.ctaact .ulink{border-color:var(--fg);padding-left:8px;line-height:26px;letter-spacing:-.18px}
+
+/* ===== 07 footer ===== */
+footer{--bg:#000;border-top:1px solid var(--line);padding:80px 64px 40px;display:flex;flex-direction:column;gap:80px}
+.ftop{display:flex;align-items:flex-start}
+.brand{width:760px;flex:none;display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.brand .flogo{width:179.2px;height:29.4px}
+.brand p{font:400 18px/28px var(--sans);letter-spacing:-.09px;color:var(--muted)}
+.brand .tags{display:flex;gap:8px}
+.fcols{flex:1;display:flex;gap:24px;min-width:0}
+.fcol{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.fcol .lbl{color:var(--muted2);margin-bottom:6px}
+.fcol a{font:500 18px/28px var(--sans);letter-spacing:-.09px;color:var(--muted);white-space:nowrap;transition:color .25s,translate .4s var(--ease)}
+.fcol a:hover,.fbot .links a:hover{color:var(--fg)}
+.fcol a:hover{translate:4px 0}
+.fbot{border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;align-items:flex-end;white-space:nowrap}
+.legal{display:flex;flex-direction:column;gap:6px}
+.legal p{font:500 18px/28px var(--sans);letter-spacing:-.09px;color:var(--muted)}
+.legal small{font:400 12px/16px var(--sans);color:var(--muted2)}
+.fbot .links{display:flex;gap:28px;font:500 18px/28px var(--sans);letter-spacing:-.09px;color:var(--muted)}
+.fbot .links a{transition:color .25s}
+
+/* ===== motion ===== */
+html.mo [data-r]{opacity:0;translate:0 28px;filter:blur(8px);transition:opacity 1s var(--ease),translate 1s var(--ease),filter 1s var(--ease);transition-delay:var(--d,0s)}
+html.mo [data-r=fade]{translate:none}
+html.mo [data-r].in{opacity:1;translate:none;filter:none}
+html.mo .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+html.mo .w>span{display:inline-block;animation:wordUp 1.1s var(--ease) backwards;animation-delay:calc(.15s + var(--i) * .07s)}
+html.mo .hside>*{animation:fadeUp .9s var(--ease) backwards}
+html.mo .hside>:nth-child(1){animation-delay:.5s}
+html.mo .hside>:nth-child(2){animation-delay:.62s}
+html.mo .hside>:nth-child(3){animation-delay:.74s}
+html.mo .grid i{transform-origin:top;animation:growY 1.6s var(--ease) backwards;animation-delay:calc(var(--k) * .05s)}
+html.mo .grid b{transform-origin:left;animation:growX 1.8s var(--ease) backwards}
+html.mo .pipe>.bolt,html.mo .pipe>.cn,html.mo .pipe>.lpi,html.mo .pipe>.inv{animation:fadeIn 1.4s ease .6s backwards}
+html.mo .pipe>.routes{animation:wipe 1.8s cubic-bezier(.45,.05,.3,1) .8s backwards}
+html.mo .pipe>.rl,html.mo .pipe>.st{animation:fadeIn 1s ease 1.6s backwards}
+html.mo .pipe>.rec{animation:fadeUp 1.1s var(--ease) 1s backwards}
+html.mo .flbl,html.mo .chips{animation:fadeUp 1s var(--ease) 1.3s backwards}
+html.mo .hdr{animation:navIn .9s var(--ease) .1s backwards}
+html.mo .rail{scale:0 1;transition:scale 1.4s var(--ease) .1s}
+html.mo .rail.in{scale:1}
+@keyframes wordUp{from{translate:0 105%}}
+@keyframes fadeUp{from{opacity:0;translate:0 24px}}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes growY{from{scale:1 0}}
+@keyframes growX{from{scale:0 1}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 -10% 0 0)}}
+@keyframes navIn{from{opacity:0;translate:0 -100%}}
+html.mo .ix{animation:blink 1.6s steps(2) infinite}
+html.mo .ix:nth-of-type(3n){animation-delay:.4s}
+html.mo .ix:nth-of-type(3n+1){animation-delay:.8s}
+@keyframes blink{50%{opacity:.25}}
+html.mo .stp{opacity:0;translate:-8px 0;transition:opacity .5s var(--ease),translate .5s var(--ease);transition-delay:calc(var(--k) * .12s)}
+html.mo .stp.in{opacity:1;translate:none}
+html:not(.mo) .amb{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== responsive (<1100px: flow layout) ===== */
+@media (max-width:1099px){
+  body{width:auto}
+  .hdr{padding:0 20px;height:56px}
+  .nav1,.nav2>a:not(.btn),.nav2 .div{display:none}
+  .hdr .btn{height:36px;font-size:14px;padding:0 14px}
+  .hero{height:auto;padding:48px 20px 56px;display:flex;flex-direction:column;gap:40px}
+  .hero>*{position:relative;left:auto!important;top:auto!important}
+  .grid{display:none}
+  .hrow{width:auto;flex-direction:column;align-items:flex-start;gap:28px}
+  .hrow h1{font-size:clamp(38px,8.4vw,72px);line-height:1.02;letter-spacing:-1px;white-space:normal}
+  .hside{width:100%}
+  .hside p{font-size:18px;line-height:26px}
+  .hact{flex-wrap:wrap}
+  .htags{flex-wrap:wrap}
+  .pipe{width:100%;height:auto;display:flex;flex-direction:column;align-items:center;gap:24px}
+  .pipe>.routes,.pipe>.rl,.pipe>.st,.pipe>.cn,.pipe>.lpi{display:none}
+  .pipe>.bolt{position:relative;top:0;width:min(408px,100%);aspect-ratio:408/438;height:auto}
+  .bolt img{width:100%;height:100%}
+  .pipe>.inv{position:absolute;left:50%!important;top:auto!important;bottom:calc(100% - min(408px,100vw - 40px) * 438 / 408 + 10px);translate:-50% 0;width:min(384px,calc(100% - 24px))}
+  .pipe>.rec{position:relative;left:auto;width:min(476px,100%);zoom:var(--rz,1)}
+  .flbl{display:none}
+  .chips{flex-wrap:wrap}
+  .chip{white-space:normal;text-align:left}
+  .sec{padding:72px 20px}
+  .shead{flex-direction:column;gap:16px}
+  .shead .lab{width:auto;height:auto!important}
+  .shead h2{font-size:clamp(32px,6.4vw,54px);line-height:1.05;letter-spacing:-1px;white-space:normal}
+  .shead h2 br{display:none}
+  #product,#assets,#solutions,#start{gap:40px}
+  #features{gap:48px}
+  .pillars{flex-direction:column;height:auto}
+  .pil{padding:32px 24px}
+  .pil+.pil{border-left:0;border-top:1px solid var(--line)}
+  .pil h3{font-size:32px;line-height:34px;white-space:normal}
+  #assets .sttl p,#features .sttl p,.sub p{width:auto;font-size:18px;line-height:26px}
+  .strip{flex-wrap:wrap}
+  .cell{flex:1 1 50%;border-bottom:1px solid var(--linel)}
+  .cell+.cell{border-left:0}
+  .cell:nth-child(2n){border-left:1px solid var(--linel)}
+  .cell span{font-size:19px;white-space:normal}
+  .stats{flex-direction:column}
+  .stat{border-left:1px solid var(--linel)!important}
+  .stat+.stat{border-top:0}
+  .stat .s,.stat .m{white-space:normal}
+  .pfoot{flex-direction:column;align-items:flex-start;gap:24px}
+  .ind{flex-wrap:wrap;gap:16px;padding:24px 0}
+  .ind::before{inset:0 -20px}
+  .ind .nm{width:auto;height:auto;flex:1}
+  .ind .nm span{font-size:28px;line-height:32px;white-space:normal}
+  .ind .ar{order:2}
+  .ind .tg{order:3;flex:1 1 100%;flex-wrap:wrap;gap:8px 20px}
+  .ind .tg span{font-size:16px}
+  .sub h3{font-size:32px}
+  .run .bar{flex-direction:column;gap:6px;white-space:normal}
+  .cols{flex-direction:column}
+  .col.mid{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .col{white-space:normal}
+  .fgrid{grid-template-columns:1fr 1fr;column-gap:16px}
+  .feat p:not(.lbl){width:auto;font-size:19px!important;line-height:25px!important}
+  #start h2{font-size:clamp(40px,9vw,92px);line-height:1;white-space:normal}
+  .ctarow{flex-direction:column;align-items:flex-start;gap:32px}
+  .ctarow p{width:auto;font-size:19px;line-height:27px}
+  .ctaact{flex-wrap:wrap}
+  footer{padding:56px 20px 32px;gap:48px}
+  .ftop{flex-direction:column;gap:48px}
+  .brand{width:auto}
+  .fcols{flex-wrap:wrap;width:100%;row-gap:36px}
+  .fcol{flex:1 1 40%}
+  .fcol a{white-space:normal}
+  .fbot{flex-direction:column;align-items:flex-start;gap:24px;white-space:normal}
+  .fbot .links{flex-wrap:wrap;gap:12px 22px;font-size:16px}
+}
+@media (max-width:560px){
+  .fgrid{grid-template-columns:1fr}
+  .cell{padding:18px}
+  .cell span{font-size:17px;line-height:24px}
+  .stat .v{font-size:44px}
+}
+</style>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("mo")</script>
+</head>
+<body>
+
+<header class="hdr bleed">
+  <a href="#top" class="logo" aria-label="Voltage home"><img src="a/logo.svg" alt="Voltage" width="128" height="21"></a>
+  <nav class="nav1" aria-label="Primary">
+    <a class="nl" href="#product">Product <img src="a/chev.svg" alt="" width="8" height="4"></a>
+    <a class="nl" href="#features">Credit</a>
+    <a class="nl" href="#solutions">Solutions <img src="a/chev.svg" alt="" width="8" height="4"></a>
+    <a class="nl" href="#assets">Resources <img src="a/chev.svg" alt="" width="8" height="4"></a>
+  </nav>
+  <nav class="nav2" aria-label="Secondary">
+    <a class="nl" href="#assets">Pricing</a>
+    <a class="nl" href="#features">Developers ↗</a>
+    <a class="nl" href="#footer">Support</a>
+    <i class="div"></i>
+    <a class="nl" href="#start">Log In</a>
+    <a class="btn pri" href="#start">Contact Sales</a>
+  </nav>
+</header>
+
+<main>
+<!-- 01 Hero -->
+<section class="hero" id="top">
+  <div class="grid" aria-hidden="true"><b></b></div>
+  <div class="hrow">
+    <h1><span class="l1">Global money infrastructure.</span><span class="l2">Built on Bitcoin.</span></h1>
+    <div class="hside">
+      <p>Voltage makes it dead simple to scale your business using the fastest, most permissionless payments network in the entire world. </p>
+      <div class="hact">
+        <a class="btn pri" href="#start">Get started <img src="a/arrow-w.svg" alt="" width="16" height="16"></a>
+        <a class="btn out" href="#start">Schedule a strategy session</a>
+      </div>
+      <div class="htags"><span class="tag">Instant</span><span class="tag">Global</span><span class="tag">Unstoppable</span></div>
+    </div>
+  </div>
+
+  <div class="pipe" aria-label="Payment pipeline illustration">
+    <div class="bolt"><img src="a/bolt.svg" alt="" width="409" height="439"></div>
+    <i class="cn" style="left:-4px;top:16px;width:12px;height:1px"></i>
+    <i class="cn" style="left:-4px;top:16px;width:1px;height:12px"></i>
+    <i class="cn" style="left:400px;top:16px;width:12px;height:1px"></i>
+    <i class="cn" style="left:411px;top:16px;width:1px;height:12px"></i>
+    <i class="cn" style="left:-4px;top:461px;width:12px;height:1px"></i>
+    <i class="cn" style="left:-4px;top:450px;width:1px;height:12px"></i>
+    <i class="cn" style="left:400px;top:461px;width:12px;height:1px"></i>
+    <i class="cn" style="left:411px;top:450px;width:1px;height:12px"></i>
+    <div class="lpi"><span class="mono">BITCOIN AND USD</span><span class="s">Send value instantly</span></div>
+    <div class="inv">Instant payments  ·  Global reach</div>
+
+    <svg class="routes" aria-hidden="true" overflow="visible" width="908" height="488" viewBox="0 0 908 488" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g>
+<rect x="8" y="176" width="348" height="1" fill="white" fill-opacity="0.2"/>
+<rect x="8" y="244" width="416" height="1" fill="white" fill-opacity="0.2"/>
+<rect x="8" y="312" width="348" height="1" fill="white" fill-opacity="0.2"/>
+<rect x="8" y="380" width="280" height="1" fill="white" fill-opacity="0.2"/>
+<path d="M288 380L424 244" stroke="white" stroke-opacity="0.2"/>
+<rect x="196" y="88" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect x="196" y="96" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect x="196" y="104" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect x="196" y="112" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect x="196" y="120" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect x="196" y="128" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect x="196" y="136" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect x="196" y="144" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect x="196" y="152" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect x="196" y="160" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect x="196" y="168" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect x="196" y="176" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect x="196" y="184" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect x="196" y="192" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect x="196" y="200" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect x="196" y="208" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect x="196" y="216" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect x="196" y="224" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect x="196" y="232" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect x="196" y="240" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect x="196" y="248" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect x="196" y="256" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect x="196" y="264" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect x="196" y="272" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect x="196" y="280" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect x="196" y="288" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect x="196" y="296" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect x="196" y="304" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect x="196" y="312" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect x="196" y="320" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect x="196" y="328" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect x="196" y="336" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect x="196" y="344" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect x="196" y="352" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect x="196" y="360" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect x="196" y="368" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect x="196" y="376" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect x="196" y="384" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect x="196" y="392" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect x="196" y="400" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect x="8" y="107" width="280" height="2" fill="#1147FF"/>
+<path d="M288 108L424 244" stroke-width="2" stroke="#1147FF"/>
+<rect x="424" y="243" width="452" height="2" fill="#1147FF"/>
+<rect x="872" y="238" width="12" height="12" fill="#1147FF"/>
+<rect x="62" y="174" width="4" height="4" fill="#A2AAB8"/>
+<rect x="112" y="174" width="4" height="4" fill="#A2AAB8"/>
+<rect x="238" y="242" width="4" height="4" fill="#A2AAB8"/>
+<rect x="292" y="242" width="4" height="4" fill="#A2AAB8"/>
+<rect x="334" y="174" width="4" height="4" fill="#A2AAB8"/>
+<rect x="100" y="310" width="4" height="4" fill="#A2AAB8"/>
+<rect x="152" y="310" width="4" height="4" fill="#A2AAB8"/>
+<rect x="182" y="310" width="4" height="4" fill="#A2AAB8"/>
+<rect x="44" y="378" width="4" height="4" fill="#A2AAB8"/>
+<rect x="232" y="378" width="4" height="4" fill="#A2AAB8"/>
+<rect x="256" y="378" width="4" height="4" fill="#A2AAB8"/>
+<rect x="320" y="344" width="4" height="4" fill="#A2AAB8"/>
+<rect x="352" y="312" width="4" height="4" fill="#A2AAB8"/>
+<rect x="382" y="284" width="4" height="4" fill="#A2AAB8"/>
+<rect x="404" y="262" width="4" height="4" fill="#A2AAB8"/>
+<rect x="72" y="242" width="4" height="4" fill="#A2AAB8"/>
+<rect x="40" y="106" width="4" height="4" fill="#F4F5F7"/>
+<rect x="104" y="106" width="4" height="4" fill="#F4F5F7"/>
+<rect x="132" y="106" width="4" height="4" fill="#F4F5F7"/>
+<rect x="144" y="106" width="4" height="4" fill="#F4F5F7"/>
+<rect x="220" y="106" width="4" height="4" fill="#F4F5F7"/>
+<rect x="308" y="126" width="4" height="4" fill="#F4F5F7"/>
+<rect x="314" y="132" width="4" height="4" fill="#F4F5F7"/>
+<rect x="340" y="158" width="4" height="4" fill="#F4F5F7"/>
+<rect x="368" y="186" width="4" height="4" fill="#F4F5F7"/>
+<rect x="400" y="218" width="4" height="4" fill="#F4F5F7"/>
+<rect x="412" y="230" width="4" height="4" fill="#F4F5F7"/>
+<rect x="472" y="242" width="4" height="4" fill="#F4F5F7"/>
+<rect x="504" y="242" width="4" height="4" fill="#F4F5F7"/>
+<rect x="560" y="242" width="4" height="4" fill="#F4F5F7"/>
+<rect x="640" y="242" width="4" height="4" fill="#F4F5F7"/>
+<rect x="716" y="242" width="4" height="4" fill="#F4F5F7"/>
+<rect x="804" y="242" width="4" height="4" fill="#F4F5F7"/>
+<rect x="828" y="242" width="4" height="4" fill="#F4F5F7"/>
+<rect x="12" y="124" width="8" height="8" fill="#1147FF"/>
+<rect x="28" y="118" width="4" height="4" fill="#1147FF"/>
+<rect x="40" y="116" width="4" height="4" fill="#1147FF"/>
+<rect x="56" y="114" width="4" height="4" fill="#1147FF"/>
+<rect x="76" y="110" width="8" height="8" fill="#1147FF"/>
+<rect x="20" y="98" width="4" height="4" fill="#1147FF"/>
+<rect x="452" y="228" width="1" height="10" fill="white" fill-opacity="0.32"/>
+<rect x="452" y="250" width="1" height="10" fill="white" fill-opacity="0.32"/>
+<rect class="sn" x="446" y="238" width="12" height="12" fill="#1147FF"/>
+<rect x="532" y="228" width="1" height="10" fill="white" fill-opacity="0.32"/>
+<rect x="532" y="250" width="1" height="10" fill="white" fill-opacity="0.32"/>
+<rect class="sn" x="526" y="238" width="12" height="12" fill="#1147FF"/>
+<rect x="612" y="228" width="1" height="10" fill="white" fill-opacity="0.32"/>
+<rect x="612" y="250" width="1" height="10" fill="white" fill-opacity="0.32"/>
+<rect class="sn" x="606" y="238" width="12" height="12" fill="#1147FF"/>
+<rect x="692" y="228" width="1" height="10" fill="white" fill-opacity="0.32"/>
+<rect x="692" y="250" width="1" height="10" fill="white" fill-opacity="0.32"/>
+<rect class="sn" x="686" y="238" width="12" height="12" fill="#1147FF"/>
+<rect x="772" y="228" width="1" height="10" fill="white" fill-opacity="0.32"/>
+<rect x="772" y="250" width="1" height="10" fill="white" fill-opacity="0.32"/>
+<rect class="sn" x="766" y="238" width="12" height="12" fill="#1147FF"/>
+<rect x="852" y="228" width="1" height="10" fill="white" fill-opacity="0.32"/>
+<rect x="852" y="250" width="1" height="10" fill="white" fill-opacity="0.32"/>
+<rect class="sn" x="846" y="238" width="12" height="12" fill="#1147FF"/>
+<rect x="-2" y="-2" width="4" height="4" fill="#A2AAB8" class="amb"><animateMotion dur="5.5s" begin="0s" repeatCount="indefinite" path="M8 176H356"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="5.5s" begin="0s" repeatCount="indefinite"/></rect><rect x="-2" y="-2" width="4" height="4" fill="#A2AAB8" class="amb"><animateMotion dur="6.5s" begin="-2s" repeatCount="indefinite" path="M8 244H424H884"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="6.5s" begin="-2s" repeatCount="indefinite"/></rect><rect x="-2" y="-2" width="4" height="4" fill="#A2AAB8" class="amb"><animateMotion dur="5s" begin="-1s" repeatCount="indefinite" path="M8 312H348"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="5s" begin="-1s" repeatCount="indefinite"/></rect><rect x="-2" y="-2" width="4" height="4" fill="#A2AAB8" class="amb"><animateMotion dur="7s" begin="-3.5s" repeatCount="indefinite" path="M8 380H288L424 244H884"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="7s" begin="-3.5s" repeatCount="indefinite"/></rect><rect x="-2" y="-2" width="4" height="4" fill="#A2AAB8" class="amb"><animateMotion dur="6.5s" begin="-5.2s" repeatCount="indefinite" path="M8 244H424H884"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="6.5s" begin="-5.2s" repeatCount="indefinite"/></rect></g>
+</svg>
+
+    <span class="rl on" style="left:531px;top:89px">EXCHANGES</span>
+    <span class="rl" style="left:546px;top:157px">IGAMING</span>
+    <span class="rl" style="left:488px;top:225px">DIGITAL WALLETS</span>
+    <span class="rl" style="left:531px;top:293px">NEO-BANKS</span>
+    <span class="rl" style="left:416px;top:361px">PAYMENT SERVICE PROVIDERS</span>
+    <div class="st" style="left:832px;top:192px"><b>01</b><span>SIMPLIFIED<br>LIGHTNING</span></div>
+    <div class="st" style="left:912px;top:264px"><b>02</b><span>COMPLIANCE</span></div>
+    <div class="st" style="left:992px;top:192px"><b>03</b><span>FEE<br>MITIGATION</span></div>
+    <div class="st" style="left:1072px;top:264px"><b>04</b><span>INSTANT<br>SETTLEMENT</span></div>
+    <div class="st" style="left:1152px;top:192px"><b>05</b><span>USD<br>SETTLEMENT</span></div>
+    <div class="st" style="left:1232px;top:264px"><b>06</b><span>GLOBAL<br>REACH</span></div>
+
+    <div class="rec" id="rec">
+      <p class="t1">Financial platforms</p>
+      <p class="t2">Send value instantly, globally, and at scale</p>
+      <i class="dv"></i>
+      <img class="lk" src="a/l0.svg" alt="" style="left:187px;top:94.5px;height:103px">
+      <img class="lk" src="a/l1.svg" alt="" style="left:187px;top:162.5px;height:35px">
+      <img class="lk" src="a/l2.svg" alt="" style="left:187px;top:196.5px;height:35px">
+      <img class="lk" src="a/l3.svg" alt="" style="left:187px;top:196.5px;height:103px">
+      <img class="lk" src="a/l4.svg" alt="" style="left:261px;top:94.5px;height:103px">
+      <img class="lk" src="a/l5.svg" alt="" style="left:261px;top:162.5px;height:35px">
+      <img class="lk" src="a/l6.svg" alt="" style="left:261px;top:196.5px;height:35px">
+      <img class="lk" src="a/l7.svg" alt="" style="left:261px;top:196.5px;height:103px">
+      <img class="nd" src="a/n-key.svg" alt="" style="left:147px;top:75px">
+      <img class="ix" src="a/ind0.svg" alt="" style="left:197px;top:93px">
+      <p class="nt r" style="left:11px;top:79px">Secure key management</p>
+      <img class="nd" src="a/n-audit.svg" alt="" style="left:147px;top:143px">
+      <img class="ix" src="a/ind1.svg" alt="" style="left:197px;top:161px">
+      <p class="nt r" style="left:11px;top:147px">Audit-friendly operations</p>
+      <img class="nd" src="a/n-eye.svg" alt="" style="left:147px;top:211px">
+      <img class="ix" src="a/ind1.svg" alt="" style="left:197px;top:229px">
+      <p class="nt r" style="left:11px;top:223px">Real visibility</p>
+      <img class="nd" src="a/n-costs.svg" alt="" style="left:147px;top:279px">
+      <img class="ix" src="a/ind1.svg" alt="" style="left:197px;top:297px">
+      <p class="nt r" style="left:11px;top:291px">Predictable costs</p>
+      <img class="nd" src="a/n-clock.svg" alt="" style="left:287px;top:75px">
+      <img class="ix" src="a/ind1.svg" alt="" style="left:273px;top:93px">
+      <p class="nt" style="left:335px;top:79px">Real-time settlement</p>
+      <img class="nd" src="a/n-monitor.svg" alt="" style="left:287px;top:143px">
+      <img class="ix" src="a/ind1.svg" alt="" style="left:273px;top:161px">
+      <p class="nt" style="left:335px;top:147px">Full operational visibility</p>
+      <img class="nd" src="a/n-net.svg" alt="" style="left:287px;top:211px">
+      <img class="ix" src="a/ind1.svg" alt="" style="left:273px;top:229px">
+      <p class="nt" style="left:335px;top:215px">Lightning-powered infrastructure</p>
+      <img class="nd" src="a/n-plug.svg" alt="" style="left:287px;top:279px">
+      <img class="ix" src="a/ind1.svg" alt="" style="left:273px;top:297px">
+      <p class="nt" style="left:335px;top:283px">Easy Lightning integration</p>
+      <div class="core" id="core"><img src="a/core.svg" alt="" width="48" height="48"></div>
+      <div class="settle" id="settle">
+        <i class="ac"></i>
+        <p class="k">Instant settlement</p>
+        <p class="h">Near-zero fees</p>
+        <p class="p">Send Bitcoin and USD instantly, anywhere in the world, with near-zero fees and reliable settlement.</p>
+        <p class="f">RELIABLE SETTLEMENT</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="lbl flbl">Features</p>
+  <div class="chips" id="chips" role="tablist" aria-label="Features">
+    <button class="chip" role="tab"><i></i>SOC 2 Type II &amp; NMLS compliant infrastructure</button>
+    <button class="chip" role="tab"><i></i>Global reach with enterprise grade uptime</button>
+    <button class="chip on" role="tab"><i></i>Low-fee, high volume transaction architecture</button>
+  </div>
+</section>
+
+<!-- 02 Challenges — Pillars -->
+<section class="sec" id="product">
+  <div class="shead" data-r>
+    <div class="lab lbl"></div>
+    <div class="sttl"><h2>Designed for the challenges <br>of modern business</h2></div>
+  </div>
+  <div class="pwrap">
+    <div class="pillars">
+      <article class="pil" data-r style="--d:0s">
+        <div class="ill">
+          <svg width="260" height="152" viewBox="0 0 260 152" fill="none" aria-hidden="true">
+            <rect y="70" width="12" height="12" fill="#F4F5F7"/>
+            <rect x="248" y="70" width="12" height="12" fill="#1147FF"/>
+            <path d="M12 76L60 28H112" stroke-width="2" stroke="#1147FF"/>
+            <rect x="150" y="27" width="50" height="1" fill="white" fill-opacity="0.2"/>
+            <path d="M200 28L248 76" stroke="white" stroke-opacity="0.2"/>
+            <path d="M122 24L130 32M130 24L122 32" stroke="#F4F5F7"/>
+            <path d="M112 28L148 76" stroke-width="2" stroke="#1147FF"/>
+            <rect x="12" y="75" width="188" height="1" fill="white" fill-opacity="0.2"/>
+            <rect x="148" y="75" width="100" height="2" fill="#1147FF"/>
+            <path d="M12 76L60 124H200" stroke="white" stroke-opacity="0.2"/>
+            <path d="M200 124L248 76" stroke="white" stroke-opacity="0.2"/>
+            <g class="still"><rect x="84" y="25" width="6" height="6" fill="#F4F5F7"/><rect x="176" y="73" width="6" height="6" fill="#F4F5F7"/><rect x="216" y="73" width="6" height="6" fill="#F4F5F7"/><rect x="100" y="122" width="6" height="6" fill="#F4F5F7"/><rect x="160" y="122" width="6" height="6" fill="#F4F5F7"/></g>
+            <g class="anim" style="display:none">
+              <rect x="-3" y="-3" width="6" height="6" fill="#F4F5F7"><animateMotion dur="3.2s" repeatCount="indefinite" path="M12 76L60 28H112L148 76H248"/></rect>
+              <rect x="-3" y="-3" width="6" height="6" fill="#F4F5F7"><animateMotion dur="3.2s" begin="-1.6s" repeatCount="indefinite" path="M12 76L60 28H112L148 76H248"/></rect>
+              <rect x="-3" y="-3" width="6" height="6" fill="#F4F5F7" opacity=".55"><animateMotion dur="6s" repeatCount="indefinite" path="M12 76L60 124H200L248 76"/></rect>
+              <rect x="-3" y="-3" width="6" height="6" fill="#F4F5F7" opacity=".55"><animateMotion dur="6s" begin="-3s" repeatCount="indefinite" path="M12 76L60 124H200L248 76"/></rect>
+            </g>
+          </svg>
+        </div>
+        <h3>When payments hold<br>your business back</h3>
+        <p style="width:475px;max-width:100%">Many businesses hit a wall: fees eat margins, chargebacks slow momentum, and payment rails limit who they can serve.</p>
+      </article>
+      <article class="pil" data-r style="--d:.12s">
+        <div class="ill"><div class="rails" aria-hidden="true"><i></i><i></i><i></i></div></div>
+        <h3>The old system wasn't<br>built for growth</h3>
+        <p style="width:440px;max-width:100%">The pattern is clear—the old system wasn't built for growth. Voltage changes that.</p>
+      </article>
+      <article class="pil" data-r style="--d:.24s">
+        <div class="ill"><div class="globe"><img src="a/ill3.svg" alt="" width="260" height="152"></div></div>
+        <h3>Move money<br>without limits</h3>
+        <p style="width:496px;max-width:100%">Send Bitcoin and USD instantly, anywhere in the world, with near-zero fees and reliable settlement. The kind of speed and freedom legacy rails could only dream of.</p>
+      </article>
+    </div>
+    <a class="ulink" href="#features" data-r>The Product <img src="a/arrow-p.svg" alt="" width="16" height="16"></a>
+  </div>
+</section>
+
+<!-- 03 Supported assets — Proof -->
+<section class="sec bleed" id="assets">
+  <div class="shead" data-r>
+    <div class="lab lbl">Proof</div>
+    <div class="sttl">
+      <h2>Supported assets and networks</h2>
+      <p>Send and receive BTC, USDT, and USDC, and settle in USD to your bank. Move value globally and at scale, without the drag of legacy rails.</p>
+    </div>
+  </div>
+  <div class="strip" data-r>
+    <div class="cell"><img src="a/i-light.svg" alt="" width="32" height="32"><span>Simplified Lightning</span></div>
+    <div class="cell"><img src="a/i-comp.svg" alt="" width="32" height="32"><span>Compliance</span></div>
+    <div class="cell"><img src="a/i-fee.svg" alt="" width="32" height="32"><span>Fee mitigation</span></div>
+    <div class="cell"><img src="a/i-inst.svg" alt="" width="32" height="32"><span>Instant settlement</span></div>
+    <div class="cell"><img src="a/i-usd.svg" alt="" width="32" height="32"><span>USD Settlement</span></div>
+    <div class="cell"><img src="a/i-stable.svg" alt="" width="32" height="32"><span>Stablecoins</span></div>
+    <div class="cell"><img src="a/i-global.svg" alt="" width="32" height="32"><span>Global reach</span></div>
+  </div>
+  <div class="stats">
+    <div class="stat" data-r style="--d:0s"><p class="k">Bitcoin</p><div class="b"><p class="v" data-type="BTC">BTC</p><p class="s">Lightning and On-chain</p><p class="m">Bitcoin · Mainnet</p></div></div>
+    <div class="stat" data-r style="--d:.1s"><p class="k">Stablecoins</p><div class="b"><p class="v" data-type="USDT">USDT</p><p class="s">USDT and USDC</p><p class="m">On Solana and Ethereum</p></div></div>
+    <div class="stat" data-r style="--d:.2s"><p class="k">USD settlement</p><div class="b"><p class="v" data-type="USD">USD</p><p class="s">Settles to your bank account</p><p class="m">Global reach with enterprise grade uptime</p></div></div>
+  </div>
+  <div class="pfoot" data-r>
+    <div class="tags"><span class="tag"><i></i>SOC 2 Type II</span><span class="tag"><i></i>NMLS</span></div>
+    <div class="links">
+      <a class="ulink" href="#product">The Product <img src="a/arrow-ink.svg" alt="" width="16" height="16"></a>
+      <a class="ulink" href="#start">Pricing <img src="a/arrow-ink.svg" alt="" width="16" height="16"></a>
+    </div>
+  </div>
+</section>
+
+<!-- 04 Platforms — Industries list -->
+<section class="sec" id="solutions">
+  <div class="shead" data-r>
+    <div class="lab lbl">Solutions</div>
+    <div class="sttl"><h2>Serving the financial <br>platforms of the future</h2></div>
+  </div>
+  <div class="inds">
+    <a class="ind" href="#start" data-r><div class="nm"><span>Financial exchanges</span></div><div class="tg"><span>Compliance</span><span>Easy Lightning integration</span><span>Fee mitigation</span><span>Stablecoins</span></div><img class="ar" src="a/arrow-ne.svg" alt="" width="20" height="20"></a>
+    <a class="ind" href="#start" data-r><div class="nm"><span>iGaming</span></div><div class="tg"><span>Global reach</span><span>Easy Lightning integration</span><span>Fee mitigation</span><span>Stablecoins</span></div><img class="ar" src="a/arrow-ne.svg" alt="" width="20" height="20"></a>
+    <a class="ind" href="#start" data-r><div class="nm"><span>Digital wallets</span></div><div class="tg"><span>Fee mitigation</span><span>Easy Lightning integration</span></div><img class="ar" src="a/arrow-ne.svg" alt="" width="20" height="20"></a>
+    <a class="ind" href="#start" data-r><div class="nm"><span>Neo-banks</span></div><div class="tg"><span>Compliance</span><span>Fee mitigation</span><span>Instant settlement</span></div><img class="ar" src="a/arrow-ne.svg" alt="" width="20" height="20"></a>
+    <a class="ind" href="#start" data-r><div class="nm"><span>Payment service providers</span></div><div class="tg"><span>Instant settlement</span><span>Easy Lightning integration</span><span>Stablecoins</span></div><img class="ar" src="a/arrow-ne.svg" alt="" width="20" height="20"></a>
+  </div>
+</section>
+
+<!-- 05 Features — Predictable -->
+<section class="sec bleed" id="features">
+  <div class="shead" data-r>
+    <div class="lab lbl">Features</div>
+    <div class="sttl">
+      <h2>Real-time payments on <br>Bitcoin and Lightning.</h2>
+      <p>Voltage makes it dead simple to scale your business on Bitcoin's Lightning Network, the fastest, most permissionless payments network in the entire world.</p>
+    </div>
+  </div>
+  <div class="sub" data-r>
+    <h3>Bitcoin operations</h3>
+    <p>Genuine Voltage product components, composed with sample data for the homepage. Shows a completed example Send payment. </p>
+  </div>
+  <div class="run" data-r id="run">
+    <div class="bar"><p class="lbl">Example run · Bitcoin operations · Bitcoin · Mainnet</p><p class="lbl">Balance <span id="bal">1,284,500</span> sats</p></div>
+    <div class="cols">
+      <div class="col" id="wallet">
+        <p class="lbl">Wallet activity · Sep 28, 2026 · UTC</p>
+        <button class="pay" data-i="0"><div class="mt"><small>14:32 · Lightning</small><span>Merchant settlement</span></div><em class="pos">+ 245,000 sats</em></button>
+        <button class="pay on" data-i="1"><div class="mt"><small>14:18 · Lightning</small><span>Supplier payment</span></div><em>- 84,012 sats</em></button>
+        <button class="pay" data-i="2"><div class="mt"><small>14:18 · Lightning</small><span>Customer invoice</span></div><em class="pos">+ 84,000 sats</em></button>
+        <button class="pay" data-i="3"><div class="mt"><small>12:07 · Lightning</small><span>Weekly settlement</span></div><em class="pos">+ 362,000 sats</em></button>
+        <button class="pay" data-i="4"><div class="mt"><small>11:24 · On-chain</small><span>Treasury transfer</span></div><em>- 150,012 sats</em></button>
+      </div>
+      <div class="col mid" id="hist">
+        <p class="lbl">Payment history · Latest first · Times in UTC</p>
+        <div class="stp" style="--k:0"><b>1</b><span>Captured</span><i>14:18:01.000</i></div>
+        <div class="stp" style="--k:1"><b>2</b><span>Sent</span><i>14:18:00.450</i></div>
+        <div class="stp" style="--k:2"><b>3</b><span>Approved</span><i>14:18:00.100</i></div>
+        <div class="stp" style="--k:3"><b>4</b><span>Initiated</span><i>14:18:00.000</i></div>
+        <p class="note">Completed payments · Amounts include paid fees</p>
+      </div>
+      <div class="col det" id="det">
+        <p class="lbl swap" id="dT">Supplier payment · Payment details</p>
+        <p class="stt swap" id="dS">Completed</p>
+        <p class="txt swap" id="dX">Total sent 84,000 sats. Total debited 84,012 sats. Wallet: Bitcoin operations. Type: Lightning.</p>
+        <div class="fee swap" id="dF"><p class="lbl">Fees paid</p><p class="lbl" id="dFv">12 sats</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="fgrid">
+    <div class="feat" data-r style="--d:0s"><p class="lbl">01</p><p>Real-time payments on Bitcoin and Lightning</p></div>
+    <div class="feat" data-r style="--d:.08s"><p class="lbl">02</p><p>Flexible lines of credit for payments without pre-funding</p></div>
+    <div class="feat" data-r style="--d:.16s"><p class="lbl">03</p><p>SOC 2 Type II &amp; NMLS compliant infrastructure</p></div>
+    <div class="feat" data-r style="--d:.24s"><p class="lbl">04</p><p>Low-fee, high volume transaction architecture</p></div>
+    <div class="feat r2" data-r style="--d:0s"><p class="lbl">05</p><p>Global reach with enterprise grade uptime</p></div>
+    <div class="feat r2" data-r style="--d:.08s"><p class="lbl">06</p><p>Access USD and Bitcoin across environments</p></div>
+    <div class="feat r2" data-r style="--d:.16s"><p class="lbl">07</p><p>Send and receive BTC, USDT, and USDC</p></div>
+    <div class="feat r2" data-r style="--d:.24s"><p class="lbl">08</p><p>Easy and intuitive engineering integration</p></div>
+  </div>
+  <a class="ulink" href="#start" data-r>Developers <img src="a/arrow-dev.svg" alt="" width="16" height="16"></a>
+</section>
+
+<!-- 06 CTA — Start -->
+<section class="sec" id="start">
+  <i class="rail" data-rail></i>
+  <h2 data-r><span>Millions of payments.</span><span>Instant settlement.</span><span>Zero compromise.</span></h2>
+  <div class="ctarow" data-r>
+    <p>Every payment rail is stuck in the past. Voltage is how you move into the future—instant, global, unstoppable.</p>
+    <div class="ctaact">
+      <a class="btn pri" href="#top">Get Started Now <img src="a/arrow-cta.svg" alt="" width="18" height="18"></a>
+      <a class="btn out" href="#top">Contact Sales</a>
+      <a class="ulink" href="#assets">See pricing <img src="a/arrow-cta2.svg" alt="" width="18" height="18"></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- 07 Footer -->
+<footer class="bleed" id="footer">
+  <div class="ftop">
+    <div class="brand" data-r>
+      <img class="flogo" src="a/logo-f.svg" alt="Voltage" width="179" height="29">
+      <p>Global money infrastructure. Built on Bitcoin.</p>
+      <div class="tags"><span class="tag"><i></i>SOC 2 Type II</span><span class="tag"><i></i>NMLS</span></div>
+    </div>
+    <div class="fcols">
+      <div class="fcol" data-r style="--d:0s"><p class="lbl">Industries</p><a href="#solutions">iGaming</a><a href="#solutions">Exchanges</a><a href="#solutions">Payment service providers</a><a href="#solutions">Neo-banks</a><a href="#solutions">Digital Wallets</a></div>
+      <div class="fcol" data-r style="--d:.08s"><p class="lbl">Use cases</p><a href="#assets">Simplified Lightning</a><a href="#assets">Compliance</a><a href="#assets">Fee mitigation</a><a href="#assets">Instant settlement</a><a href="#assets">USD settlement</a><a href="#assets">Stablecoins</a><a href="#assets">Global reach</a></div>
+      <div class="fcol" data-r style="--d:.16s"><p class="lbl">Company</p><a href="#product">Product</a><a href="#top">About Us</a><a href="#top">Blog</a><a href="#top">Webinars</a><a href="#top">Support</a><a href="#top">Licensing</a><a href="#top">Brand Guide</a></div>
+      <div class="fcol" data-r style="--d:.24s"><p class="lbl">Developers</p><a href="#features">Documentation</a><a href="#features" style="font-family:var(--geist);font-weight:400">Status</a><a href="#features" style="font-family:var(--geist);font-weight:400">llms.txt</a></div>
+    </div>
+  </div>
+  <div class="fbot">
+    <div class="legal">
+      <p>© 2020 - 2026 Voltage. All rights reserved.</p>
+      <small>Design concept for a portfolio, not affiliated with or endorsed by Voltage.</small>
+      <small>Voltage Credit, LLC | NMLS ID: 2676234 | CA License #60DBO-206268. California loans are made or arranged pursuant to a California Financing Law License.</small>
+    </div>
+    <div class="links"><a href="#top">Privacy Policy</a><a href="#top">Terms of Service</a><a href="#top">Cookie settings</a><a href="#top">LinkedIn</a><a href="#top">X</a><a href="#top">YouTube</a><a href="#top">GitHub</a></div>
+  </div>
+</footer>
+
+<script src="a/lenis.min.js"></script>
+<script>
+(() => {
+  const MO = document.documentElement.classList.contains('mo');
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  // hero grid columns (x positions straight from the design)
+  const grid = $('.grid');
+  [0,148,300,448,596,748,896,1044,1196,1344,1492,1644,1791].forEach((x, k) => {
+    const i = document.createElement('i'); i.style.left = x + 'px'; i.style.setProperty('--k', k); grid.appendChild(i);
+  });
+
+  // headline word split
+  if (MO) {
+    let n = 0;
+    $$('.hrow h1 > span').forEach(line => {
+      line.innerHTML = line.textContent.split(' ').map(w => `<span class="w"><span style="--i:${n++}">${w}</span></span>`).join(' ');
+    });
+    $$('.pil .anim').forEach(g => { g.style.display = ''; g.previousElementSibling.style.display = 'none'; });
+  }
+
+  // 1:1 design is 1920 wide: scale between 1100 and 1920
+  const fit = () => {
+    const w = document.documentElement.clientWidth;
+    document.body.style.zoom = (w >= 1100 && w < 1920) ? w / 1920 : '';
+    const rec = $('#rec');
+    rec.style.setProperty('--rz', w < 1100 ? Math.min(1, (w - 40) / 476) : 1);
+  };
+  fit(); addEventListener('resize', fit);
+
+  // smooth scroll + anchors
+  const lenis = (MO && window.Lenis) ? new Lenis({lerp: .08, smoothWheel: true, autoRaf: true}) : null;
+  window.__lenis = lenis;
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href'), el = id === '#top' ? document.body : $(id);
+    if (!el) return;
+    e.preventDefault();
+    const z = parseFloat(document.body.style.zoom) || 1;
+    const top = id === '#top' ? 0 : (el.getBoundingClientRect().top + scrollY) - 64 * z + 1;
+    lenis ? lenis.scrollTo(top, {duration: 1.2, easing: t => 1 - Math.pow(1 - t, 3)}) : scrollTo({top, behavior: MO ? 'smooth' : 'auto'});
+  }));
+
+  // reveal
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
+  $$('[data-r],[data-rail]').forEach(el => io.observe(el));
+
+  // hero chips: rotate the active feature, click to pick
+  const chips = $$('#chips .chip');
+  let ci = 2, ct;
+  const pick = i => { ci = i; chips.forEach((c, k) => { c.classList.toggle('on', k === i); c.setAttribute('aria-selected', k === i); }); };
+  const auto = () => { clearInterval(ct); if (MO) ct = setInterval(() => pick((ci + 1) % chips.length), 3200); };
+  chips.forEach((c, k) => c.addEventListener('click', () => { pick(k); auto(); }));
+  pick(2); auto();
+
+  // payment record: cycle node highlight
+  const nodes = $$('#rec .nd'), notes = $$('#rec .nt');
+  if (MO) {
+    let ni = 0;
+    setInterval(() => {
+      nodes.forEach((n, k) => n.classList.toggle('hot', k === ni));
+      notes.forEach((n, k) => n.classList.toggle('hot', k === ni));
+      ni = (ni + 1) % nodes.length;
+    }, 1100);
+  }
+
+  // hero pipeline: lead packet travels the active route; steps light as it passes
+  const svg = $('#routes');
+  if (svg && MO) {
+    const NS = 'http://www.w3.org/2000/svg';
+    const pts = [[8,108],[288,108],[424,244],[884,244]];
+    const segs = []; let L = 0;
+    for (let i = 1; i < pts.length; i++) { const [a,b] = [pts[i-1], pts[i]]; const l = Math.hypot(b[0]-a[0], b[1]-a[1]); segs.push({a, b, l, s: L}); L += l; }
+    const at = d => { const s = segs.find(s => d <= s.s + s.l) || segs[segs.length-1]; const t = (d - s.s) / s.l; return [s.a[0] + (s.b[0]-s.a[0]) * t, s.a[1] + (s.b[1]-s.a[1]) * t]; };
+    const mk = (w, f) => { const r = document.createElementNS(NS, 'rect'); r.setAttribute('width', w); r.setAttribute('height', w); r.setAttribute('fill', f); svg.querySelector('g').appendChild(r); return r; };
+    const trail = [mk(4,'#1147FF'), mk(4,'#6C98FF'), mk(6,'#F4F5F7')];
+    const sn = $$('#routes .sn'), st = $$('.pipe .st'), core = $('#core'), settle = $('#settle');
+    const DUR = 4200, PAUSE = 900;
+    let t0 = performance.now() + 1800, lastHit = -1;
+    const tick = now => {
+      let t = now - t0;
+      if (t < 0) { trail.forEach(r => r.setAttribute('opacity', 0)); return requestAnimationFrame(tick); }
+      if (t > DUR + PAUSE) { t0 = now; t = 0; lastHit = -1; }
+      const p = Math.min(1, t / DUR), e = p < .5 ? 2*p*p : 1 - Math.pow(-2*p + 2, 2) / 2, d = e * L;
+      trail.forEach((r, k) => {
+        const w = +r.getAttribute('width'), [x, y] = at(Math.max(0, d - (2 - k) * 10));
+        r.setAttribute('x', x - w/2); r.setAttribute('y', y - w/2); r.setAttribute('opacity', t > DUR ? 0 : 1);
+      });
+      const [x] = at(d);
+      const hit = d > 472 ? Math.min(5, Math.floor((x - 446) / 80 + .001)) : -1;
+      sn.forEach((n, k) => n.classList.toggle('hot', k <= hit && t <= DUR));
+      st.forEach((n, k) => n.classList.toggle('hot', k === hit && t <= DUR + 300));
+      if (p >= 1 && lastHit !== 99) {
+        lastHit = 99;
+        core.classList.remove('flash'); settle.classList.remove('flash'); void core.offsetWidth;
+        core.classList.add('flash'); settle.classList.add('flash');
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    // route label cycling: highlight the source that is "sending"
+    const rls = $$('.pipe .rl'); let ri = 0;
+    setInterval(() => { ri = (ri + 1) % rls.length; rls.forEach((r, k) => r.classList.toggle('on', k === ri)); }, 2600);
+  }
+
+  // stats: type-in effect for the big tickers
+  if (MO) {
+    const tio = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return; tio.unobserve(e.target);
+      const el = e.target, s = el.dataset.type; let i = 0; el.textContent = '';
+      const step = () => { el.textContent = s.slice(0, ++i); if (i < s.length) setTimeout(step, 90); };
+      setTimeout(step, 300);
+    }), {threshold: .6});
+    $$('.stat .v').forEach(v => tio.observe(v));
+  }
+
+  // example run: pick a payment, details + history update
+  const D = [
+    {n:'Merchant settlement', t:'14:32', type:'Lightning', x:'Total received 245,000 sats. Fees paid by sender. Wallet: Bitcoin operations. Type: Lightning.', f:'0 sats', st:['Settled','Received','Confirmed','Invoice created']},
+    {n:'Supplier payment', t:'14:18', type:'Lightning', x:'Total sent 84,000 sats. Total debited 84,012 sats. Wallet: Bitcoin operations. Type: Lightning.', f:'12 sats', st:['Captured','Sent','Approved','Initiated']},
+    {n:'Customer invoice', t:'14:18', type:'Lightning', x:'Total received 84,000 sats. Invoice paid in full. Wallet: Bitcoin operations. Type: Lightning.', f:'0 sats', st:['Settled','Received','Confirmed','Invoice created']},
+    {n:'Weekly settlement', t:'12:07', type:'Lightning', x:'Total received 362,000 sats. Batch of 1,284 payments. Wallet: Bitcoin operations. Type: Lightning.', f:'0 sats', st:['Settled','Received','Confirmed','Invoice created']},
+    {n:'Treasury transfer', t:'11:24', type:'On-chain', x:'Total sent 150,000 sats. Total debited 150,012 sats. Wallet: Bitcoin operations. Type: On-chain.', f:'12 sats', st:['Confirmed','Broadcast','Approved','Initiated']}
+  ];
+  const pays = $$('#wallet .pay'), steps = $$('#hist .stp'), sw = $$('#det .swap');
+  const show = i => {
+    const d = D[i];
+    pays.forEach((p, k) => p.classList.toggle('on', k === i));
+    sw.forEach(s => s.classList.add('out'));
+    steps.forEach(s => s.classList.remove('in'));
+    setTimeout(() => {
+      $('#dT').textContent = d.n + ' · Payment details';
+      $('#dX').textContent = d.x;
+      $('#dFv').textContent = d.f;
+      const ms = ['01.000','00.450','00.100','00.000'];
+      steps.forEach((s, k) => { s.querySelector('span').textContent = d.st[k]; s.querySelector('i').textContent = `${d.t}:${ms[k]}`; });
+      sw.forEach(s => s.classList.remove('out'));
+      requestAnimationFrame(() => steps.forEach(s => s.classList.add('in')));
+    }, MO ? 220 : 0);
+  };
+  pays.forEach(p => p.addEventListener('click', () => show(+p.dataset.i)));
+  const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { steps.forEach(s => s.classList.add('in')); rio.disconnect(); } }), {threshold: .3});
+  rio.observe($('#run'));
+})();
+</script>
+</body>
+</html>

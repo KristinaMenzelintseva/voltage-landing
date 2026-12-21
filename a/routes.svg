@@ -1,0 +1,111 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="908" height="488" viewBox="0 0 908 488" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Routes">
+<rect id="Route on-chain" x="8" y="176" width="348" height="1" fill="white" fill-opacity="0.2"/>
+<rect id="Route dollar" x="8" y="244" width="416" height="1" fill="white" fill-opacity="0.2"/>
+<rect id="Route credit" x="8" y="312" width="348" height="1" fill="white" fill-opacity="0.2"/>
+<rect id="Route node" x="8" y="380" width="280" height="1" fill="white" fill-opacity="0.2"/>
+<path id="Merge node" d="M288 380L424 244" stroke="white" stroke-opacity="0.2"/>
+<rect id="Dash" x="196" y="88" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect id="Dash_2" x="196" y="96" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect id="Dash_3" x="196" y="104" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect id="Dash_4" x="196" y="112" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect id="Dash_5" x="196" y="120" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect id="Dash_6" x="196" y="128" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect id="Dash_7" x="196" y="136" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect id="Dash_8" x="196" y="144" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect id="Dash_9" x="196" y="152" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect id="Dash_10" x="196" y="160" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect id="Dash_11" x="196" y="168" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect id="Dash_12" x="196" y="176" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect id="Dash_13" x="196" y="184" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect id="Dash_14" x="196" y="192" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect id="Dash_15" x="196" y="200" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect id="Dash_16" x="196" y="208" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect id="Dash_17" x="196" y="216" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect id="Dash_18" x="196" y="224" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect id="Dash_19" x="196" y="232" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect id="Dash_20" x="196" y="240" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect id="Dash_21" x="196" y="248" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect id="Dash_22" x="196" y="256" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect id="Dash_23" x="196" y="264" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect id="Dash_24" x="196" y="272" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect id="Dash_25" x="196" y="280" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect id="Dash_26" x="196" y="288" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect id="Dash_27" x="196" y="296" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect id="Dash_28" x="196" y="304" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect id="Dash_29" x="196" y="312" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect id="Dash_30" x="196" y="320" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect id="Dash_31" x="196" y="328" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect id="Dash_32" x="196" y="336" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect id="Dash_33" x="196" y="344" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect id="Dash_34" x="196" y="352" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect id="Dash_35" x="196" y="360" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect id="Dash_36" x="196" y="368" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect id="Dash_37" x="196" y="376" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect id="Dash_38" x="196" y="384" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect id="Dash_39" x="196" y="392" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect id="Dash_40" x="196" y="400" width="1" height="4" fill="white" fill-opacity="0.32"/>
+<rect id="Active route" x="8" y="107" width="280" height="2" fill="#1147FF"/>
+<path id="Active merge" d="M288 108L424 244" stroke-width="2" stroke="#1147FF"/>
+<rect id="Pipeline" x="424" y="243" width="452" height="2" fill="#1147FF"/>
+<rect id="Pipeline end" x="872" y="238" width="12" height="12" fill="#1147FF"/>
+<rect id="Particle" x="62" y="174" width="4" height="4" fill="#A2AAB8"/>
+<rect id="Particle_2" x="112" y="174" width="4" height="4" fill="#A2AAB8"/>
+<rect id="Particle_3" x="238" y="242" width="4" height="4" fill="#A2AAB8"/>
+<rect id="Particle_4" x="292" y="242" width="4" height="4" fill="#A2AAB8"/>
+<rect id="Particle_5" x="334" y="174" width="4" height="4" fill="#A2AAB8"/>
+<rect id="Particle_6" x="100" y="310" width="4" height="4" fill="#A2AAB8"/>
+<rect id="Particle_7" x="152" y="310" width="4" height="4" fill="#A2AAB8"/>
+<rect id="Particle_8" x="182" y="310" width="4" height="4" fill="#A2AAB8"/>
+<rect id="Particle_9" x="44" y="378" width="4" height="4" fill="#A2AAB8"/>
+<rect id="Particle_10" x="232" y="378" width="4" height="4" fill="#A2AAB8"/>
+<rect id="Particle_11" x="256" y="378" width="4" height="4" fill="#A2AAB8"/>
+<rect id="Particle_12" x="320" y="344" width="4" height="4" fill="#A2AAB8"/>
+<rect id="Particle_13" x="352" y="312" width="4" height="4" fill="#A2AAB8"/>
+<rect id="Particle_14" x="382" y="284" width="4" height="4" fill="#A2AAB8"/>
+<rect id="Particle_15" x="404" y="262" width="4" height="4" fill="#A2AAB8"/>
+<rect id="Particle_16" x="72" y="242" width="4" height="4" fill="#A2AAB8"/>
+<rect id="Particle_17" x="40" y="106" width="4" height="4" fill="#F4F5F7"/>
+<rect id="Particle_18" x="104" y="106" width="4" height="4" fill="#F4F5F7"/>
+<rect id="Particle_19" x="132" y="106" width="4" height="4" fill="#F4F5F7"/>
+<rect id="Particle_20" x="144" y="106" width="4" height="4" fill="#F4F5F7"/>
+<rect id="Particle_21" x="220" y="106" width="4" height="4" fill="#F4F5F7"/>
+<rect id="Particle_22" x="308" y="126" width="4" height="4" fill="#F4F5F7"/>
+<rect id="Particle_23" x="314" y="132" width="4" height="4" fill="#F4F5F7"/>
+<rect id="Particle_24" x="340" y="158" width="4" height="4" fill="#F4F5F7"/>
+<rect id="Particle_25" x="368" y="186" width="4" height="4" fill="#F4F5F7"/>
+<rect id="Particle_26" x="400" y="218" width="4" height="4" fill="#F4F5F7"/>
+<rect id="Particle_27" x="412" y="230" width="4" height="4" fill="#F4F5F7"/>
+<rect id="Particle_28" x="472" y="242" width="4" height="4" fill="#F4F5F7"/>
+<rect id="Particle_29" x="504" y="242" width="4" height="4" fill="#F4F5F7"/>
+<rect id="Particle_30" x="560" y="242" width="4" height="4" fill="#F4F5F7"/>
+<rect id="Particle_31" x="640" y="242" width="4" height="4" fill="#F4F5F7"/>
+<rect id="Particle_32" x="716" y="242" width="4" height="4" fill="#F4F5F7"/>
+<rect id="Particle_33" x="804" y="242" width="4" height="4" fill="#F4F5F7"/>
+<rect id="Particle_34" x="828" y="242" width="4" height="4" fill="#F4F5F7"/>
+<rect id="Particle_35" x="12" y="124" width="8" height="8" fill="#1147FF"/>
+<rect id="Particle_36" x="28" y="118" width="4" height="4" fill="#1147FF"/>
+<rect id="Particle_37" x="40" y="116" width="4" height="4" fill="#1147FF"/>
+<rect id="Particle_38" x="56" y="114" width="4" height="4" fill="#1147FF"/>
+<rect id="Particle_39" x="76" y="110" width="8" height="8" fill="#1147FF"/>
+<rect id="Particle_40" x="20" y="98" width="4" height="4" fill="#1147FF"/>
+<rect id="Tick" x="452" y="228" width="1" height="10" fill="white" fill-opacity="0.32"/>
+<rect id="Tick_2" x="452" y="250" width="1" height="10" fill="white" fill-opacity="0.32"/>
+<rect id="Step node" x="446" y="238" width="12" height="12" fill="#1147FF"/>
+<rect id="Tick_3" x="532" y="228" width="1" height="10" fill="white" fill-opacity="0.32"/>
+<rect id="Tick_4" x="532" y="250" width="1" height="10" fill="white" fill-opacity="0.32"/>
+<rect id="Step node_2" x="526" y="238" width="12" height="12" fill="#1147FF"/>
+<rect id="Tick_5" x="612" y="228" width="1" height="10" fill="white" fill-opacity="0.32"/>
+<rect id="Tick_6" x="612" y="250" width="1" height="10" fill="white" fill-opacity="0.32"/>
+<rect id="Step node_3" x="606" y="238" width="12" height="12" fill="#1147FF"/>
+<rect id="Tick_7" x="692" y="228" width="1" height="10" fill="white" fill-opacity="0.32"/>
+<rect id="Tick_8" x="692" y="250" width="1" height="10" fill="white" fill-opacity="0.32"/>
+<rect id="Step node_4" x="686" y="238" width="12" height="12" fill="#1147FF"/>
+<rect id="Tick_9" x="772" y="228" width="1" height="10" fill="white" fill-opacity="0.32"/>
+<rect id="Tick_10" x="772" y="250" width="1" height="10" fill="white" fill-opacity="0.32"/>
+<rect id="Step node_5" x="766" y="238" width="12" height="12" fill="#1147FF"/>
+<rect id="Tick_11" x="852" y="228" width="1" height="10" fill="white" fill-opacity="0.32"/>
+<rect id="Tick_12" x="852" y="250" width="1" height="10" fill="white" fill-opacity="0.32"/>
+<rect id="Step node_6" x="846" y="238" width="12" height="12" fill="#1147FF"/>
+</g>
+</svg>

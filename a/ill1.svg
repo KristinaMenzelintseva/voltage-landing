@@ -1,0 +1,20 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="260" height="152" viewBox="0 0 260 152" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Illustration">
+<rect id="Node" y="70" width="12" height="12" fill="#F4F5F7"/>
+<rect id="Node_2" x="248" y="70" width="12" height="12" fill="#1147FF"/>
+<path id="Primary route" d="M12 76L60 28H112" stroke-width="2" stroke="#1147FF"/>
+<rect id="Blocked route" x="150" y="27" width="50" height="1" fill="white" fill-opacity="0.2"/>
+<path id="Blocked route end" d="M200 28L248 76" stroke="white" stroke-opacity="0.2"/>
+<path id="Block mark" d="M122 24L130 32M130 24L122 32" stroke="#F4F5F7"/>
+<path id="Reroute" d="M112 28L148 76" stroke-width="2" stroke="#1147FF"/>
+<rect id="Middle route" x="12" y="75" width="188" height="1" fill="white" fill-opacity="0.2"/>
+<rect id="Middle live" x="148" y="75" width="100" height="2" fill="#1147FF"/>
+<path id="Lower route" d="M12 76L60 124H200" stroke="white" stroke-opacity="0.2"/>
+<path id="Lower route end" d="M200 124L248 76" stroke="white" stroke-opacity="0.2"/>
+<rect id="Payment" x="84" y="25" width="6" height="6" fill="#F4F5F7"/>
+<rect id="Payment_2" x="176" y="73" width="6" height="6" fill="#F4F5F7"/>
+<rect id="Payment_3" x="216" y="73" width="6" height="6" fill="#F4F5F7"/>
+<rect id="Payment_4" x="100" y="122" width="6" height="6" fill="#F4F5F7"/>
+<rect id="Payment_5" x="160" y="122" width="6" height="6" fill="#F4F5F7"/>
+</g>
+</svg>
