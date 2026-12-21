@@ -132,6 +132,33 @@ html.mo .inv::before{animation:sweep 4s ease-in-out 2s infinite}
 .chip:hover{border-color:var(--muted)}
 .chip.on{border-color:var(--blue)}
 .chip.on i{background:var(--blue);border-color:var(--blue)}
+.chip{position:relative;overflow:hidden}
+.chip::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:var(--bluel);transform-origin:left;scale:0 1;pointer-events:none}
+html.mo .chip.on::after{animation:chipT 3.6s linear forwards}
+html.mo .chips:hover .chip.on::after{animation-play-state:paused}
+@keyframes chipT{to{scale:1 1}}
+/* hero: cursor light, parallax, live packets */
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(520px circle at var(--hx,50%) var(--hy,50%),#1147ff2e,transparent 65%);opacity:0;transition:opacity .6s;pointer-events:none}
+.hero.lit::before{opacity:1}
+.grid i{transition:background .4s}
+.grid i.near{background:#6c98ff66}
+html.mo .pipe>.bolt,html.mo .pipe>.rec,html.mo .pipe>.routes{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+html.mo .pipe>.bolt{transform:translate(calc(var(--px,0) * -14px),calc(var(--py,0) * -10px))}
+html.mo .pipe>.routes{transform:translate(calc(var(--px,0) * 6px),calc(var(--py,0) * 4px))}
+html.mo .pipe>.rec{transform:translate(calc(var(--px,0) * 12px),calc(var(--py,0) * 9px))}
+html.mo .bolt img{animation:flick 6s steps(1) 2.4s infinite}
+html.mo .bolt.zap img{animation:zap .5s ease-out}
+@keyframes flick{0%,100%{filter:none}41%{filter:brightness(1.7)}42%{filter:none}43%{filter:brightness(1.4)}44%{filter:none}}
+@keyframes zap{0%{filter:brightness(2.2) drop-shadow(0 0 18px #6c98ff)}100%{filter:none}}
+.pk{filter:drop-shadow(0 0 4px #6c98ff)}
+.pk.w{filter:drop-shadow(0 0 6px #fff)}
+.rl{cursor:pointer;padding:4px 6px;margin:-4px -6px}
+.rl:hover{color:#fff}
+.settle.flash{animation:sfl .9s ease-out}
+@keyframes sfl{0%{filter:brightness(1.35)}100%{filter:none}}
+.settle .cnt{right:16px;top:120px;font:400 11px/16px var(--mono);letter-spacing:.6px;color:#ffffffcc;font-variant-numeric:tabular-nums}
+html.mo .hrow h1 .l2{background:linear-gradient(100deg,#ffffff99 0 40%,#fff 48%,#9db8ff 50%,#fff 52%,#ffffff99 60% 100%);background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s ease-in-out 2.2s infinite}
+@keyframes shine{0%{background-position:100% 0}35%,100%{background-position:0 0}}
 
 /* ===== section scaffolding ===== */
 .sec{padding:120px 64px;display:flex;flex-direction:column;align-items:flex-start;--bg:#000;background:var(--bg)}
@@ -634,7 +661,7 @@ html:not(.mo) .amb{display:none}
     <div class="lpi"><span class="mono">BITCOIN AND USD</span><span class="s">Send value instantly</span></div>
     <div class="inv">Instant payments  ·  Global reach</div>
 
-    <svg class="routes" aria-hidden="true" overflow="visible" width="908" height="488" viewBox="0 0 908 488" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg class="routes" id="routes" aria-hidden="true" overflow="visible" width="908" height="488" viewBox="0 0 908 488" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g>
 <rect x="8" y="176" width="348" height="1" fill="white" fill-opacity="0.2"/>
 <rect x="8" y="244" width="416" height="1" fill="white" fill-opacity="0.2"/>
@@ -801,6 +828,7 @@ html:not(.mo) .amb{display:none}
         <p class="h">Near-zero fees</p>
         <p class="p">Send Bitcoin and USD instantly, anywhere in the world, with near-zero fees and reliable settlement.</p>
         <p class="f">RELIABLE SETTLEMENT</p>
+        <p class="cnt" id="cnt" aria-hidden="true"></p>
       </div>
     </div>
   </div>
@@ -1039,6 +1067,21 @@ html:not(.mo) .amb{display:none}
     $$('.pil .anim').forEach(g => { g.style.display = ''; g.previousElementSibling.style.display = 'none'; });
   }
 
+  // hero pointer: cursor light, nearest grid line, layered parallax
+  const hero = $('.hero');
+  if (MO && matchMedia('(pointer:fine)').matches) {
+    const gi = $$('.grid i'); let raf = 0, ev;
+    const upd = () => {
+      raf = 0; const r = hero.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+      hero.style.setProperty('--hx', (x * 100).toFixed(2) + '%'); hero.style.setProperty('--hy', (y * 100).toFixed(2) + '%');
+      hero.style.setProperty('--px', ((x - .5) * 2).toFixed(3)); hero.style.setProperty('--py', ((y - .5) * 2).toFixed(3));
+      let best = null, bd = 1e9; gi.forEach(i => { const b = i.getBoundingClientRect(), d = Math.abs(b.left - ev.clientX); if (d < bd) { bd = d; best = i; } });
+      gi.forEach(i => i.classList.toggle('near', i === best));
+    };
+    hero.addEventListener('pointermove', e => { ev = e; hero.classList.add('lit'); if (!raf) raf = requestAnimationFrame(upd); });
+    hero.addEventListener('pointerleave', () => { hero.classList.remove('lit'); hero.style.setProperty('--px', 0); hero.style.setProperty('--py', 0); gi.forEach(i => i.classList.remove('near')); });
+  }
+
   // 1:1 design is 1920 wide: scale between 1100 and 1920
   const fit = () => {
     const w = document.documentElement.clientWidth;
@@ -1104,7 +1147,8 @@ html:not(.mo) .amb{display:none}
   const chips = $$('#chips .chip');
   let ci = 2, ct;
   const pick = i => { ci = i; chips.forEach((c, k) => { c.classList.toggle('on', k === i); c.setAttribute('aria-selected', k === i); }); };
-  const auto = () => { clearInterval(ct); if (MO) ct = setInterval(() => pick((ci + 1) % chips.length), 3200); };
+  const auto = () => {};
+  $('#chips').addEventListener('animationend', e => { if (e.target.classList.contains('on')) pick((ci + 1) % chips.length); });
   chips.forEach((c, k) => c.addEventListener('click', () => { pick(k); auto(); }));
   pick(2); auto();
 
@@ -1116,7 +1160,7 @@ html:not(.mo) .amb{display:none}
       nodes.forEach((n, k) => n.classList.toggle('hot', k === ni));
       notes.forEach((n, k) => n.classList.toggle('hot', k === ni));
       ni = (ni + 1) % nodes.length;
-    }, 1100);
+    }, 800);
   }
 
   // hero pipeline: lead packet travels the active route; steps light as it passes
@@ -1130,12 +1174,15 @@ html:not(.mo) .amb{display:none}
     const mk = (w, f) => { const r = document.createElementNS(NS, 'rect'); r.setAttribute('width', w); r.setAttribute('height', w); r.setAttribute('fill', f); svg.querySelector('g').appendChild(r); return r; };
     const trail = [mk(4,'#1147FF'), mk(4,'#6C98FF'), mk(6,'#F4F5F7')];
     const sn = $$('#routes .sn'), st = $$('.pipe .st'), core = $('#core'), settle = $('#settle');
-    const DUR = 4200, PAUSE = 900;
+    const DUR = 3000, PAUSE = 500;
     let t0 = performance.now() + 1800, lastHit = -1;
+    const bolt = $('.pipe .bolt'), cnt = $('#cnt'); let settled = 18240;
+    const zap = () => { bolt.classList.remove('zap'); void bolt.offsetWidth; bolt.classList.add('zap'); };
+    const lg = document.createElementNS(NS, 'g'); lg.setAttribute('class', 'pk w'); svg.querySelector('g').appendChild(lg); trail.forEach(r => lg.appendChild(r));
     const tick = now => {
       let t = now - t0;
       if (t < 0) { trail.forEach(r => r.setAttribute('opacity', 0)); return requestAnimationFrame(tick); }
-      if (t > DUR + PAUSE) { t0 = now; t = 0; lastHit = -1; }
+      if (t > DUR + PAUSE) { t0 = now; t = 0; lastHit = -1; zap(); }
       const p = Math.min(1, t / DUR), e = p < .5 ? 2*p*p : 1 - Math.pow(-2*p + 2, 2) / 2, d = e * L;
       trail.forEach((r, k) => {
         const w = +r.getAttribute('width'), [x, y] = at(Math.max(0, d - (2 - k) * 10));
@@ -1149,13 +1196,39 @@ html:not(.mo) .amb{display:none}
         lastHit = 99;
         core.classList.remove('flash'); settle.classList.remove('flash'); void core.offsetWidth;
         core.classList.add('flash'); settle.classList.add('flash');
+        settled += 1 + (Math.random() * 6 | 0); cnt.textContent = settled.toLocaleString('en-US') + ' SETTLED TODAY';
       }
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
-    // route label cycling: highlight the source that is "sending"
-    const rls = $$('.pipe .rl'); let ri = 0;
-    setInterval(() => { ri = (ri + 1) % rls.length; rls.forEach((r, k) => r.classList.toggle('on', k === ri)); }, 2600);
+    cnt.textContent = settled.toLocaleString('en-US') + ' SETTLED TODAY';
+    // extra packets on every route: glowing comets with fading trails; hover a label to send one
+    const ROUTES = [[[8,108],[288,108],[424,244],[884,244]], [[8,176],[356,176]], [[8,244],[884,244]], [[8,312],[356,312]], [[8,380],[288,380],[424,244],[884,244]]];
+    const geo = ROUTES.map(P => { const sg = []; let l = 0; for (let i = 1; i < P.length; i++) { const a = P[i-1], b = P[i], d = Math.hypot(b[0]-a[0], b[1]-a[1]); sg.push({a, b, l: d, s: l}); l += d; } return {sg, L: l}; });
+    const pos = (g, d) => { const s = g.sg.find(s => d <= s.s + s.l) || g.sg[g.sg.length-1], t = Math.max(0, Math.min(1, (d - s.s) / s.l)); return [s.a[0] + (s.b[0]-s.a[0]) * t, s.a[1] + (s.b[1]-s.a[1]) * t]; };
+    const live = [], root = svg.querySelector('g');
+    const rls = $$('.pipe .rl');
+    const spawn = (r, hot) => {
+      if (live.length > 14 || document.hidden) return;
+      const g = document.createElementNS(NS, 'g'); g.setAttribute('class', hot ? 'pk w' : 'pk'); root.appendChild(g);
+      const n = hot ? 7 : 5, rs = [];
+      for (let k = 0; k < n; k++) { const q = document.createElementNS(NS, 'rect'), w = k === 0 ? (hot ? 6 : 4) : 3; q.setAttribute('width', w); q.setAttribute('height', w); q.setAttribute('fill', k === 0 ? (hot ? '#fff' : '#cfdcff') : '#6c98ff'); q.setAttribute('opacity', 1 - k / n); g.appendChild(q); rs.push(q); }
+      live.push({g, rs, geo: geo[r], t0: performance.now(), dur: geo[r].L * (hot ? 2.2 : 3.4 + Math.random() * 2), gap: hot ? 9 : 7});
+      rls.forEach((x, k) => x.classList.toggle('on', k === r));
+    };
+    const drive = now => {
+      for (let i = live.length - 1; i >= 0; i--) {
+        const p = live[i], q = (now - p.t0) / p.dur;
+        if (q >= 1) { root.removeChild(p.g); live.splice(i, 1); continue; }
+        const e = 1 - Math.pow(1 - q, 2), d = e * p.geo.L;
+        p.rs.forEach((r, k) => { const w = +r.getAttribute('width'), [x, y] = pos(p.geo, Math.max(0, d - k * p.gap)); r.setAttribute('x', x - w/2); r.setAttribute('y', y - w/2); });
+        p.g.setAttribute('opacity', q > .88 ? (1 - q) / .12 : 1);
+      }
+      requestAnimationFrame(drive);
+    };
+    requestAnimationFrame(drive);
+    setTimeout(() => setInterval(() => spawn(1 + (Math.random() * 4 | 0)), 650), 2000);
+    rls.forEach((x, k) => { x.addEventListener('pointerenter', () => spawn(k, true)); x.addEventListener('click', () => { spawn(k, true); setTimeout(() => spawn(k, true), 160); }); });
   }
 
   // stats: type-in effect for the big tickers
