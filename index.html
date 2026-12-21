@@ -279,6 +279,12 @@ html.mo .in .rails i:nth-child(3){transition-delay:.3s}
 
 /* ===== 06 cta ===== */
 #start{gap:64px}
+/* CTA: soft glow under the cursor, headline lights up where it is */
+#start{position:relative;isolation:isolate}
+#start::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(640px circle at var(--sx,50%) var(--sy,30%),#1147ff5c,#1147ff1a 40%,transparent 70%);opacity:0;transition:opacity .6s ease}
+#start.glow::before{opacity:1}
+#start h2{background:radial-gradient(320px circle at var(--tx,-50%) var(--ty,-50%),#c3d3ff 0,#ffffff 60%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#start.glow h2{text-shadow:none}
 .rail{width:240px;height:4px;background:var(--blue);transform-origin:left}
 #start h2{font:500 92px/90px var(--sans);letter-spacing:-2px;white-space:nowrap}
 #start h2 span{display:block}
@@ -1082,6 +1088,21 @@ html.mo .livepill{animation:pillIn .8s var(--ease) 1.2s backwards}
     rec.style.setProperty('--rz', w < 1100 ? Math.min(1, (w - 40) / 476) : 1);
   };
   fit(); addEventListener('resize', fit);
+
+  // CTA glow follows the pointer inside the block
+  const cta = $('#start'), ctaH = $('#start h2');
+  if (matchMedia('(pointer:fine)').matches) {
+    let craf = 0, cev;
+    const cupd = () => {
+      craf = 0; const r = cta.getBoundingClientRect(), h = ctaH.getBoundingClientRect();
+      cta.style.setProperty('--sx', ((cev.clientX - r.left) / r.width * 100).toFixed(2) + '%');
+      cta.style.setProperty('--sy', ((cev.clientY - r.top) / r.height * 100).toFixed(2) + '%');
+      ctaH.style.setProperty('--tx', ((cev.clientX - h.left) / h.width * 100).toFixed(2) + '%');
+      ctaH.style.setProperty('--ty', ((cev.clientY - h.top) / h.height * 100).toFixed(2) + '%');
+    };
+    cta.addEventListener('pointermove', e => { cev = e; cta.classList.add('glow'); if (!craf) craf = requestAnimationFrame(cupd); });
+    cta.addEventListener('pointerleave', () => cta.classList.remove('glow'));
+  }
 
   // smooth scroll + anchors
   const EMB = window.self !== window.top;
