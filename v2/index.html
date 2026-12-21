@@ -258,6 +258,41 @@ a:hover .roll .c,.roll.go .c{transform:translateY(-1.25em)}
 .ftr .bot nav{display:flex;gap:32px}
 .ftr .bot a:hover{color:#fff}
 
+/* ---------- flowing payments (comets on the lines) ---------- */
+svg.fl{position:absolute;overflow:visible;pointer-events:none}
+#flh,#flp{left:0;top:0;width:100%;height:100%;z-index:1}
+.plat img{position:relative}
+#flp{z-index:2}
+.fl .cm{fill:none;stroke:#D9CCFF;stroke-linecap:round;filter:drop-shadow(0 0 3px #b9a2ff)}
+.fl .cm.bad{stroke:#FF6B8A;filter:drop-shadow(0 0 3px #ff4d72)}
+.fl .rg{fill:none;stroke:#D9CCFF;transform-box:fill-box;transform-origin:center}
+.fl .rg.bad{stroke:#FF6B8A}
+.fl .hit{fill:#fff;transform-box:fill-box;transform-origin:center}
+
+/* solutions: active number box fills */
+.row .num b{transition:background-color .5s ease,color .5s ease}
+.row.on .num b{background:#fff;color:#010314}
+
+/* feature cards: slow gradient drift + icon micro-motion */
+.mo .fc.f1,.mo .fc.f3{background-size:170% 170%;animation:drift 16s ease-in-out infinite alternate}
+.mo .fc.f3{animation-duration:19s;animation-direction:alternate-reverse}
+@keyframes drift{0%{background-position:0% 30%}100%{background-position:100% 70%}}
+.fc img.i{transition:rotate .9s var(--ease)}
+.fc.f1:hover img.i{rotate:360deg}
+.fc.f2:hover img.i{rotate:-12deg}
+.fc.f3:hover img.i{rotate:12deg}
+.fc.f4:hover img.i{rotate:180deg}
+.fc h3,.fc .p14{transition:opacity .5s ease}
+
+/* assets: settle line sweep + chips light one by one */
+.dia .foot{overflow:visible}
+.dia .foot::before{content:"";position:absolute;top:-1px;left:0;width:90px;height:1px;background:linear-gradient(90deg,transparent,#fff,transparent);opacity:0}
+.mo .dia.in .foot::before{animation:sweep 3.2s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes sweep{0%{left:-90px;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:100%;opacity:0}}
+.chips span{transition-delay:calc(var(--j,0) * 90ms)}
+.dia .foot b{transition:color .4s}
+.dia.usd .foot b{color:#D9CCFF}
+
 /* ---------- small screens: flow layout ---------- */
 @media (max-width:1099px){
   body{width:auto}
@@ -375,6 +410,7 @@ a:hover .roll .c,.roll.go .c{transform:translateY(-1.25em)}
   <i class="abs hy dy" data-d="450"></i>
   <div class="stage" id="stage">
     <div class="deco" id="deco">
+      <svg class="fl" id="flh" viewBox="0 0 980.2 980.2" aria-hidden="true"></svg>
       <img src="a/deco-1.svg" alt="" style="left:282px;top:367px;width:413.901px;height:245.371px">
       <img src="a/deco-2.svg" alt="" style="left:488px;top:177px;width:252.215px;height:313.578px">
       <img src="a/deco-3.svg" alt="" style="left:488px;top:489px;width:287.922px;height:160.12px">
@@ -413,7 +449,7 @@ a:hover .roll .c,.roll.go .c{transform:translateY(-1.25em)}
   <div class="stack" id="stack">
     <article class="icard c1" data-r>
       <img class="bgr" src="a/card1-bg.svg" alt="">
-      <div class="vis"><div class="dots"></div><img class="ill" src="a/ill-problem.svg" alt="Payments held back by chargebacks, fees and limits"></div>
+      <div class="vis"><div class="dots"></div><img class="ill" src="a/ill-problem.svg" alt="Payments held back by chargebacks, fees and limits"><svg class="ill fl" id="fl1" viewBox="0 0 454 454" aria-hidden="true"></svg></div>
       <span class="num"><img src="a/label-line.svg" alt=""><b>01</b></span>
       <h3 data-l><span class="ln"><span>When Payments Hold</span></span><span class="ln" style="--k:1"><span>Your Business Back</span></span></h3>
       <img class="dl dx l" src="a/desc-line.svg" alt="">
@@ -424,7 +460,7 @@ a:hover .roll .c,.roll.go .c{transform:translateY(-1.25em)}
     </article>
     <article class="icard c2" data-r>
       <img class="bgr" src="a/card2-bg.svg" alt="">
-      <div class="vis"><div class="dots"></div><img class="glow" src="a/glow-ell.svg" alt=""><img class="ill" src="a/ill-voltage.svg" alt="Voltage moves USD to Bitcoin instantly"></div>
+      <div class="vis"><div class="dots"></div><img class="glow" src="a/glow-ell.svg" alt=""><img class="ill" src="a/ill-voltage.svg" alt="Voltage moves USD to Bitcoin instantly"><svg class="ill fl" id="fl2" viewBox="0 0 386 340" aria-hidden="true"></svg></div>
       <span class="num"><img src="a/label-line.svg" alt=""><b>02</b></span>
       <h3 data-l><span class="ln"><span>Move Money</span></span><span class="ln" style="--k:1"><span>Without Limits</span></span></h3>
       <img class="dl dx l" src="a/desc-line.svg" alt="">
@@ -447,7 +483,7 @@ a:hover .roll .c,.roll.go .c{transform:translateY(-1.25em)}
   </div>
   <span class="tag" data-f>Solutions</span>
   <h2 data-l><span class="ln"><span>Serving the <span class="grad">financial</span></span></span><span class="ln" style="--k:1"><span><span class="grad">platforms</span> of the future</span></span></h2>
-  <div class="plat" data-r><img src="a/platforms.jpg" alt="Voltage connects payment service providers, neo-banks, exchanges, wallets and iGaming"></div>
+  <div class="plat" data-r><svg class="fl" id="flp" viewBox="0 0 1164 542" aria-hidden="true"></svg><img src="a/platforms.jpg" alt="Voltage connects payment service providers, neo-banks, exchanges, wallets and iGaming"></div>
   <i class="hl wide dx" style="left:260px;top:975px;width:1400px"></i>
   <div class="rows" id="rows">
     <a class="row" href="#start"><i class="bgon"></i><img class="v" src="a/row-v.svg" alt=""><span class="num"><img src="a/label-line.svg" alt=""><b>01</b></span><h3>Financial exchanges</h3><p class="p14">For exchanges, every second counts and every basis point matters.</p><img class="ic" src="a/ic-wrench.svg" alt=""><span class="link"><span class="roll">Book a call</span><img src="a/arrow-ne.svg" alt=""></span><img class="corner tl" src="a/corner.svg" alt=""><img class="corner tr" src="a/corner.svg" alt=""><img class="corner bl" src="a/corner.svg" alt=""><img class="corner br" src="a/corner.svg" alt=""><i class="hl"></i></a>
@@ -523,6 +559,7 @@ a:hover .roll .c,.roll.go .c{transform:translateY(-1.25em)}
         <path pathLength="1" style="--k:5" d="M582 372L943 580M938.7 573.5L943 580L935.2 579.5"/>
         <path pathLength="1" style="--k:6" d="M582 372L342 675M349.1 671.7L342 675L343.6 667.3"/>
       </g>
+      <g class="fl" id="flc"></g>
     </svg>
     <h2 data-l><span class="ln"><span>Millions of payments.</span></span><span class="ln" style="--k:1"><span>Instant settlement.</span></span><span class="ln" style="--k:2"><span class="grad">Zero compromise</span></span></h2>
     <a class="link go" href="mailto:hello@example.com"><span class="roll">Get Started Now</span><img src="a/arrow-ne.svg" alt="" width="14" height="14" style="width:14px;height:14px"></a>
@@ -661,7 +698,8 @@ a:hover .roll .c,.roll.go .c{transform:translateY(-1.25em)}
   let ai = 0, at = 0;
   const setA = i => {
     ai = i; ars.forEach((r, k) => { r.classList.remove('on'); void r.offsetWidth; r.classList.toggle('on', k === i); });
-    const g = ars[i].dataset.k; chips.forEach(c => c.classList.toggle('lit', c.dataset.g === g));
+    const g = ars[i].dataset.k; let j = 0; chips.forEach(c => { const on = c.dataset.g === g; c.style.setProperty('--j', on ? j++ : 0); c.classList.toggle('lit', on); });
+    $('.dia').classList.toggle('usd', g === 'usd');
   };
   ars.forEach((r, k) => {
     r.addEventListener('pointerenter', () => { alist.classList.add('hold'); if (k !== ai) setA(k); });
@@ -671,6 +709,87 @@ a:hover .roll .c,.roll.go .c{transform:translateY(-1.25em)}
   });
   setA(0);
   if (RM) { /* no auto-advance without motion */ ars.forEach(r => r.querySelector('.bar i').style.animation = 'none'); }
+
+  // ---------- flowing payments ----------
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (svg, tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); svg.appendChild(e); return e; };
+  // a short bright dash that runs along a path once
+  const comet = (svg, d, { dur = 1400, len = .12, w = 1.6, bad = false, ease = 'cubic-bezier(.45,0,.25,1)', stop = 1 } = {}) => new Promise(res => {
+    const p = mk(svg, 'path', { d, class: 'cm' + (bad ? ' bad' : ''), pathLength: 1, 'stroke-width': w, 'stroke-dasharray': `${len} 2` });
+    const a = p.animate([{ strokeDashoffset: len, opacity: 1 }, { strokeDashoffset: -stop + (stop < 1 ? len : 0), opacity: stop < 1 ? 0 : 1 }], { duration: dur, easing: ease, fill: 'forwards' });
+    a.onfinish = () => { p.remove(); res(); };
+  });
+  const ring = (svg, x, y, { bad = false, r = 4, max = 4.5, dur = 900 } = {}) => {
+    const c = mk(svg, 'circle', { cx: x, cy: y, r, class: 'rg' + (bad ? ' bad' : ''), 'stroke-width': 1 });
+    const a = c.animate([{ transform: 'scale(1)', opacity: .95 }, { transform: `scale(${max})`, opacity: 0 }], { duration: dur, easing: 'cubic-bezier(.2,.7,.3,1)' });
+    a.onfinish = () => c.remove();
+  };
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  // run a loop only while its block is on screen
+  const live = (el, loop) => {
+    let on = false, running = false;
+    const go = async () => { if (running) return; running = true; while (on && !document.hidden) await loop(); running = false; };
+    new IntersectionObserver(es => { on = es[0].isIntersecting; if (on) go(); }, { threshold: .15 }).observe(el);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && on) go(); });
+  };
+
+  if (!RM) {
+    // hero: payments leave the card stack along the decoration lines
+    const flh = $('#flh'), C = [489, 490];
+    const ends = [[695.5, 370.1], [282.7, 609.9], [739.3, 178.2], [775.5, 645.8], [296.8, 720.9], [176, 284], [403.3, 369.2]];
+    let hk = 0;
+    live($('#hero'), async () => {
+      const [x, y] = ends[(hk = (hk + 3) % ends.length)];
+      comet(flh, `M${C[0]} ${C[1]}L${x} ${y}`, { dur: 1700, len: .16, w: 1.4 });
+      await wait(650);
+    });
+
+    // industries 01: the payment hits the wall and stops
+    const f1 = $('#fl1');
+    live($('.c1'), async () => {
+      await comet(f1, 'M63 337L185 267', { dur: 1300, len: .22, w: 1.8 });
+      ring(f1, 185.5, 267.5, { bad: true });
+      await comet(f1, 'M203 257L325 187', { dur: 1100, len: .18, w: 1.4, bad: true, stop: .45, ease: 'cubic-bezier(.2,.6,.4,1)' });
+      await wait(1100);
+    });
+
+    // industries 02: USD -> Voltage -> Bitcoin, instantly
+    const f2 = $('#fl2');
+    live($('.c2'), async () => {
+      await comet(f2, 'M58 270L156 213', { dur: 700, len: .3, w: 1.8 });
+      ring(f2, 156, 213, { max: 3.5, dur: 700 });
+      await comet(f2, 'M208 183L306 126', { dur: 700, len: .3, w: 1.8 });
+      ring(f2, 306, 126);
+      await wait(1300);
+    });
+
+    // solutions diagram: payment travels to the node of the active row
+    const flp = $('#flp'), NODE = [582, 973, 778, 386, 190];
+    live($('.plat'), async () => {
+      const i = rows.findIndex(r => r.classList.contains('on')), x = NODE[i < 0 ? 4 : i];
+      ring(flp, 693, 285, { r: 4, max: 3.5, dur: 800 });
+      await comet(flp, `M582 300V337H${x}V398`, { dur: 1500, len: .1, w: 2 });
+      ring(flp, x, 405, { r: 5, max: 4 });
+      await wait(600);
+    });
+
+    // hovering a node sends a payment there and lights its row
+    NODE.forEach((x, i) => {
+      const z = mk(flp, 'rect', { x: x - 95, y: 370, width: 190, height: 172, fill: 'transparent', style: 'pointer-events:auto;cursor:pointer' });
+      z.addEventListener('pointerenter', () => { hoverRow = rows[i]; setRow(rows[i]); comet(flp, `M582 300V337H${x}V398`, { dur: 900, len: .12, w: 2 }).then(() => ring(flp, x, 405, { r: 5, max: 4 })); });
+      z.addEventListener('pointerleave', () => { hoverRow = null; });
+      z.addEventListener('click', () => rows[i].scrollIntoView ? (lenis ? lenis.scrollTo(rows[i], { offset: -200 * Z() }) : rows[i].scrollIntoView({ behavior: 'smooth', block: 'center' })) : 0);
+    });
+
+    // CTA: payments fan out along the rays
+    const flc = $('#flc'), RAYS = [[193, 128], [850, 50], [478, 233], [842, 234], [326, 533], [943, 580], [342, 675]];
+    let ck = 0;
+    live($('#start'), async () => {
+      const [x, y] = RAYS[(ck = (ck + 4) % RAYS.length)];
+      comet(flc, `M582 372L${x} ${y}`, { dur: 1800, len: .14, w: 1.6 });
+      await wait(520);
+    });
+  }
 
   // hero card: tap to count the next payment
   let n = 11; $('#front').addEventListener('click', () => { n = n % 28 + 1; $('#cnum').textContent = n + ' / 28'; });
