@@ -223,18 +223,15 @@ a:hover .roll .c,.roll.go .c{transform:translateY(-1.25em)}
 .feat .p14{position:absolute;left:418px;top:396px;width:413px}
 .feat .link{left:1405px;top:407px}
 .fc{position:absolute;top:491px;width:257px;height:278px;padding:24px 16px;overflow:hidden;isolation:isolate}
-.fc::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(260px circle at var(--x,50%) var(--y,30%),#A98BFF59,#8E64FF1f 45%,transparent 72%),linear-gradient(160deg,#8E64FF3d 0%,#6633EE14 55%,transparent 100%);opacity:0;transition:opacity .5s ease}
-.fc::after{content:"";position:absolute;inset:0;padding:1px;pointer-events:none;background:radial-gradient(300px circle at var(--x,50%) var(--y,30%),#E2D7FF,#8E64FF 45%,#8E64FF33 80%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .5s ease}
-.fc:hover::after{opacity:1}
-.fc h3{transition:color .5s ease}
-.fc:hover h3{background:linear-gradient(90deg,#fff 0%,#D9CCFF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fc::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(300px circle at var(--x,50%) var(--y,30%),#B79CFF66,transparent 70%),url(a/hero-bg.png) center/cover;opacity:0;transition:opacity .6s ease}
+.fc.f2::before,.fc.f4::before{background:radial-gradient(300px circle at var(--x,50%) var(--y,30%),#B79CFF66,transparent 70%),url(a/card-grad2.png) center/cover}
 .fc:hover::before{opacity:1}
 .fc h3{font:600 16px/18px var(--sans);letter-spacing:-.48px;width:150px}
 .fc .p14{position:absolute;left:16px;top:auto;bottom:16px;width:215px;opacity:.8}
 .fc img.i{position:absolute;right:16px;top:16px}
-.fc.f1{left:410px;background:url(a/hero-bg.png) center/cover}
+.fc.f1{left:410px;background:linear-gradient(180deg,#ffffff1a,#ffffff0d)}
 .fc.f2{left:691px;background:linear-gradient(180deg,#ffffff1a,#ffffff0d)}
-.fc.f3{left:972px;background:url(a/card-grad2.png) center/cover}
+.fc.f3{left:972px;background:linear-gradient(180deg,#ffffff1a,#ffffff0d)}
 .fc.f4{left:1253px;background:linear-gradient(180deg,#ffffff1a,#ffffff0d)}
 .mo .fc{opacity:0;transition:opacity 1s ease;transition-delay:calc(var(--k) * 110ms)}
 .mo .fcs.in .fc{opacity:1}
@@ -330,8 +327,6 @@ svg.fl{position:absolute;overflow:visible;pointer-events:none}
 .row.on .num b{background:#fff;color:#010314}
 
 /* feature cards: slow gradient drift + icon micro-motion */
-.mo .fc.f1,.mo .fc.f3{background-size:170% 170%;animation:drift 16s ease-in-out infinite alternate}
-.mo .fc.f3{animation-duration:19s;animation-direction:alternate-reverse}
 @keyframes drift{0%{background-position:0% 30%}100%{background-position:100% 70%}}
 .fc img.i{transition:rotate .9s var(--ease)}
 .fc.f1:hover img.i{rotate:360deg}
