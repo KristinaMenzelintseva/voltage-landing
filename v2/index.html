@@ -36,7 +36,7 @@ section,header,footer{position:relative}
 .link img{width:10.55px;height:10.55px;transition:rotate .5s var(--ease)}
 .link:hover img{rotate:45deg}
 .hl{position:absolute;height:1px;background:#ffffff1a}
-.vl{position:absolute;width:1px;background:#ffffff1a}
+.vl{position:absolute;width:1px;background:#ffffff1a;z-index:3;pointer-events:none}
 .corner{position:absolute;width:11.2px;height:5.15px}
 .corner.tl{transform:scaleY(-1)}.corner.tr{transform:scale(-1,-1)}.corner.br{transform:scaleX(-1)}
 
@@ -134,28 +134,42 @@ a:hover .roll .c,.roll.go .c{transform:translateY(-1.25em)}
 .hero .mail{left:1565px;top:1162px;font:400 16px/18px var(--sans);letter-spacing:-.48px}
 .hero .glyph{left:1869px;top:1162px;font:500 16px/18px var(--sans)}
 
-/* ---------- industries ---------- */
-.ind{height:1494px;background:var(--bg2)}
-.ind .tag{left:930px;top:160px;width:60px;justify-content:center}
-.ind h2{position:absolute;left:497px;top:240px;width:926px;text-align:center;font:500 52px/54px var(--tight);letter-spacing:-2px}
-.stack{position:absolute;left:496px;top:443px;width:927px;height:930px}
-.icard{position:sticky;top:110px;width:927px;height:454px;background:var(--bg2);overflow:hidden;transition:filter .2s linear}
-.icard+.icard{margin-top:22px}
-.icard .bgr{position:absolute;left:0;top:0;width:925.98px;height:454.2px;pointer-events:none}
-.icard .num{top:35px}
-.icard h3{position:absolute;font:500 32px/31px var(--tight);letter-spacing:-1px;width:300px}
-.icard .dl{position:absolute;width:389px;height:1px}
-.icard .p{position:absolute;width:391px;font:400 14px/16px var(--tight);color:#ffffff99;letter-spacing:-.28px}
-.icard .vis{position:absolute;top:0;height:454px;overflow:hidden}
-.icard .dots{position:absolute;inset:0;background:url(a/dots.png) 0 0/217px 217px;opacity:.6}
-.c1 .num{left:32px}.c1 h3{left:32px;top:82px}.c1 .dl{left:32px;top:360px}.c1 .p{left:32px;top:376px}
-.c1 .vis{left:473px;width:454px}
-.c2 .vis{left:0;width:463px}
-.c2 .num{left:505px;top:35px}.c2 h3{left:505px;top:82px}.c2 .dl{left:505px;top:360px}.c2 .p{left:505px;top:376px}
-.c2 .glow{position:absolute;left:-111px;top:121px;width:696px;height:696px}
-.c2 .ill{position:absolute;left:43px;top:57px;width:386px;height:340px}
-.c1 .ill{position:absolute;left:0;top:0;width:454px;height:454px}
-.icard .shade{position:absolute;inset:0;background:#010314;opacity:var(--dim,0);pointer-events:none}
+/* ---------- industries (pinned scene) ---------- */
+.ind{height:1800px;background:var(--bg2)}
+.pin{position:sticky;top:0;height:900px;overflow:hidden}
+.ind .tag{left:421px;top:118px}
+.ind h2{position:absolute;left:418px;top:160px;width:720px;font:500 52px/54px var(--tight);letter-spacing:-2px}
+.icount{position:absolute;right:418px;top:178px;font:400 14px/16px var(--mono);color:#ffffff66;letter-spacing:.04em}
+.icount b{font-weight:400;color:#fff}
+.ilist{position:absolute;left:378px;top:300px;width:466px;height:540px}
+.it{position:relative;display:block;width:100%;height:270px;padding:36px 40px 0 40px;text-align:left;border:0;background:none;color:#fff;font:inherit;cursor:pointer;transition:background-color .6s ease}
+.it+.it{border-top:1px solid #ffffff1a}
+.it>*{transition:opacity .6s ease}
+.it:not(.on)>*:not(.pr){opacity:.38}
+.it:not(.on):hover>*:not(.pr){opacity:.7}
+.it.on{background:#ffffff06}
+.it .num{position:static;display:inline-flex}
+.it .st{position:absolute;right:40px;top:36px;font:400 12px/14px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#ffffff80}
+.it h3{margin-top:28px;font:500 32px/31px var(--tight);letter-spacing:-1px}
+.it p{margin-top:40px;width:380px;font:400 14px/16px var(--tight);color:#ffffff99;letter-spacing:-.28px}
+.it .pr{position:absolute;left:40px;right:40px;bottom:16px;height:1px;background:#ffffff1f}
+.it .pr i{position:absolute;inset:0;background:#8E64FF;transform:scaleX(var(--p,0));transform-origin:left}
+.stage2{position:absolute;left:845px;top:300px;width:697px;height:540px;overflow:hidden}
+.stage2 .dots{position:absolute;inset:0;background:url(a/dots.png) 0 0/217px 217px;opacity:.5}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s linear .5s}
+.scene.on{opacity:1;visibility:visible;transition:opacity .5s ease .15s}
+#as1{position:absolute;left:122px;top:30px;width:454px;height:454px}
+#as1 .ill{position:absolute;left:0;top:0;width:454px;height:454px}
+#as1 [id="Ellipse 1"]{display:none}
+#as1 .glow{position:absolute;left:-121px;top:-91px;width:696px;height:696px;opacity:.85}
+#as2{position:absolute;left:156px;top:92px;width:386px;height:340px;overflow:visible}
+#as2 .ill{position:absolute;left:0;top:0;width:386px;height:340px}
+#as2 .glow{position:absolute;left:-154px;top:64px;width:696px;height:696px}
+.cap{position:absolute;left:24px;bottom:20px;height:14px;font:400 12px/14px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#ffffff99}
+.cap span{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;transition:opacity .5s ease}
+.cap span.on{opacity:1;transition-delay:.2s}
+.cap .c-a::before,.cap .c-b::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:10px;vertical-align:1px}
+.cap .c-a::before{background:#FF6B8A}.cap .c-b::before{background:#8E64FF}
 
 /* ---------- solutions ---------- */
 .sol{height:2230px;background:var(--bg2)}
@@ -333,22 +347,24 @@ svg.fl{position:absolute;overflow:visible;pointer-events:none}
   .hero .body{width:auto;margin-top:28px}
   .hero .mail{margin-top:16px}.hero .glyph{display:none}
   .ind,.sol,.feat,.ast,.cta,.ftr{height:auto;padding:72px 20px}
-  .ind .tag{display:table;margin:0 auto 20px;width:auto}
-  .ind h2{width:auto;font-size:36px;line-height:38px;letter-spacing:-1.4px}
+  .pin{position:relative;height:auto;overflow:visible;display:flex;flex-direction:column;align-items:flex-start}
+  .stage2{order:5;align-self:stretch}.ilist{order:6;align-self:stretch}
+  .cap span{white-space:normal;right:0}
+  .ind .tag{display:inline-flex}
+  .ind h2{width:auto;font-size:36px;line-height:38px;letter-spacing:-1.4px;margin-top:22px}
+  .icount{position:relative;right:auto;top:auto;margin-top:14px}
   .ind .vl,.sol .vl,.feat .vl,.ast .vl,.ftr .vl,.hl.wide,.corner.sc{display:none}
-  .stack{position:relative;left:auto;top:auto;width:auto;height:auto;margin-top:40px}
-  .icard{position:relative;top:auto;width:auto;height:auto;display:flex;flex-direction:column;padding:28px 20px 24px;border:1px solid #ffffff1a}
-  .icard+.icard{margin-top:16px}
-  .icard .bgr{width:200%;height:100%}
-  .c2 .bgr{left:-100%}
-  .icard .num,.icard h3,.icard .dl,.icard .p{position:relative;left:auto!important;top:auto!important;width:auto}
-  .icard h3{margin-top:24px;font-size:28px;line-height:28px}
-  .icard .vis{position:relative;left:auto!important;width:auto;height:330px;margin:24px -20px;order:5}
-  .c1 .ill{left:50%;top:50%;transform:translate(-50%,-50%) scale(.75)}
-  .c2 .ill{left:50%;top:50%;transform:translate(-50%,-50%) scale(.8)}
-  .c2 .glow{left:50%;top:50%;transform:translate(-50%,-30%)}
-  .icard .dl{max-width:100%;margin-top:6px}.icard .p{margin-top:16px;order:6}
-  .icard .dl{order:6}
+  .stage2{position:relative;left:auto;top:auto;width:auto;height:360px;margin:32px -20px 0;border-top:1px solid #ffffff1a;border-bottom:1px solid #ffffff1a}
+  #as1,#as2{left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--iz,.72))}
+  #as2{transform:translate(-50%,-55%) scale(var(--iz,.72))}
+  .cap{left:16px;right:16px;bottom:14px;font-size:10px}
+  .ilist{position:relative;left:auto;top:auto;width:auto;height:auto;margin-top:8px}
+  .it{height:auto;padding:24px 0 34px}
+  .it .st{right:0;top:24px}
+  .it h3{margin-top:18px;font-size:28px;line-height:28px}
+  .it p{margin-top:14px;width:auto}
+  .it .pr{left:0;right:0;bottom:16px}
+  .it.on{background:none}
   .sol h2,.feat h2,.ast h2{width:auto;font-size:40px;line-height:40px;letter-spacing:-2px;margin-top:22px}
   .tag{display:inline-flex}
   .plat{position:relative;left:auto;top:auto;width:auto;height:auto;margin:40px -20px 0}
@@ -457,16 +473,32 @@ svg.fl{position:absolute;overflow:visible;pointer-events:none}
 
 <!-- INDUSTRIES -->
 <section class="ind" id="industries">
-  <i class="abs vl" style="left:496px;top:0;height:1494px"></i>
-  <i class="abs vl" style="left:1423px;top:0;height:1494px"></i>
-  <span class="tag" data-f>Industries</span>
-  <h2 data-l><span class="ln"><span>Designed for the challenges</span></span><span class="ln" style="--k:1"><span>of <span class="grad">modern business</span></span></span></h2>
-  <i class="hl wide dx" style="left:260px;top:442px;width:1400px"></i>
-  <i class="hl wide dx" style="left:260px;top:1373px;width:1400px"></i>
-  <div class="stack" id="stack">
-    <article class="icard c1" data-r>
-      <img class="bgr" src="a/card1-bg.svg" alt="">
-      <div class="vis asm" id="as1"><div class="dots"></div><svg class="ill asm-svg" role="img" aria-label="Payments held back by chargebacks, fees and limits" width="454" height="454" viewBox="0 0 454 454" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <div class="pin" id="pin">
+    <i class="abs vl" style="left:377px;top:0;height:900px"></i>
+    <i class="abs vl" style="left:1541px;top:0;height:900px"></i>
+    <span class="tag" data-f>Industries</span>
+    <h2 data-l><span class="ln"><span>Designed for the challenges</span></span><span class="ln" style="--k:1"><span>of <span class="grad">modern business</span></span></span></h2>
+    <p class="icount" data-f><b id="icur">01</b> / 02</p>
+    <i class="hl wide dx" style="left:260px;top:300px;width:1400px"></i>
+    <i class="hl wide dx" style="left:260px;top:840px;width:1400px"></i>
+    <i class="abs vl dy t" style="left:844px;top:300px;height:540px"></i>
+    <div class="ilist" id="ilist">
+      <button class="it on" data-i="0" type="button">
+        <span class="num"><img src="a/label-line.svg" alt=""><b>01</b></span><span class="st">Today</span>
+        <h3>When Payments Hold<br>Your Business Back</h3>
+        <p>Many businesses hit a wall: fees eat margins, chargebacks slow momentum, and payment rails limit who they can serve.</p>
+        <i class="pr"><i></i></i>
+      </button>
+      <button class="it" data-i="1" type="button">
+        <span class="num"><img src="a/label-line.svg" alt=""><b>02</b></span><span class="st">With Voltage</span>
+        <h3>Move Money<br>Without Limits</h3>
+        <p>Many businesses hit a wall: fees eat margins, chargebacks slow momentum, and payment rails limit who they can serve.</p>
+        <i class="pr"><i></i></i>
+      </button>
+    </div>
+    <div class="stage2" id="stage2">
+      <div class="dots"></div>
+      <div class="scene s1 on"><div class="vis asm" id="as1"><img class="glow a-fade" src="a/glow-ell.svg" alt="" style="--t:0"><svg class="ill asm-svg" role="img" aria-label="Payments held back by chargebacks, fees and limits" width="454" height="454" viewBox="0 0 454 454" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g id="4">
 <g id="Section">
 <g id="Frame 8">
@@ -607,18 +639,8 @@ svg.fl{position:absolute;overflow:visible;pointer-events:none}
 <rect width="2" height="48" fill="white" transform="translate(342 75)"/>
 </clipPath>
 </defs>
-</svg><svg class="ill fl" id="fl1" viewBox="0 0 454 454" aria-hidden="true"></svg></div>
-      <span class="num"><img src="a/label-line.svg" alt=""><b>01</b></span>
-      <h3 data-l><span class="ln"><span>When Payments Hold</span></span><span class="ln" style="--k:1"><span>Your Business Back</span></span></h3>
-      <img class="dl dx l" src="a/desc-line.svg" alt="">
-      <p class="p">Many businesses hit a wall: fees eat margins, chargebacks slow momentum, and payment rails limit who they can serve.</p>
-      <img class="corner tl sc" src="a/corner.svg" alt="" style="left:0;top:0"><img class="corner tr sc" src="a/corner.svg" alt="" style="right:0;top:0">
-      <img class="corner bl sc" src="a/corner.svg" alt="" style="left:0;bottom:0"><img class="corner br sc" src="a/corner.svg" alt="" style="right:0;bottom:0">
-      <i class="shade"></i>
-    </article>
-    <article class="icard c2" data-r>
-      <img class="bgr" src="a/card2-bg.svg" alt="">
-      <div class="vis asm" id="as2"><div class="dots"></div><img class="glow" src="a/glow-ell.svg" alt=""><svg class="ill asm-svg" role="img" aria-label="Voltage moves USD to Bitcoin instantly" width="386" height="340" viewBox="0 0 386 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+</svg><svg class="ill fl" id="fl1" viewBox="0 0 454 454" aria-hidden="true"></svg></div></div>
+      <div class="scene s2"><div class="vis asm" id="as2"><img class="glow" src="a/glow-ell.svg" alt=""><svg class="ill asm-svg" role="img" aria-label="Voltage moves USD to Bitcoin instantly" width="386" height="340" viewBox="0 0 386 340" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g id="4">
 <g id="Section">
 <g id="Frame 8">
@@ -667,14 +689,11 @@ svg.fl{position:absolute;overflow:visible;pointer-events:none}
 <rect width="463" height="454" fill="white" transform="translate(-43 -57)"/>
 </clipPath>
 </defs>
-</svg><svg class="ill fl" id="fl2" viewBox="0 0 386 340" aria-hidden="true"></svg></div>
-      <span class="num"><img src="a/label-line.svg" alt=""><b>02</b></span>
-      <h3 data-l><span class="ln"><span>Move Money</span></span><span class="ln" style="--k:1"><span>Without Limits</span></span></h3>
-      <img class="dl dx l" src="a/desc-line.svg" alt="">
-      <p class="p">Many businesses hit a wall: fees eat margins, chargebacks slow momentum, and payment rails limit who they can serve.</p>
-      <img class="corner tl sc" src="a/corner.svg" alt="" style="left:0;top:0"><img class="corner tr sc" src="a/corner.svg" alt="" style="right:0;top:0">
-      <img class="corner bl sc" src="a/corner.svg" alt="" style="left:0;bottom:0"><img class="corner br sc" src="a/corner.svg" alt="" style="right:0;bottom:0">
-    </article>
+</svg><svg class="ill fl" id="fl2" viewBox="0 0 386 340" aria-hidden="true"></svg></div></div>
+      <p class="cap"><span class="c-a on">Payment delayed — blocked by fees, chargebacks, limits</span><span class="c-b">Payment settled — USD to Bitcoin, instantly</span></p>
+      <img class="corner tl" src="a/corner.svg" alt="" style="left:0;top:0"><img class="corner tr" src="a/corner.svg" alt="" style="right:0;top:0">
+      <img class="corner bl" src="a/corner.svg" alt="" style="left:0;bottom:0"><img class="corner br" src="a/corner.svg" alt="" style="right:0;bottom:0">
+    </div>
   </div>
 </section>
 
@@ -893,16 +912,32 @@ svg.fl{position:absolute;overflow:visible;pointer-events:none}
     stackFx(); rowFx();
   };
 
-  // industries: stacked cards — first card dims while the second slides over it
-  const c1 = $('.icard.c1'), c2 = $('.icard.c2');
-  const stackFx = () => {
-    if (innerWidth < 1100) { c1.style.setProperty('--dim', 0); c1.style.transform = ''; return; }
-    const a = c1.getBoundingClientRect(), b = c2.getBoundingClientRect();
-    const gap = (b.top - a.top) / Z();                 // 476 -> 0 while stacking
-    const p = Math.max(0, Math.min(1, 1 - gap / 476));
-    c1.style.setProperty('--dim', (p * .7).toFixed(3));
-    c1.style.transform = `scale(${(1 - p * .04).toFixed(4)})`;
+  // industries: pinned scene — scroll switches problem -> solution
+  const ind = $('#industries'), its = $$('.it'), scenes = $$('.scene'), caps = $$('.cap span');
+  let cur = -1;
+  const setScene = (i, force) => {
+    if (i === cur && !force) return; cur = i;
+    its.forEach((t, k) => t.classList.toggle('on', k === i));
+    scenes.forEach((t, k) => t.classList.toggle('on', k === i));
+    caps.forEach((t, k) => t.classList.toggle('on', k === i));
+    $('#icur').textContent = '0' + (i + 1);
+    const el = scenes[i].querySelector('.asm');
+    if (window.rebuild) rebuild(el);
   };
+  const travel = () => (ind.offsetHeight - 900) * Z();
+  const stackFx = () => {
+    if (innerWidth < 1100) return;
+    const r = ind.getBoundingClientRect(), t = travel();
+    const p = Math.max(0, Math.min(1, -r.top / t));
+    its[0].style.setProperty('--p', Math.min(1, p * 2).toFixed(3));
+    its[1].style.setProperty('--p', Math.max(0, p * 2 - 1).toFixed(3));
+    if (r.top < innerHeight * .6 && r.bottom > 0) setScene(p < .5 ? 0 : 1);
+  };
+  its.forEach((t, k) => t.addEventListener('click', () => {
+    if (innerWidth < 1100) { setScene(k); its.forEach((x, j) => x.style.setProperty('--p', j === k ? 1 : 0)); return; }
+    const y = ind.getBoundingClientRect().top + scrollY + travel() * (k ? .62 : 0) + 2;
+    lenis ? lenis.scrollTo(y, { duration: 1.2 }) : scrollTo({ top: y, behavior: 'smooth' });
+  }));
 
   // solutions: the row closest to the reading line becomes active
   const rows = $$('.row'); let hoverRow = null;
@@ -970,7 +1005,14 @@ svg.fl{position:absolute;overflow:visible;pointer-events:none}
   const built = new Map();
   $$('.asm').forEach(el => { let r; built.set(el, new Promise(res => r = res)); el._done = r; });
   const aio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('built'); setTimeout(e.target._done, RM ? 0 : 2300); aio.unobserve(e.target); } }), { threshold: .3 });
-  requestAnimationFrame(() => requestAnimationFrame(() => { $$('.asm').forEach(el => { el.classList.add('armed'); aio.observe(el); }); }));
+  // re-assemble an illustration from scratch (used when the industries scene switches)
+  window.rebuild = el => {
+    el.classList.remove('armed', 'built'); void el.getBoundingClientRect();
+    let r; built.set(el, new Promise(res => r = res)); el._done = r;
+    requestAnimationFrame(() => requestAnimationFrame(() => { el.classList.add('armed', 'built'); setTimeout(r, RM ? 0 : 2300); }));
+  };
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); if (cur < 0) setScene(0, true); else rebuild(scenes[cur].querySelector('.asm')); } }, { threshold: .25 }).observe($('#stage2'));
+  requestAnimationFrame(() => requestAnimationFrame(() => { $$('.asm').forEach(el => { el.classList.add('armed'); if (!el.closest('.scene')) aio.observe(el); }); }));
   const ready = el => built.get(el) || Promise.resolve();
 
   // ---------- flowing payments ----------
@@ -1009,8 +1051,10 @@ svg.fl{position:absolute;overflow:visible;pointer-events:none}
 
     // industries 01: the payment hits the wall and stops
     const f1 = $('#fl1');
-    live($('.c1'), async () => {
+    live($('#stage2'), async () => {
+      if (!scenes[0].classList.contains('on')) { await wait(250); return; }
       await ready($('#as1'));
+      if (!scenes[0].classList.contains('on')) return;
       await comet(f1, 'M63 337L185 267', { dur: 1300, len: .22, w: 1.8 });
       ring(f1, 185.5, 267.5, { bad: true });
       await comet(f1, 'M203 257L325 187', { dur: 1100, len: .18, w: 1.4, bad: true, stop: .45, ease: 'cubic-bezier(.2,.6,.4,1)' });
@@ -1019,8 +1063,10 @@ svg.fl{position:absolute;overflow:visible;pointer-events:none}
 
     // industries 02: USD -> Voltage -> Bitcoin, instantly
     const f2 = $('#fl2');
-    live($('.c2'), async () => {
+    live($('#stage2'), async () => {
+      if (!scenes[1].classList.contains('on')) { await wait(250); return; }
       await ready($('#as2'));
+      if (!scenes[1].classList.contains('on')) return;
       await comet(f2, 'M58 270L156 213', { dur: 700, len: .3, w: 1.8 });
       ring(f2, 156, 213, { max: 3.5, dur: 700 });
       await comet(f2, 'M208 183L306 126', { dur: 700, len: .3, w: 1.8 });
