@@ -7,7 +7,7 @@
 <meta name="description" content="Voltage makes it dead simple to scale your business using the fastest, most permissionless payments network in the entire world.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Inter+Tight:wght@400;500&family=Geist+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Inter+Tight:wght@400;500&family=Geist+Mono&family=DM+Sans:opsz,wght@9..40,500&display=swap" rel="stylesheet">
 <style>
 html.lenis,html.lenis body{height:auto}.lenis.lenis-stopped{overflow:clip}.lenis.lenis-smooth iframe{pointer-events:none}
 :root{
@@ -603,10 +603,20 @@ html:not(.mo) .amb{display:none}
   .cell span{font-size:17px;line-height:24px}
   .stat .v{font-size:44px}
 }
+/* floating "Check live website" pill: shown only outside the live site (e.g. Figma preview) */
+.livepill{position:fixed;left:50%;bottom:24px;z-index:80;translate:-50% 0;display:flex;align-items:center;gap:10px;padding:8px 20px 8px 8px;background:#202021;border-radius:1000px;color:#fff;text-decoration:none;box-shadow:0 12px 32px #0000008c;font-family:"DM Sans",var(--sans);font-weight:500;font-size:18px;line-height:24px;letter-spacing:-.7px;white-space:nowrap;font-variation-settings:"opsz" 14;transition:background-color .3s,translate .5s var(--ease),opacity .5s}
+.livepill i{width:32px;height:32px;border-radius:1000px;background:#ffffff33;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background-color .3s}
+.livepill i img{width:14.32px;height:14.32px;rotate:90deg;transition:rotate .5s var(--ease)}
+.livepill span{text-decoration:underline;text-decoration-thickness:from-font;text-underline-position:from-font}
+.livepill:hover{background:#2a2a2c}.livepill:hover i{background:var(--blue)}.livepill:hover i img{rotate:135deg}
+.livepill:focus-visible{outline:2px solid var(--bluel);outline-offset:3px}
+html.mo .livepill{animation:pillIn .8s var(--ease) 1.2s backwards}
+@keyframes pillIn{from{opacity:0;translate:-50% 24px}}
 </style>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("mo")</script>
 </head>
 <body>
+<a class="livepill" id="livepill" href="https://kristinamenzelintseva.github.io/voltage-landing/" target="_blank" rel="noopener"><i><img src="a/link.svg" alt="" width="14" height="14"></i><span>Check live website</span></a>
 
 <header class="hdr">
   <a href="#top" class="logo" aria-label="Voltage home"><img src="a/logo.svg" alt="Voltage" width="128" height="21"></a>
@@ -1086,6 +1096,7 @@ html:not(.mo) .amb{display:none}
   const fit = () => {
     const w = document.documentElement.clientWidth;
     document.body.style.zoom = (w >= 1100 && w < 1920) ? w / 1920 : '';
+    const lp = document.getElementById('livepill'); if (lp) lp.style.zoom = (w >= 1100 && w < 1920) ? 1920 / w : '';
     const rec = $('#rec');
     rec.style.setProperty('--rz', w < 1100 ? Math.min(1, (w - 40) / 476) : 1);
   };
@@ -1424,5 +1435,6 @@ html:not(.mo) .amb{display:none}
   });
 })();
 </script>
+<script>if (location.hostname === 'kristinamenzelintseva.github.io') { const lp = document.getElementById('livepill'); lp.parentNode.removeChild(lp); }</script>
 </body>
 </html>
