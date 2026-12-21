@@ -134,14 +134,39 @@ a:hover .roll .c,.roll.go .c{transform:translateY(-1.25em)}
 .hero .mail{left:1565px;top:1162px;font:400 16px/18px var(--sans);letter-spacing:-.48px}
 .hero .glyph{left:1869px;top:1162px;font:500 16px/18px var(--sans)}
 
+/* hero: pointer spotlight + scroll-linked depth */
+.hero .spot{position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px circle at var(--mx,50%) var(--my,45%),#A98BFF33,#8E64FF14 40%,transparent 70%);opacity:0;transition:opacity .6s ease;mix-blend-mode:screen}
+.hero.lit .spot{opacity:1}
+.card.front::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(240px circle at var(--cx,50%) var(--cy,50%),#ffffff38,transparent 65%);opacity:0;transition:opacity .4s ease}
+.card.front:hover::before{opacity:1}
+.card.front{cursor:pointer}
+.hint{left:1205px;top:770px;font:500 11px/14px var(--mono,monospace);letter-spacing:.12em;text-transform:uppercase;color:#ffffffa6;display:flex;gap:8px;align-items:center}
+.hint::before{content:"";width:6px;height:6px;border-radius:50%;background:#A98BFF;box-shadow:0 0 0 0 #A98BFF80;animation:hintp 2s ease infinite}
+@keyframes hintp{0%{box-shadow:0 0 0 0 #A98BFF80}70%,100%{box-shadow:0 0 0 8px #A98BFF00}}
+.mo .cards.fan .card.teal{translate:-60px 18px}
+.mo .cards.fan .card.red{translate:60px 18px}
+.mo .cards.fan .card.front{translate:0 -14px}
+.hero .bgi{transform:translate3d(0,calc(var(--hp,0)*160px),0) scale(calc(1 + var(--hp,0)*.12))}
+.hero .stage{position:absolute;inset:0;transform:translate3d(0,calc(var(--hp,0)*-90px),0)}
+.hero .deco{transform:rotate(calc(var(--hp,0)*18deg)) scale(calc(1 + var(--hp,0)*.18))}
+.card.teal{transform:translate3d(calc(var(--hp,0)*-240px),calc(var(--hp,0)*50px),0) rotate(calc(var(--hp,0)*-9deg))}
+.card.red{transform:translate3d(calc(var(--hp,0)*240px),calc(var(--hp,0)*50px),0) rotate(calc(var(--hp,0)*9deg))}
+.card.front{transform:translate3d(0,calc(var(--hp,0)*-40px),0) scale(calc(1 - var(--hp,0)*.06))}
+.hero h1{transform:translate3d(calc(var(--hp,0)*-110px),0,0)}
+.hero .h2{transform:translate3d(calc(var(--hp,0)*110px),0,0)}
+.hero .kick,.hero .body,.hero .mail,.hero .glyph,.hero .hint{transform:translate3d(0,calc(var(--hp,0)*-60px),0)}
+.hero .hx{transform:scaleX(calc(1 - var(--hp,0)*.5))}
+
 /* ---------- industries (pinned scene) ---------- */
-.ind{height:2000px;background:var(--bg2)}
-.pin{position:sticky;top:0;height:1000px;overflow:hidden}
-.ind .tag{left:421px;top:118px}
-.ind h2{position:absolute;left:418px;top:160px;width:720px;font:500 52px/54px var(--tight);letter-spacing:-2px}
-.icount{position:absolute;right:418px;top:178px;font:400 14px/16px var(--mono);color:#ffffff66;letter-spacing:.04em}
+.ind{height:1000px;background:var(--bg2)}
+.pin{position:relative;height:1000px;overflow:hidden}
+.pin-in{position:absolute;left:0;top:40px;width:1920px;height:900px}
+.ivl{top:0;bottom:0}
+.ind .tag{left:421px;top:58px}
+.ind h2{position:absolute;left:418px;top:100px;width:720px;font:500 52px/54px var(--tight);letter-spacing:-2px}
+.icount{position:absolute;right:418px;top:118px;font:400 14px/16px var(--mono);color:#ffffff66;letter-spacing:.04em}
 .icount b{font-weight:400;color:#fff}
-.ilist{position:absolute;left:378px;top:300px;width:466px;height:660px}
+.ilist{position:absolute;left:378px;top:240px;width:466px;height:660px}
 .it{position:relative;display:block;width:100%;height:330px;padding:44px 40px 0 40px;text-align:left;border:0;background:none;color:#fff;font:inherit;cursor:pointer;transition:background-color .6s ease}
 .it+.it{border-top:1px solid #ffffff1a}
 .it>*{transition:opacity .6s ease}
@@ -152,7 +177,7 @@ a:hover .roll .c,.roll.go .c{transform:translateY(-1.25em)}
 .it .st{position:absolute;right:40px;top:44px;font:400 12px/14px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#ffffff80}
 .it h3{margin-top:36px;font:500 36px/35px var(--tight);letter-spacing:-1.2px}
 .it p{margin-top:72px;width:380px;font:400 14px/16px var(--tight);color:#ffffff99;letter-spacing:-.28px}
-.stage2{position:absolute;left:845px;top:300px;width:697px;height:660px;overflow:hidden}
+.stage2{position:absolute;left:845px;top:240px;width:697px;height:660px;overflow:hidden}
 .stage2 .dots{position:absolute;inset:0;background:url(a/dots.png) 0 0/217px 217px;opacity:.5}
 .scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s linear .5s}
 .scene.on{opacity:1;visibility:visible;transition:opacity .5s ease .15s}
@@ -198,7 +223,11 @@ a:hover .roll .c,.roll.go .c{transform:translateY(-1.25em)}
 .feat .p14{position:absolute;left:418px;top:396px;width:413px}
 .feat .link{left:1405px;top:407px}
 .fc{position:absolute;top:491px;width:257px;height:278px;padding:24px 16px;overflow:hidden;isolation:isolate}
-.fc::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(220px circle at var(--x,50%) var(--y,50%),#ffffff26,transparent 70%);opacity:0;transition:opacity .5s ease}
+.fc::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(260px circle at var(--x,50%) var(--y,30%),#A98BFF59,#8E64FF1f 45%,transparent 72%),linear-gradient(160deg,#8E64FF3d 0%,#6633EE14 55%,transparent 100%);opacity:0;transition:opacity .5s ease}
+.fc::after{content:"";position:absolute;inset:0;padding:1px;pointer-events:none;background:radial-gradient(300px circle at var(--x,50%) var(--y,30%),#E2D7FF,#8E64FF 45%,#8E64FF33 80%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .5s ease}
+.fc:hover::after{opacity:1}
+.fc h3{transition:color .5s ease}
+.fc:hover h3{background:linear-gradient(90deg,#fff 0%,#D9CCFF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .fc:hover::before{opacity:1}
 .fc h3{font:600 16px/18px var(--sans);letter-spacing:-.48px;width:150px}
 .fc .p14{position:absolute;left:16px;top:auto;bottom:16px;width:215px;opacity:.8}
@@ -344,8 +373,13 @@ svg.fl{position:absolute;overflow:visible;pointer-events:none}
   .hero .h2{text-align:left;font-size:44px;line-height:42px;letter-spacing:-2.4px;margin-top:6px}
   .hero .body{width:auto;margin-top:28px}
   .hero .mail{margin-top:16px}.hero .glyph{display:none}
+  .hero .hint{display:none}
+  .hero .stage{position:relative;inset:auto;transform:none}
+  .hero h1,.hero .h2,.hero .kick,.hero .body,.hero .mail,.hero .bgi,.hero .hx{transform:none}
   .ind,.sol,.feat,.ast,.cta,.ftr{height:auto;padding:72px 20px}
-  .pin{position:relative;height:auto;overflow:visible;display:flex;flex-direction:column;align-items:flex-start}
+  .pin{position:relative;height:auto;overflow:visible}
+  .pin-in{position:relative;top:auto;width:auto;height:auto;zoom:1;display:flex;flex-direction:column;align-items:flex-start}
+  .ind{height:auto}
   .stage2{order:5;align-self:stretch}.ilist{order:6;align-self:stretch}
   .cap span{white-space:normal;right:0}
   .ind .tag{display:inline-flex}
@@ -436,6 +470,7 @@ svg.fl{position:absolute;overflow:visible;pointer-events:none}
 <section class="hero" id="hero">
   <img class="bgi" src="a/hero-bg.png" alt="">
   <div class="grain"></div>
+  <div class="spot"></div>
   <i class="abs hx dx" data-d="300"></i>
   <i class="abs hy dy" data-d="450"></i>
   <div class="stage" id="stage">
@@ -460,6 +495,7 @@ svg.fl{position:absolute;overflow:visible;pointer-events:none}
       </div>
     </div>
   </div>
+  <p class="abs hint" data-f data-d="1500" aria-hidden="true">Tap the card — send a payment</p>
   <p class="abs kick" data-f data-d="900">Less Admin, More Closing</p>
   <h1 data-l data-d="950"><span class="ln"><span>Global money</span></span><span class="ln" style="--k:1"><span>infrastructure</span></span></h1>
   <p class="h2" data-l data-d="1050"><span class="ln"><span>Built on Bitcoin</span></span></p>
@@ -470,15 +506,15 @@ svg.fl{position:absolute;overflow:visible;pointer-events:none}
 
 <!-- INDUSTRIES -->
 <section class="ind" id="industries">
-  <div class="pin" id="pin">
-    <i class="abs vl" style="left:377px;top:0;height:1000px"></i>
-    <i class="abs vl" style="left:1541px;top:0;height:1000px"></i>
+  <i class="abs vl ivl" style="left:377px"></i>
+  <i class="abs vl ivl" style="left:1541px"></i>
+  <div class="pin" id="pin"><div class="pin-in" id="pinin">
     <span class="tag" data-f>Industries</span>
     <h2 data-l><span class="ln"><span>Designed for the challenges</span></span><span class="ln" style="--k:1"><span>of <span class="grad">modern business</span></span></span></h2>
     <p class="icount" data-f><b id="icur">01</b> / 02</p>
-    <i class="hl wide" style="left:260px;top:300px;width:1400px"></i>
-    <i class="hl wide" style="left:260px;top:960px;width:1400px"></i>
-    <i class="abs vl dy t" style="left:844px;top:300px;height:660px"></i>
+    <i class="hl wide" style="left:260px;top:240px;width:1400px"></i>
+    <i class="hl wide" style="left:260px;top:900px;width:1400px"></i>
+    <i class="abs vl" style="left:844px;top:240px;height:660px"></i>
     <div class="ilist" id="ilist">
       <button class="it on" data-i="0" type="button">
         <span class="num"><img src="a/label-line.svg" alt=""><b>01</b></span><span class="st">Today</span>
@@ -689,7 +725,7 @@ svg.fl{position:absolute;overflow:visible;pointer-events:none}
       <img class="corner tl" src="a/corner.svg" alt="" style="left:0;top:0"><img class="corner tr" src="a/corner.svg" alt="" style="right:0;top:0">
       <img class="corner bl" src="a/corner.svg" alt="" style="left:0;bottom:0"><img class="corner br" src="a/corner.svg" alt="" style="right:0;bottom:0">
     </div>
-  </div>
+  </div></div>
 </section>
 
 <!-- SOLUTIONS -->
@@ -919,18 +955,16 @@ svg.fl{position:absolute;overflow:visible;pointer-events:none}
     const el = scenes[i].querySelector('.asm');
     if (window.rebuild) rebuild(el);
   };
-  const travel = () => (ind.offsetHeight - 1000) * Z();
+  // no pinning: the scene follows the item nearest the reading line, clicks switch it directly
+  let lastAuto = -1;
   const stackFx = () => {
     if (innerWidth < 1100) return;
-    const r = ind.getBoundingClientRect(), t = travel();
-    const p = Math.max(0, Math.min(1, -r.top / t));
-    if (r.top < innerHeight * .6 && r.bottom > 0) setScene(p < .5 ? 0 : 1);
+    const r = ind.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    const a = its[1].getBoundingClientRect().top < innerHeight * .4 ? 1 : 0;
+    if (a !== lastAuto) { lastAuto = a; setScene(a); }
   };
-  its.forEach((t, k) => t.addEventListener('click', () => {
-    if (innerWidth < 1100) { setScene(k); return; }
-    const y = ind.getBoundingClientRect().top + scrollY + travel() * (k ? .62 : 0) + 2;
-    lenis ? lenis.scrollTo(y, { duration: 1.2 }) : scrollTo({ top: y, behavior: 'smooth' });
-  }));
+  its.forEach((t, k) => t.addEventListener('click', () => setScene(k)));
 
   // solutions: the row closest to the reading line becomes active
   const rows = $$('.row'); let hoverRow = null;
@@ -1041,6 +1075,10 @@ svg.fl{position:absolute;overflow:visible;pointer-events:none}
       comet(flh, `M${C[0]} ${C[1]}L${x} ${y}`, { dur: 1700, len: .16, w: 1.4 });
       await wait(650);
     });
+    window.heroBurst = () => ends.forEach(([x, y], i) => setTimeout(() => {
+      comet(flh, `M${C[0]} ${C[1]}L${x} ${y}`, { dur: 1100, len: .22, w: 1.8 });
+      setTimeout(() => ring(flh, x, y), 1050);
+    }, i * 45));
 
     // industries 01: the payment hits the wall and stops
     const f1 = $('#fl1');
@@ -1097,7 +1135,22 @@ svg.fl{position:absolute;overflow:visible;pointer-events:none}
   }
 
   // hero card: tap to count the next payment
-  let n = 11; $('#front').addEventListener('click', () => { n = n % 28 + 1; $('#cnum').textContent = n + ' / 28'; });
+  let n = 11; const cardsEl = $('#cards'); let fanT;
+  $('#front').addEventListener('click', () => {
+    n = n % 28 + 1; $('#cnum').textContent = n + ' / 28';
+    cardsEl.classList.add('fan'); clearTimeout(fanT); fanT = setTimeout(() => cardsEl.classList.remove('fan'), 650);
+    if (window.heroBurst) heroBurst();
+  });
+
+  // hero: scroll-linked depth (desktop)
+  const heroEl = $('#hero');
+  const heroFx = () => {
+    if (RM || innerWidth < 1100) { heroEl.style.removeProperty('--hp'); return; }
+    const h = heroEl.offsetHeight * Z();
+    const p = Math.max(0, Math.min(1, scrollY / h));
+    heroEl.style.setProperty('--hp', p.toFixed(4));
+  };
+  addEventListener('scroll', heroFx, { passive: true }); addEventListener('resize', heroFx); heroFx();
 
   // pointer-only effects
   if (matchMedia('(pointer:fine)').matches && !RM) {
@@ -1109,6 +1162,11 @@ svg.fl{position:absolute;overflow:visible;pointer-events:none}
     loop();
     $$('a,button,.ar,.card.front').forEach(el => { el.addEventListener('pointerenter', () => cur.classList.add('big')); el.addEventListener('pointerleave', () => cur.classList.remove('big')); });
 
+    // hero: spotlight + card shine follow the pointer
+    heroEl.addEventListener('pointermove', e => { const r = heroEl.getBoundingClientRect(); heroEl.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%'); heroEl.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%'); heroEl.classList.add('lit'); });
+    heroEl.addEventListener('pointerleave', () => heroEl.classList.remove('lit'));
+    const fr = $('#front');
+    fr.addEventListener('pointermove', e => { const r = fr.getBoundingClientRect(); fr.style.setProperty('--cx', ((e.clientX - r.left) / r.width * 100) + '%'); fr.style.setProperty('--cy', ((e.clientY - r.top) / r.height * 100) + '%'); });
     // feature cards: light follows the pointer
     $$('.fc').forEach(c => c.addEventListener('pointermove', e => {
       const r = c.getBoundingClientRect(); c.style.setProperty('--x', ((e.clientX - r.left) / r.width * 100) + '%'); c.style.setProperty('--y', ((e.clientY - r.top) / r.height * 100) + '%');
