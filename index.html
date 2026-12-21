@@ -406,11 +406,75 @@ html.mo .feat::after{scale:0 1;transform-origin:left;transition:scale 1.3s var(-
 html.mo .feat.in::after{scale:1}
 html.mo .feat .lbl{opacity:0;transition:opacity .6s var(--ease) calc(var(--d,0s) + .5s),translate .5s var(--ease)}
 html.mo .feat.in .lbl{opacity:1}
+
+/* features: interactive run */
+.bar-r{display:flex;align-items:center;gap:16px}
+.seg{display:inline-flex;border:1px solid var(--line);margin:-4px 0}
+.seg button{font:400 11px/16px var(--mono);letter-spacing:.8px;text-transform:uppercase;color:var(--muted);padding:3px 9px;transition:background .25s,color .25s}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button:hover{color:var(--fg)}
+.seg button.on{background:var(--blue);color:#fff}
+.sendb{display:inline-flex;align-items:center;gap:8px;margin:-4px 0;padding:3px 10px 3px 4px;background:var(--blue);color:#fff;font:400 11px/16px var(--mono);letter-spacing:.8px;text-transform:uppercase;transition:background .25s}
+.sendb i{display:grid;place-items:center;width:16px;height:16px;background:#ffffff26;font-style:normal;transition:rotate .4s var(--ease)}
+.sendb:hover{background:#2a5cff}
+.run.compose .sendb{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.run.compose .sendb i{rotate:45deg}
+.run .bar .lbl #bal{display:inline-block;min-width:16ch;text-align:right;color:var(--fg)}
+.whd{display:flex;justify-content:space-between;align-items:center}
+.txs{display:flex;flex-direction:column;gap:16px}
+.pay[hidden]{display:none}
+.pay.new{animation:rowIn .8s var(--ease)}
+@keyframes rowIn{0%{opacity:0;translate:0 -14px;background:#1147ff33}60%{background:#1147ff22}100%{opacity:1;translate:none;background:transparent}}
+.pay.gone{animation:rowOut .4s var(--ease) forwards}
+@keyframes rowOut{to{opacity:0;translate:14px 0}}
+.empty{font:400 18px/28px var(--geist);color:var(--muted2)}
+html.mo .run.hold .pay.on .pb{animation-play-state:paused}
+.dview{display:flex;flex-direction:column;gap:16px;transition:opacity .35s var(--ease),translate .35s var(--ease)}
+.dstack{display:grid;flex:1}
+.dstack>*{grid-area:1/1}
+.cmp{display:flex;flex-direction:column;gap:14px;opacity:0;translate:0 10px;pointer-events:none;transition:opacity .4s var(--ease),translate .4s var(--ease)}
+.run.compose .dview{opacity:0;translate:0 -10px;pointer-events:none}
+.run.compose .cmp{opacity:1;translate:none;pointer-events:auto;transition-delay:.12s}
+.amt output{font:500 32px/40px var(--geist);letter-spacing:-.6px;color:var(--bluel)}
+.cmp input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:20px;background:transparent;cursor:pointer}
+.cmp input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--blue) var(--p,10%),var(--line) var(--p,10%))}
+.cmp input[type=range]::-moz-range-track{height:2px;background:linear-gradient(90deg,var(--blue) var(--p,10%),var(--line) var(--p,10%))}
+.cmp input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-6px;background:#fff;border:3px solid var(--blue);transition:scale .2s}
+.cmp input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:0;background:#fff;border:3px solid var(--blue)}
+.cmp input[type=range]:active::-webkit-slider-thumb{scale:1.25}
+.crow{display:flex;flex-direction:column;gap:8px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{font:400 15px/20px var(--geist);color:var(--muted);padding:6px 12px;border:1px solid var(--line);transition:border-color .25s,color .25s,background .25s}
+.opts button:hover{color:var(--fg);border-color:var(--muted2)}
+.opts button.on{color:#fff;border-color:var(--blue);background:#1147ff2e}
+.cfee{font:400 12px/16px var(--mono);letter-spacing:.6px;color:var(--muted);text-transform:uppercase}
+.cfee b{font-weight:400;color:var(--bluel)}
+.cfee.bad,.cfee.bad b{color:#ff8a8a}
+.cact{display:flex;align-items:center;gap:16px;margin-top:6px}
+.cact .btn{font-size:16px;padding:10px 16px}
+.cact .btn[disabled]{opacity:.4;pointer-events:none}
+.cx{font:500 16px/24px var(--sans);color:var(--muted);transition:color .25s}
+.cx:hover{color:var(--fg)}
+/* features: expandable cards */
+.feat{cursor:pointer;outline:none}
+.feat .fx{position:absolute;right:0;top:22px;width:14px;height:14px;transition:rotate .5s var(--ease)}
+.feat .fx::before,.feat .fx::after{content:"";position:absolute;background:#fff;left:0;top:6.5px;width:14px;height:1px}
+.feat .fx::after{rotate:90deg}
+.feat.open .fx{rotate:135deg}
+.feat .fd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.feat .fd>div{overflow:hidden}
+.feat .fd p{width:380px;max-width:100%;padding-top:4px;font:400 17px/24px var(--sans);letter-spacing:-.09px;color:#ffffffc7;opacity:0;translate:0 -6px;transition:opacity .5s var(--ease),translate .5s var(--ease)}
+.feat.open .fd{grid-template-rows:1fr}
+.feat.open .fd p{opacity:1;translate:none;transition-delay:.12s}
+.feat.open::before,.feat:focus-visible::before{scale:1}
 html:not(.mo) .amb{display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ===== responsive (<1100px: flow layout) ===== */
 @media (max-width:1099px){
+  .bar-r{flex-wrap:wrap;gap:10px}
+  .whd{flex-wrap:wrap;gap:10px}
+  .run .bar .lbl #bal{min-width:0;text-align:left}
   .dd{height:auto}
   body{width:auto}
   .hdr{padding:0 20px;height:56px}
@@ -836,15 +900,18 @@ html:not(.mo) .amb{display:none}
     <p>Genuine Voltage product components, composed with sample data for the homepage. Shows a completed example Send payment. </p>
   </div>
   <div class="run" data-r id="run">
-    <div class="bar"><p class="lbl">Example run · Bitcoin operations · Bitcoin · Mainnet</p><p class="lbl">Balance <span id="bal">1,284,500</span> sats</p></div>
+    <div class="bar">
+      <p class="lbl">Example run · Bitcoin operations · Bitcoin · Mainnet</p>
+      <div class="bar-r">
+        <button class="sendb" id="sendb" type="button"><i>+</i>Send payment</button>
+        <div class="seg" id="unit" role="group" aria-label="Display unit"><button class="on" data-u="sats" type="button">sats</button><button data-u="btc" type="button">BTC</button><button data-u="usd" type="button">USD</button></div>
+        <p class="lbl">Balance <span id="bal">1,284,500 sats</span></p>
+      </div>
+    </div>
     <div class="cols">
       <div class="col" id="wallet">
-        <p class="lbl">Wallet activity · Sep 28, 2026 · UTC</p>
-        <button class="pay" data-i="0"><div class="mt"><small>14:32 · Lightning</small><span>Merchant settlement</span></div><em class="pos">+ 245,000 sats</em><i class="pb"></i></button>
-        <button class="pay on" data-i="1"><div class="mt"><small>14:18 · Lightning</small><span>Supplier payment</span></div><em>- 84,012 sats</em><i class="pb"></i></button>
-        <button class="pay" data-i="2"><div class="mt"><small>14:18 · Lightning</small><span>Customer invoice</span></div><em class="pos">+ 84,000 sats</em><i class="pb"></i></button>
-        <button class="pay" data-i="3"><div class="mt"><small>12:07 · Lightning</small><span>Weekly settlement</span></div><em class="pos">+ 362,000 sats</em><i class="pb"></i></button>
-        <button class="pay" data-i="4"><div class="mt"><small>11:24 · On-chain</small><span>Treasury transfer</span></div><em>- 150,012 sats</em><i class="pb"></i></button>
+        <div class="whd"><p class="lbl">Wallet activity · Sep 28, 2026 · UTC</p><div class="seg" id="flt" role="group" aria-label="Filter"><button class="on" data-f="all" type="button">All</button><button data-f="in" type="button">In</button><button data-f="out" type="button">Out</button></div></div>
+        <div class="txs" id="txs"></div>
       </div>
       <div class="col mid" id="hist">
         <p class="lbl">Payment history · Latest first · Times in UTC</p>
@@ -855,22 +922,35 @@ html:not(.mo) .amb{display:none}
         <p class="note">Completed payments · Amounts include paid fees</p>
       </div>
       <div class="col det" id="det"><i class="dp"></i>
-        <p class="lbl swap" id="dT">Supplier payment · Payment details</p>
-        <p class="stt swap" id="dS">Completed</p>
-        <p class="txt swap" id="dX">Total sent 84,000 sats. Total debited 84,012 sats. Wallet: Bitcoin operations. Type: Lightning.</p>
-        <div class="fee swap" id="dF"><p class="lbl">Fees paid</p><p class="lbl" id="dFv">12 sats</p></div>
+        <div class="dstack">
+        <div class="dview">
+          <p class="lbl swap" id="dT">Supplier payment · Payment details</p>
+          <p class="stt swap" id="dS">Completed</p>
+          <p class="txt swap" id="dX">Total sent 84,000 sats. Total debited 84,012 sats. Wallet: Bitcoin operations. Type: Lightning.</p>
+          <div class="fee swap" id="dF"><p class="lbl">Fees paid</p><p class="lbl" id="dFv">12 sats</p></div>
+        </div>
+        <form class="cmp" id="cmp" autocomplete="off">
+          <p class="lbl">New payment · Send from Bitcoin operations</p>
+          <div class="amt"><output id="cA">50,000 sats</output></div>
+          <input type="range" id="cR" min="1000" max="500000" step="1000" value="50000" aria-label="Amount in sats">
+          <div class="crow"><p class="lbl">Recipient</p><div class="opts" id="cTo"><button type="button" class="on">Supplier</button><button type="button">Exchange</button><button type="button">Payroll</button><button type="button">Treasury</button></div></div>
+          <div class="crow"><p class="lbl">Network</p><div class="opts" id="cNet"><button type="button" class="on" data-n="Lightning">Lightning</button><button type="button" data-n="On-chain">On-chain</button></div></div>
+          <p class="cfee" id="cFee"></p>
+          <div class="cact"><button type="submit" class="btn pri" id="cGo">Send payment <img src="a/arrow-w.svg" alt="" width="16" height="16"></button><button type="button" class="cx" id="cX">Cancel</button></div>
+        </form>
+        </div>
       </div>
     </div>
   </div>
   <div class="fgrid">
-    <div class="feat" data-r style="--d:0s"><p class="lbl">01</p><p>Real-time payments on Bitcoin and Lightning</p></div>
-    <div class="feat" data-r style="--d:.08s"><p class="lbl">02</p><p>Flexible lines of credit for payments without pre-funding</p></div>
-    <div class="feat" data-r style="--d:.16s"><p class="lbl">03</p><p>SOC 2 Type II &amp; NMLS compliant infrastructure</p></div>
-    <div class="feat" data-r style="--d:.24s"><p class="lbl">04</p><p>Low-fee, high volume transaction architecture</p></div>
-    <div class="feat r2" data-r style="--d:0s"><p class="lbl">05</p><p>Global reach with enterprise grade uptime</p></div>
-    <div class="feat r2" data-r style="--d:.08s"><p class="lbl">06</p><p>Access USD and Bitcoin across environments</p></div>
-    <div class="feat r2" data-r style="--d:.16s"><p class="lbl">07</p><p>Send and receive BTC, USDT, and USDC</p></div>
-    <div class="feat r2" data-r style="--d:.24s"><p class="lbl">08</p><p>Easy and intuitive engineering integration</p></div>
+    <div class="feat" data-r style="--d:0s" tabindex="0" role="button" aria-expanded="false"><p class="lbl">01</p><p>Real-time payments on Bitcoin and Lightning</p><i class="fx" aria-hidden="true"></i><div class="fd"><div><p>Move value over Lightning in milliseconds, with on-chain settlement whenever you need finality.</p></div></div></div>
+    <div class="feat" data-r style="--d:.08s" tabindex="0" role="button" aria-expanded="false"><p class="lbl">02</p><p>Flexible lines of credit for payments without pre-funding</p><i class="fx" aria-hidden="true"></i><div class="fd"><div><p>Draw on credit to send payments instantly and settle later, with no capital locked up in advance.</p></div></div></div>
+    <div class="feat" data-r style="--d:.16s" tabindex="0" role="button" aria-expanded="false"><p class="lbl">03</p><p>SOC 2 Type II &amp; NMLS compliant infrastructure</p><i class="fx" aria-hidden="true"></i><div class="fd"><div><p>Audited controls and licensed operations, so compliance teams can sign off with confidence.</p></div></div></div>
+    <div class="feat" data-r style="--d:.24s" tabindex="0" role="button" aria-expanded="false"><p class="lbl">04</p><p>Low-fee, high volume transaction architecture</p><i class="fx" aria-hidden="true"></i><div class="fd"><div><p>Batching, smart routing and near-zero network fees keep unit costs flat as volume grows.</p></div></div></div>
+    <div class="feat r2" data-r style="--d:0s" tabindex="0" role="button" aria-expanded="false"><p class="lbl">05</p><p>Global reach with enterprise grade uptime</p><i class="fx" aria-hidden="true"></i><div class="fd"><div><p>Reach counterparties worldwide on infrastructure built for always-on availability.</p></div></div></div>
+    <div class="feat r2" data-r style="--d:.08s" tabindex="0" role="button" aria-expanded="false"><p class="lbl">06</p><p>Access USD and Bitcoin across environments</p><i class="fx" aria-hidden="true"></i><div class="fd"><div><p>Hold, convert and move USD and BTC from one account, in sandbox and production alike.</p></div></div></div>
+    <div class="feat r2" data-r style="--d:.16s" tabindex="0" role="button" aria-expanded="false"><p class="lbl">07</p><p>Send and receive BTC, USDT, and USDC</p><i class="fx" aria-hidden="true"></i><div class="fd"><div><p>Accept and pay out in Bitcoin or stablecoins on Solana and Ethereum from a single API.</p></div></div></div>
+    <div class="feat r2" data-r style="--d:.24s" tabindex="0" role="button" aria-expanded="false"><p class="lbl">08</p><p>Easy and intuitive engineering integration</p><i class="fx" aria-hidden="true"></i><div class="fd"><div><p>Clean REST APIs, SDKs and webhooks take your team from first call to production fast.</p></div></div></div>
   </div>
   <span class="ulink" data-r>Developers <img src="a/arrow-dev.svg" alt="" width="16" height="16"></span>
 </section>
@@ -1066,52 +1146,127 @@ html:not(.mo) .amb{display:none}
     $$('.stat .v').forEach(v => tio.observe(v));
   }
 
-  // example run: pick a payment, details + history update
-  const D = [
-    {n:'Merchant settlement', t:'14:32', type:'Lightning', x:'Total received 245,000 sats. Fees paid by sender. Wallet: Bitcoin operations. Type: Lightning.', f:'0 sats', st:['Settled','Received','Confirmed','Invoice created']},
-    {n:'Supplier payment', t:'14:18', type:'Lightning', x:'Total sent 84,000 sats. Total debited 84,012 sats. Wallet: Bitcoin operations. Type: Lightning.', f:'12 sats', st:['Captured','Sent','Approved','Initiated']},
-    {n:'Customer invoice', t:'14:18', type:'Lightning', x:'Total received 84,000 sats. Invoice paid in full. Wallet: Bitcoin operations. Type: Lightning.', f:'0 sats', st:['Settled','Received','Confirmed','Invoice created']},
-    {n:'Weekly settlement', t:'12:07', type:'Lightning', x:'Total received 362,000 sats. Batch of 1,284 payments. Wallet: Bitcoin operations. Type: Lightning.', f:'0 sats', st:['Settled','Received','Confirmed','Invoice created']},
-    {n:'Treasury transfer', t:'11:24', type:'On-chain', x:'Total sent 150,000 sats. Total debited 150,012 sats. Wallet: Bitcoin operations. Type: On-chain.', f:'12 sats', st:['Confirmed','Broadcast','Approved','Initiated']}
+  // example run: live wallet. Pick, filter, switch units, send a payment.
+  const TX = [
+    {n:'Merchant settlement', t:'14:32', type:'Lightning', amt:245000, fee:0, ex:'Fees paid by sender.', st:['Settled','Received','Confirmed','Invoice created']},
+    {n:'Supplier payment', t:'14:18', type:'Lightning', amt:-84000, fee:12, st:['Captured','Sent','Approved','Initiated']},
+    {n:'Customer invoice', t:'14:18', type:'Lightning', amt:84000, fee:0, ex:'Invoice paid in full.', st:['Settled','Received','Confirmed','Invoice created']},
+    {n:'Weekly settlement', t:'12:07', type:'Lightning', amt:362000, fee:0, ex:'Batch of 1,284 payments.', st:['Settled','Received','Confirmed','Invoice created']},
+    {n:'Treasury transfer', t:'11:24', type:'On-chain', amt:-150000, fee:12, st:['Confirmed','Broadcast','Approved','Initiated']}
   ];
-  const pays = $$('#wallet .pay'), steps = $$('#hist .stp'), sw = $$('#det .swap'), run = $('#run'), det = $('#det'), dS = $('#dS');
-  pays.forEach((p, k) => p.style.setProperty('--k', k));
-  let cur = 1, done;
-  const show = i => {
-    const d = D[i]; cur = i;
-    pays.forEach(p => p.classList.remove('on')); void run.offsetWidth; pays[i].classList.add('on');
+  const run = $('#run'), txs = $('#txs'), steps = $$('#hist .stp'), sw = $$('#det .swap'), det = $('#det'), dS = $('#dS');
+  let unit = 'sats', filter = 'all', balance = 1284500, shownBal = balance, cur = TX[1], done, lastSeen = 0;
+  const fmt = (n, u = unit) => u === 'btc' ? (n / 1e8).toFixed(8) + ' BTC'
+    : u === 'usd' ? '$' + (n * .001).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})
+    : Math.round(n).toLocaleString('en-US') + ' sats';
+  const isIn = t => t.amt > 0;
+  const text = t => isIn(t)
+    ? `Total received ${fmt(t.amt)}. ${t.ex || ''} Wallet: Bitcoin operations. Type: ${t.type}.`.replace('  ', ' ')
+    : `Total sent ${fmt(-t.amt)}. Total debited ${fmt(-t.amt + t.fee)}. Wallet: Bitcoin operations. Type: ${t.type}.`;
+  const row = t => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'pay'; b._t = t;
+    b.innerHTML = `<div class="mt"><small>${t.t} · ${t.type}</small><span></span></div><em class="${isIn(t) ? 'pos' : ''}"></em><i class="pb"></i>`;
+    b.querySelector('span').textContent = t.n;
+    b.addEventListener('click', () => show(t));
+    b.querySelector('.pb').addEventListener('animationend', next);
+    return b;
+  };
+  const rows = () => $$('.pay', txs);
+  const paint = () => {
+    rows().forEach(r => { const t = r._t; r.querySelector('em').textContent = (isIn(t) ? '+ ' : '- ') + fmt(Math.abs(t.amt) + (isIn(t) ? 0 : t.fee)); });
+    $('#bal').textContent = fmt(shownBal);
+    $('#dX').textContent = text(cur); $('#dFv').textContent = fmt(cur.fee);
+    updFee();
+  };
+  const visible = () => rows().filter(r => !r.hidden && !r.classList.contains('gone'));
+  const applyFilter = () => {
+    rows().forEach(r => r.hidden = filter !== 'all' && (filter === 'in') !== isIn(r._t));
+    $('.empty', txs)?.remove();
+    const v = visible();
+    if (!v.length) { const e = document.createElement('p'); e.className = 'empty'; e.textContent = 'No payments in this view'; txs.appendChild(e); return; }
+    if (!v.some(r => r._t === cur)) show(v[0]._t);
+  };
+  TX.forEach((t, k) => { const r = row(t); r.style.setProperty('--k', k); txs.appendChild(r); });
+  const show = t => {
+    cur = t;
+    rows().forEach(r => r.classList.remove('on')); void run.offsetWidth;
+    const r = rows().find(r => r._t === t); if (r) r.classList.add('on');
     sw.forEach(s => s.classList.add('out'));
     steps.forEach(s => s.classList.remove('in'));
     det.classList.remove('run'); clearTimeout(done);
     setTimeout(() => {
-      $('#dT').textContent = d.n + ' · Payment details';
-      $('#dX').textContent = d.x;
-      $('#dFv').textContent = d.f;
-      const ms = ['01.000','00.450','00.100','00.000'];
-      steps.forEach((s, k) => { s.querySelector('span').textContent = d.st[k]; s.querySelector('i').textContent = `${d.t}:${ms[k]}`; });
+      $('#dT').textContent = t.n + ' · Payment details';
+      $('#dX').textContent = text(t);
+      $('#dFv').textContent = fmt(t.fee);
+      const ms = t.ms || ['01.000','00.450','00.100','00.000'];
+      steps.forEach((s, k) => { s.querySelector('span').textContent = t.st[k]; s.querySelector('i').textContent = `${t.t}:${ms[k]}`; });
       if (MO) { dS.textContent = 'Processing'; dS.classList.add('wait'); dS.classList.remove('done'); }
       sw.forEach(s => s.classList.remove('out'));
       void det.offsetWidth; det.classList.add('run');
       requestAnimationFrame(() => steps.forEach(s => s.classList.add('in')));
-      done = setTimeout(() => { dS.textContent = 'Completed'; dS.classList.remove('wait'); dS.classList.add('done'); }, MO ? 1500 : 0);
+      done = setTimeout(() => { dS.textContent = 'Completed'; dS.classList.remove('wait'); dS.classList.add('done'); }, MO ? (t.type === 'On-chain' && t.fresh ? 2400 : 1500) : 0);
+      t.fresh = false;
     }, MO ? 220 : 0);
   };
-  pays.forEach(p => {
-    p.addEventListener('click', () => show(+p.dataset.i));
-    p.querySelector('.pb').addEventListener('animationend', () => show((cur + 1) % pays.length));
-  });
-  // balance ticks up when the panel first shows
-  const countBal = () => {
-    const el = $('#bal'), to = 1284500, t0 = performance.now();
-    const f = now => { const q = Math.min(1, (now - t0) / 1600), e = 1 - Math.pow(1 - q, 4); el.textContent = Math.round(to * e).toLocaleString('en-US'); if (q < 1) requestAnimationFrame(f); };
+  function next() { const v = visible(); if (!v.length) return; const i = v.findIndex(r => r._t === cur); show(v[(i + 1) % v.length]._t); }
+  // balance animates between values in sats and is formatted in the current unit
+  const tweenBal = (to, ms = 900) => {
+    const from = shownBal, t0 = performance.now();
+    const f = now => { const q = MO ? Math.min(1, (now - t0) / ms) : 1, e = 1 - Math.pow(1 - q, 4); shownBal = from + (to - from) * e; $('#bal').textContent = fmt(shownBal); if (q < 1) requestAnimationFrame(f); };
     requestAnimationFrame(f);
   };
+  // units + filter
+  const seg = (box, fn) => $$('button', box).forEach(b => b.addEventListener('click', () => { $$('button', box).forEach(x => x.classList.toggle('on', x === b)); fn(b); }));
+  seg($('#unit'), b => { unit = b.dataset.u; paint(); });
+  seg($('#flt'), b => { filter = b.dataset.f; applyFilter(); });
+  // composer
+  const cR = $('#cR'), cA = $('#cA'), cFee = $('#cFee'), cGo = $('#cGo');
+  let to = 'Supplier', net = 'Lightning';
+  const fee = a => net === 'Lightning' ? Math.max(1, Math.floor(a * .000143)) : 1200;
+  function updFee() {
+    const a = +cR.value, f = fee(a), ok = a + f <= balance;
+    cR.style.setProperty('--p', ((a - cR.min) / (cR.max - cR.min) * 100) + '%');
+    cA.textContent = fmt(a);
+    cFee.classList.toggle('bad', !ok);
+    cFee.innerHTML = ok ? `Fee <b>${fmt(f)}</b> · ${net === 'Lightning' ? 'Settles instantly' : 'About 10 min to confirm'}` : 'Insufficient balance';
+    cGo.disabled = !ok;
+  }
+  seg($('#cTo'), b => { to = b.textContent; });
+  seg($('#cNet'), b => { net = b.dataset.n; updFee(); });
+  cR.addEventListener('input', updFee);
+  const openC = on => { run.classList.toggle('compose', on); run.classList.toggle('hold', on); if (on) setTimeout(() => cR.focus({preventScroll: true}), 300); };
+  $('#sendb').addEventListener('click', () => openC(!run.classList.contains('compose')));
+  $('#cX').addEventListener('click', () => openC(false));
+  $('#cmp').addEventListener('submit', e => {
+    e.preventDefault();
+    const a = +cR.value, f = fee(a); if (a + f > balance) return;
+    const d = new Date(), p2 = n => String(n).padStart(2, '0');
+    const t = {n: `Payment to ${to.toLowerCase() === 'treasury' ? 'treasury' : to.toLowerCase()}`, t: `${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())}`, type: net, amt: -a, fee: f, fresh: true,
+      st: net === 'Lightning' ? ['Captured','Sent','Approved','Initiated'] : ['Confirmed','Broadcast','Approved','Initiated'],
+      ms: [`${p2(d.getUTCSeconds())}.${String(d.getUTCMilliseconds()).padStart(3,'0')}`, '00.450', '00.100', '00.000']};
+    t.n = t.n[0].toUpperCase() + t.n.slice(1);
+    balance -= a + f;
+    openC(false);
+    if (filter === 'in') { filter = 'all'; $$('#flt button').forEach(x => x.classList.toggle('on', x.dataset.f === 'all')); applyFilter(); }
+    const r = row(t); r.classList.add('new'); txs.prepend(r);
+    const all = rows(); if (all.length > 5) { const last = all[all.length - 1]; last.classList.add('gone'); setTimeout(() => last.remove(), 400); }
+    paint(); show(t); tweenBal(balance);
+  });
+  paint();
   let first = true;
   const rio = new IntersectionObserver(es => es.forEach(e => {
     run.classList.toggle('vis', e.isIntersecting);
-    if (e.isIntersecting && first) { first = false; if (MO) { countBal(); setTimeout(() => show(cur), 500); } else steps.forEach(s => s.classList.add('in')); }
+    if (e.isIntersecting && first) { first = false; shownBal = 0; if (MO) { tweenBal(balance, 1600); setTimeout(() => show(cur), 500); } else { shownBal = balance; paint(); show(cur); } }
   }), {threshold: .3});
   rio.observe(run);
+
+  // feature cards expand on click / Enter
+  $$('.feat').forEach(f => {
+    const tog = () => { const o = !f.classList.contains('open'); f.classList.toggle('open', o); f.setAttribute('aria-expanded', o); };
+    f.addEventListener('click', tog);
+    f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tog(); } });
+  });
 })();
 </script>
 </body>
