@@ -467,6 +467,29 @@ html.mo .run.hold .pay.on .pb{animation-play-state:paused}
 .feat.open .fd{grid-template-rows:1fr}
 .feat.open .fd p{opacity:1;translate:none;transition-delay:.12s}
 .feat.open::before,.feat:focus-visible::before{scale:1}
+
+/* switching polish */
+.txs{position:relative}
+.txs .sel{position:absolute;left:-20px;right:-20px;top:0;height:0;pointer-events:none;background:linear-gradient(90deg,#1147ff3d,#1147ff0f 55%,transparent);opacity:0;transition:top .55s var(--ease),height .55s var(--ease),opacity .3s}
+.txs .sel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--bluel);box-shadow:0 0 12px #6c98ff}
+.txs .sel.on{opacity:1}
+.pay::before{display:none}
+.pay{z-index:1}
+.pay:focus-visible{outline:1px solid var(--bluel);outline-offset:4px}
+.seg{position:relative}
+.seg .thumb{position:absolute;top:0;bottom:0;left:0;width:0;background:var(--blue);transition:left .45s var(--ease),width .45s var(--ease)}
+.seg button{position:relative;z-index:1;background:transparent!important;transition:color .3s}
+.swap{transition:opacity .4s var(--ease),translate .5s var(--ease),filter .4s var(--ease);transition-delay:calc(var(--s,0) * .07s)}
+.swap.out{opacity:0;translate:0 -10px;filter:blur(4px);transition-delay:calc(var(--s,0) * .03s)}
+.swap.pre{opacity:0;translate:0 14px;filter:blur(4px);transition:none}
+#hist{position:relative}
+.hl{position:absolute;width:1px;background:var(--line);pointer-events:none;display:none}
+.hl i{position:absolute;inset:0;background:var(--bluel);box-shadow:0 0 8px #6c98ff;scale:1 0;transform-origin:bottom}
+html.mo .hl{display:block}
+#hist.go .hl i{scale:1 1;transition:scale .95s cubic-bezier(.45,.05,.3,1) .15s}
+html.mo .stp b{position:relative;z-index:1;background:#000}
+@keyframes stepPing{0%{background:#1147ff;color:#fff;scale:1.5;box-shadow:0 0 0 0 #6c98ffaa}60%{box-shadow:0 0 0 8px #6c98ff00}100%{background:#000;scale:1}}
+.pay em,.det .fee .lbl,#cA{font-variant-numeric:tabular-nums}
 html:not(.mo) .amb{display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
@@ -913,7 +936,7 @@ html:not(.mo) .amb{display:none}
         <div class="whd"><p class="lbl">Wallet activity · Sep 28, 2026 · UTC</p><div class="seg" id="flt" role="group" aria-label="Filter"><button class="on" data-f="all" type="button">All</button><button data-f="in" type="button">In</button><button data-f="out" type="button">Out</button></div></div>
         <div class="txs" id="txs"></div>
       </div>
-      <div class="col mid" id="hist">
+      <div class="col mid" id="hist"><i class="hl" aria-hidden="true"><i></i></i>
         <p class="lbl">Payment history · Latest first · Times in UTC</p>
         <div class="stp" style="--k:3"><b>1</b><span>Captured</span><i>14:18:01.000</i></div>
         <div class="stp" style="--k:2"><b>2</b><span>Sent</span><i>14:18:00.450</i></div>
@@ -924,10 +947,10 @@ html:not(.mo) .amb{display:none}
       <div class="col det" id="det"><i class="dp"></i>
         <div class="dstack">
         <div class="dview">
-          <p class="lbl swap" id="dT">Supplier payment · Payment details</p>
-          <p class="stt swap" id="dS">Completed</p>
-          <p class="txt swap" id="dX">Total sent 84,000 sats. Total debited 84,012 sats. Wallet: Bitcoin operations. Type: Lightning.</p>
-          <div class="fee swap" id="dF"><p class="lbl">Fees paid</p><p class="lbl" id="dFv">12 sats</p></div>
+          <p class="lbl swap" id="dT" style="--s:0">Supplier payment · Payment details</p>
+          <p class="stt swap" id="dS" style="--s:1">Completed</p>
+          <p class="txt swap" id="dX" style="--s:2">Total sent 84,000 sats. Total debited 84,012 sats. Wallet: Bitcoin operations. Type: Lightning.</p>
+          <div class="fee swap" id="dF" style="--s:3"><p class="lbl">Fees paid</p><p class="lbl" id="dFv">12 sats</p></div>
         </div>
         <form class="cmp" id="cmp" autocomplete="off">
           <p class="lbl">New payment · Send from Bitcoin operations</p>
@@ -1154,6 +1177,21 @@ html:not(.mo) .amb{display:none}
     {n:'Weekly settlement', t:'12:07', type:'Lightning', amt:362000, fee:0, ex:'Batch of 1,284 payments.', st:['Settled','Received','Confirmed','Invoice created']},
     {n:'Treasury transfer', t:'11:24', type:'On-chain', amt:-150000, fee:12, st:['Confirmed','Broadcast','Approved','Initiated']}
   ];
+  // "decode" text change: characters settle left to right (digits only unless all=true)
+  const CH = '0123456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+  const decode = (el, txt, dur = 520, all = false) => {
+    if (!MO || el.textContent === txt) { el.textContent = txt; return; }
+    const t0 = performance.now(); el._dec = t0;
+    const f = now => {
+      if (el._dec !== t0) return;
+      const q = Math.min(1, (now - t0) / dur), k = Math.floor(txt.length * q * q * (3 - 2 * q));
+      let o = txt.slice(0, k);
+      for (let i = k; i < txt.length; i++) { const c = txt[i]; o += /\d/.test(c) ? (Math.random() * 10 | 0) : (all && /[A-Za-z]/.test(c)) ? CH[Math.random() * CH.length | 0] : c; }
+      el.textContent = q < 1 ? o : txt;
+      if (q < 1) requestAnimationFrame(f);
+    };
+    requestAnimationFrame(f);
+  };
   const run = $('#run'), txs = $('#txs'), steps = $$('#hist .stp'), sw = $$('#det .swap'), det = $('#det'), dS = $('#dS');
   let unit = 'sats', filter = 'all', balance = 1284500, shownBal = balance, cur = TX[1], done, lastSeen = 0;
   const fmt = (n, u = unit) => u === 'btc' ? (n / 1e8).toFixed(8) + ' BTC'
@@ -1174,40 +1212,80 @@ html:not(.mo) .amb{display:none}
   };
   const rows = () => $$('.pay', txs);
   const paint = () => {
-    rows().forEach(r => { const t = r._t; r.querySelector('em').textContent = (isIn(t) ? '+ ' : '- ') + fmt(Math.abs(t.amt) + (isIn(t) ? 0 : t.fee)); });
+    rows().forEach((r, k) => { const t = r._t; setTimeout(() => decode(r.querySelector('em'), (isIn(t) ? '+ ' : '- ') + fmt(Math.abs(t.amt) + (isIn(t) ? 0 : t.fee)), 480), MO ? k * 45 : 0); });
     $('#bal').textContent = fmt(shownBal);
-    $('#dX').textContent = text(cur); $('#dFv').textContent = fmt(cur.fee);
+    decode($('#dX'), text(cur), 600); decode($('#dFv'), fmt(cur.fee));
     updFee();
   };
   const visible = () => rows().filter(r => !r.hidden && !r.classList.contains('gone'));
+  const zf = () => { const r = txs.getBoundingClientRect(); return r.height && txs.offsetHeight ? r.height / txs.offsetHeight : 1; };
   const applyFilter = () => {
-    rows().forEach(r => r.hidden = filter !== 'all' && (filter === 'in') !== isIn(r._t));
+    const rs = rows(), want = r => !(filter !== 'all' && (filter === 'in') !== isIn(r._t));
+    const going = rs.filter(r => !r.hidden && !want(r));
+    const doIt = () => {
+      const z = zf(), before = new Map(rs.map(r => [r, r.hidden ? null : r.getBoundingClientRect().top]));
+      rs.forEach(r => r.hidden = !want(r));
+      rs.forEach((r, k) => {
+        if (r.hidden || !MO) return;
+        const b = before.get(r);
+        if (b == null) r.animate([{opacity: 0, transform: 'translateX(-16px)'}, {opacity: 1, transform: 'none'}], {duration: 520, delay: 80 + k * 40, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards'});
+        else { const dy = (b - r.getBoundingClientRect().top) / z; if (Math.abs(dy) > 1) r.animate([{transform: `translateY(${dy}px)`}, {transform: 'none'}], {duration: 560, easing: 'cubic-bezier(.16,1,.3,1)'}); }
+      });
+      afterFilter();
+    };
+    if (MO && going.length) { going.forEach(r => r.animate([{opacity: 1}, {opacity: 0, transform: 'translateX(16px)'}], {duration: 200, easing: 'ease-in', fill: 'forwards'}).finished.then(a => a.cancel())); setTimeout(doIt, 200); }
+    else doIt();
+  };
+  const afterFilter = () => {
     $('.empty', txs)?.remove();
     const v = visible();
+    moveSel();
     if (!v.length) { const e = document.createElement('p'); e.className = 'empty'; e.textContent = 'No payments in this view'; txs.appendChild(e); return; }
     if (!v.some(r => r._t === cur)) show(v[0]._t);
   };
   TX.forEach((t, k) => { const r = row(t); r.style.setProperty('--k', k); txs.appendChild(r); });
+  const hist = $('#hist'), hl = $('.hl', hist);
+  const sel = document.createElement('i'); sel.className = 'sel'; txs.prepend(sel);
+  function moveSel() {
+    const r = rows().find(r => r.classList.contains('on') && !r.hidden && !r.classList.contains('gone'));
+    if (!r) { sel.classList.remove('on'); return; }
+    sel.style.top = (r.offsetTop - 10) + 'px'; sel.style.height = (r.offsetHeight + 10) + 'px'; sel.classList.add('on');
+  }
+  function placeHL() {
+    const a = steps[0].querySelector('b'), b = steps[3].querySelector('b');
+    const ya = a.offsetTop + a.offsetHeight / 2, yb = b.offsetTop + b.offsetHeight / 2;
+    hl.style.left = (a.offsetLeft + a.offsetWidth / 2) + 'px'; hl.style.top = ya + 'px'; hl.style.height = (yb - ya) + 'px';
+  }
+  addEventListener('resize', () => { moveSel(); placeHL(); });
+  txs.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    const v = visible(); if (!v.length) return; e.preventDefault();
+    let i = v.findIndex(r => r._t === cur); i = (i + (e.key === 'ArrowDown' ? 1 : -1) + v.length) % v.length;
+    show(v[i]._t); v[i].focus({preventScroll: true});
+  });
   const show = t => {
     cur = t;
     rows().forEach(r => r.classList.remove('on')); void run.offsetWidth;
     const r = rows().find(r => r._t === t); if (r) r.classList.add('on');
+    moveSel();
     sw.forEach(s => s.classList.add('out'));
     steps.forEach(s => s.classList.remove('in'));
+    hist.classList.remove('go');
     det.classList.remove('run'); clearTimeout(done);
     setTimeout(() => {
-      $('#dT').textContent = t.n + ' · Payment details';
+      decode($('#dT'), t.n + ' · Payment details', 650, true);
       $('#dX').textContent = text(t);
-      $('#dFv').textContent = fmt(t.fee);
+      decode($('#dFv'), fmt(t.fee));
       const ms = t.ms || ['01.000','00.450','00.100','00.000'];
-      steps.forEach((s, k) => { s.querySelector('span').textContent = t.st[k]; s.querySelector('i').textContent = `${t.t}:${ms[k]}`; });
+      steps.forEach((s, k) => { s.querySelector('span').textContent = t.st[k]; const ti = s.querySelector('i'); ti.textContent = `${t.t}:${ms[k]}`.replace(/\d/g, '0'); setTimeout(() => decode(ti, `${t.t}:${ms[k]}`, 500), MO ? 150 + (3 - k) * 300 : 0); });
       if (MO) { dS.textContent = 'Processing'; dS.classList.add('wait'); dS.classList.remove('done'); }
-      sw.forEach(s => s.classList.remove('out'));
+      sw.forEach(s => { s.classList.add('pre'); s.classList.remove('out'); }); void det.offsetWidth; sw.forEach(s => s.classList.remove('pre'));
+      placeHL(); void hist.offsetWidth; hist.classList.add('go');
       void det.offsetWidth; det.classList.add('run');
       requestAnimationFrame(() => steps.forEach(s => s.classList.add('in')));
       done = setTimeout(() => { dS.textContent = 'Completed'; dS.classList.remove('wait'); dS.classList.add('done'); }, MO ? (t.type === 'On-chain' && t.fresh ? 2400 : 1500) : 0);
       t.fresh = false;
-    }, MO ? 220 : 0);
+    }, MO ? 260 : 0);
   };
   function next() { const v = visible(); if (!v.length) return; const i = v.findIndex(r => r._t === cur); show(v[(i + 1) % v.length]._t); }
   // balance animates between values in sats and is formatted in the current unit
@@ -1217,7 +1295,11 @@ html:not(.mo) .amb{display:none}
     requestAnimationFrame(f);
   };
   // units + filter
-  const seg = (box, fn) => $$('button', box).forEach(b => b.addEventListener('click', () => { $$('button', box).forEach(x => x.classList.toggle('on', x === b)); fn(b); }));
+  const thumb = box => { let t = $('.thumb', box); if (!t) { t = document.createElement('i'); t.className = 'thumb'; box.prepend(t); } const b = $('button.on', box); if (b) { t.style.left = b.offsetLeft + 'px'; t.style.width = b.offsetWidth + 'px'; } };
+  const seg = (box, fn) => {
+    const isSeg = box.classList.contains('seg'); if (isSeg) { thumb(box); addEventListener('resize', () => thumb(box)); document.fonts?.ready.then(() => thumb(box)); }
+    $$('button', box).forEach(b => b.addEventListener('click', () => { $$('button', box).forEach(x => x.classList.toggle('on', x === b)); if (isSeg) thumb(box); fn(b); }));
+  };
   seg($('#unit'), b => { unit = b.dataset.u; paint(); });
   seg($('#flt'), b => { filter = b.dataset.f; applyFilter(); });
   // composer
@@ -1227,7 +1309,7 @@ html:not(.mo) .amb{display:none}
   function updFee() {
     const a = +cR.value, f = fee(a), ok = a + f <= balance;
     cR.style.setProperty('--p', ((a - cR.min) / (cR.max - cR.min) * 100) + '%');
-    cA.textContent = fmt(a);
+    if (cA._u !== unit) { cA._u = unit; decode(cA, fmt(a), 400); } else { cA._dec = 0; cA.textContent = fmt(a); }
     cFee.classList.toggle('bad', !ok);
     cFee.innerHTML = ok ? `Fee <b>${fmt(f)}</b> · ${net === 'Lightning' ? 'Settles instantly' : 'About 10 min to confirm'}` : 'Insufficient balance';
     cGo.disabled = !ok;
@@ -1248,10 +1330,10 @@ html:not(.mo) .amb{display:none}
     t.n = t.n[0].toUpperCase() + t.n.slice(1);
     balance -= a + f;
     openC(false);
-    if (filter === 'in') { filter = 'all'; $$('#flt button').forEach(x => x.classList.toggle('on', x.dataset.f === 'all')); applyFilter(); }
+    if (filter === 'in') { filter = 'all'; $$('#flt button').forEach(x => x.classList.toggle('on', x.dataset.f === 'all')); thumb($('#flt')); applyFilter(); }
     const r = row(t); r.classList.add('new'); txs.prepend(r);
     const all = rows(); if (all.length > 5) { const last = all[all.length - 1]; last.classList.add('gone'); setTimeout(() => last.remove(), 400); }
-    paint(); show(t); tweenBal(balance);
+    paint(); show(t); tweenBal(balance); setTimeout(moveSel, 420);
   });
   paint();
   let first = true;
