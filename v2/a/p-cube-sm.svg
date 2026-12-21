@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="74" height="84" viewBox="0 0 74 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Cube / Payment service providers">
+<path id="Vector" d="M32.66 4.48C35.5533 2.82667 38.4467 2.82667 41.34 4.48L67.66 19.52C70.5533 21.1733 72 23.6667 72 27V57C72 60.3333 70.5533 62.8267 67.66 64.48L41.34 79.52C38.4467 81.1733 35.5533 81.1733 32.66 79.52L6.34 64.48C3.44667 62.8267 2 60.3333 2 57V27C2 23.6667 3.44667 21.1733 6.34 19.52L32.66 4.48Z" fill="#A78BFA" fill-opacity="0.05"/>
+<path id="Vector_2" d="M32.66 4.48C35.5533 2.82667 38.4467 2.82667 41.34 4.48L67.66 19.52C70.5533 21.1733 72 23.6667 72 27V57C72 60.3333 70.5533 62.8267 67.66 64.48L41.34 79.52C38.4467 81.1733 35.5533 81.1733 32.66 79.52L6.34 64.48C3.44667 62.8267 2 60.3333 2 57V27C2 23.6667 3.44667 21.1733 6.34 19.52L32.66 4.48Z" fill="url(#paint0_linear_0_13)"/>
+<path id="Vector_3" d="M32.66 4.48C35.5533 2.82667 38.4467 2.82667 41.34 4.48L67.66 19.52C70.5533 21.1733 70.5533 22.8267 67.66 24.48L41.34 39.52C38.4467 41.1733 35.5533 41.1733 32.66 39.52L6.34 24.48C3.44667 22.8267 3.44667 21.1733 6.34 19.52L32.66 4.48Z" fill="#A78BFA" fill-opacity="0.02"/>
+<path id="Vector_4" d="M37 42L5.91 24.23M37 42L68.09 24.23M37 42V77.5" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="bevel" stroke="#A78BFA" stroke-opacity="0.32"/>
+<path id="Vector_5" d="M32.66 4.48C35.5533 2.82667 38.4467 2.82667 41.34 4.48L67.66 19.52C70.5533 21.1733 72 23.6667 72 27V57C72 60.3333 70.5533 62.8267 67.66 64.48L41.34 79.52C38.4467 81.1733 35.5533 81.1733 32.66 79.52L6.34 64.48C3.44667 62.8267 2 60.3333 2 57V27C2 23.6667 3.44667 21.1733 6.34 19.52L32.66 4.48Z" stroke-width="0.5" stroke-linejoin="round" stroke="#A78BFA" stroke-opacity="0.9"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_13" x1="2" y1="3.24" x2="2" y2="80.76" gradientUnits="userSpaceOnUse">
+<stop stop-color="#A78BFA" stop-opacity="0.18"/>
+<stop offset="1" stop-color="#A78BFA" stop-opacity="0.04"/>
+</linearGradient>
+</defs>
+</svg>

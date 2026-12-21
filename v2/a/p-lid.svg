@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="144" height="94" viewBox="0 0 144 94" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Lid / Platform">
+<path id="Vector" d="M2 47C2 43.6667 3.44667 41.1733 6.34 39.52L65.05 5.97C69.6833 3.32333 74.3167 3.32333 78.95 5.97L137.66 39.52C140.553 41.1733 142 43.6667 142 47C142 50.3333 140.553 52.8267 137.66 54.48L78.95 88.03C74.3167 90.6767 69.6833 90.6767 65.05 88.03L6.34 54.48C3.44667 52.8267 2 50.3333 2 47Z" fill="#A78BFA" fill-opacity="0.05"/>
+<path id="Vector_2" d="M2 47C2 43.6667 3.44667 41.1733 6.34 39.52L65.05 5.97C69.6833 3.32333 74.3167 3.32333 78.95 5.97L137.66 39.52C140.553 41.1733 142 43.6667 142 47C142 50.3333 140.553 52.8267 137.66 54.48L78.95 88.03C74.3167 90.6767 69.6833 90.6767 65.05 88.03L6.34 54.48C3.44667 52.8267 2 50.3333 2 47Z" fill="url(#paint0_linear_0_4)"/>
+<path id="Vector_3" d="M8.95 45.97C4.31667 43.3233 4.31667 40.6767 8.95 38.03L65.05 5.97C69.6833 3.32333 74.3167 3.32333 78.95 5.97L135.05 38.03C139.683 40.6767 139.683 43.3233 135.05 45.97L78.95 78.03C74.3167 80.6767 69.6833 80.6767 65.05 78.03L8.95 45.97Z" fill="#A78BFA" fill-opacity="0.02"/>
+<path id="Vector_4" d="M2 42L72 82M72 82L142 42M72 82V92" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" stroke="#A78BFA" stroke-opacity="0.4"/>
+<path id="Vector_5" d="M2 47C2 43.6667 3.44667 41.1733 6.34 39.52L65.05 5.97C69.6833 3.32333 74.3167 3.32333 78.95 5.97L137.66 39.52C140.553 41.1733 142 43.6667 142 47C142 50.3333 140.553 52.8267 137.66 54.48L78.95 88.03C74.3167 90.6767 69.6833 90.6767 65.05 88.03L6.34 54.48C3.44667 52.8267 2 50.3333 2 47Z" stroke-width="0.5" stroke-linejoin="round" stroke="#A78BFA"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_4" x1="2" y1="3.985" x2="2" y2="90.015" gradientUnits="userSpaceOnUse">
+<stop stop-color="#A78BFA" stop-opacity="0.18"/>
+<stop offset="1" stop-color="#A78BFA" stop-opacity="0.04"/>
+</linearGradient>
+</defs>
+</svg>
