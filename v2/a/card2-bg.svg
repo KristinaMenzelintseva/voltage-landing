@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="925.98" height="454.2" viewBox="0 0 925.98 454.2" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="image" clip-path="url(#clip0_0_33)">
+<path id="Vector" d="M926 0H463V454H926V0Z" fill="url(#paint0_radial_0_33)" fill-opacity="0.1"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_33" cx="0" cy="0" r="1" gradientTransform="matrix(77.75 345.98 -352.84 345.47 616.75 108.02)" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0.5"/>
+</radialGradient>
+<clipPath id="clip0_0_33">
+<rect width="925.98" height="454.2" fill="white"/>
+</clipPath>
+</defs>
+</svg>

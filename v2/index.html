@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voltage — Global money infrastructure (concept v2)</title>
+<meta name="description" content="Design concept for a portfolio. Not affiliated with or endorsed by Voltage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500&family=Montserrat:wght@600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#00031b;--bg2:#010314;--ease:cubic-bezier(.7,0,.2,1);--out:cubic-bezier(.16,1,.3,1);--sans:"Inter",system-ui,sans-serif;--tight:"Inter Tight","Inter",sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg2);color:#fff;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{width:1920px;margin:0 auto;font-family:var(--sans);overflow-x:hidden;background:var(--bg2)}
+a{color:inherit;text-decoration:none}
+img{display:block}
+.abs{position:absolute}
+section,header,footer{position:relative}
+.grad{background:linear-gradient(90deg,#8E64FF 0%,#C9B8FF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- shared bits ---------- */
+.tag{position:absolute;display:inline-flex;padding:2px;border:1px solid #ffffffb3;font:500 12px/14px var(--sans);letter-spacing:-.36px;white-space:nowrap}
+.num{position:absolute;display:flex;align-items:center;gap:6px;font:500 12px/14px var(--sans);letter-spacing:-.36px}
+.num img{width:10px;height:1px}
+.num b{font-weight:500;border:1px solid #ffffffb3;padding:1px 2px}
+.h52{font:500 52px/44px var(--sans);letter-spacing:-2.76px}
+.p14{font:400 14px/16px var(--sans);letter-spacing:-.42px}
+.link{position:absolute;display:inline-flex;align-items:center;gap:13px;font:500 16px/20px var(--sans);letter-spacing:-.96px;padding-bottom:1px}
+.link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#fff;transform-origin:right;transition:transform .55s var(--ease)}
+.link:hover::after{transform:scaleX(0)}
+.link:hover::after{animation:uline .9s var(--ease) forwards}
+@keyframes uline{0%{transform:scaleX(1);transform-origin:right}45%{transform:scaleX(0);transform-origin:right}46%{transform:scaleX(0);transform-origin:left}100%{transform:scaleX(1);transform-origin:left}}
+.link img{width:10.55px;height:10.55px;transition:rotate .5s var(--ease)}
+.link:hover img{rotate:45deg}
+.hl{position:absolute;height:1px;background:#ffffff1a}
+.vl{position:absolute;width:1px;background:#ffffff1a}
+.corner{position:absolute;width:11.2px;height:5.15px}
+.corner.tl{transform:scaleY(-1)}.corner.tr{transform:scale(-1,-1)}.corner.br{transform:scaleX(-1)}
+
+/* letter roll (replaces the scramble) */
+.roll{display:inline-block;overflow:hidden;vertical-align:top;height:1.25em;line-height:1.25em}
+.roll .c{display:inline-block;white-space:pre;text-shadow:0 1.25em 0 currentColor;transition:transform .55s var(--ease);transition-delay:calc(var(--i) * 16ms)}
+a:hover .roll .c,.roll.go .c{transform:translateY(-1.25em)}
+
+/* ---------- reveal system ---------- */
+.mo .ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.mo .ln>span{display:inline-block;transform:translateY(105%);transition:transform 1.1s var(--out);transition-delay:calc(var(--d,0) * 1ms + var(--k,0) * 90ms)}
+.mo .in .ln>span,.mo .ln.in>span{transform:none}
+.mo [data-f]{opacity:0;transition:opacity 1s ease;transition-delay:calc(var(--d,0) * 1ms)}
+.mo [data-f].in{opacity:1}
+.mo .dx{transform:scaleX(0);transition:transform 1.4s var(--ease);transition-delay:calc(var(--d,0) * 1ms)}
+.mo .dy{transform:scaleY(0);transition:transform 1.4s var(--ease);transition-delay:calc(var(--d,0) * 1ms)}
+.mo .dx.in,.mo .dy.in{transform:none}
+.mo .dx.l{transform-origin:left}.mo .dy.t{transform-origin:top}
+.mo .corner{opacity:0;transition:opacity .6s ease .5s}
+.mo .in .corner,.mo .corner.in{opacity:1}
+
+/* ---------- cursor ---------- */
+.cur{position:fixed;left:0;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff;z-index:200;pointer-events:none;mix-blend-mode:difference;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),opacity .3s;opacity:0}
+.cur.on{opacity:1}
+.cur.big{width:44px;height:44px;margin:-22px 0 0 -22px}
+@media (pointer:fine){html.mo.hascur,html.mo.hascur a{cursor:none}}
+
+/* ---------- preloader ---------- */
+.pre{position:fixed;inset:0;z-index:150;background:var(--bg);display:flex;align-items:center;justify-content:center;pointer-events:none}
+.pre .px,.pre .py{position:absolute;background:#ffffff4d}
+.pre .px{left:0;right:0;top:50%;height:1px;transform:scaleX(0);animation:prex 1.2s var(--ease) .1s forwards}
+.pre .py{top:0;bottom:0;left:50%;width:1px;transform:scaleY(0);animation:prey 1.2s var(--ease) .25s forwards}
+@keyframes prex{to{transform:none}}@keyframes prey{to{transform:none}}
+.pre .cnt{position:absolute;right:24px;bottom:20px;font:400 14px/1 var(--mono);letter-spacing:.04em;color:#ffffffcc}
+.pre .lbl{position:absolute;left:24px;bottom:20px;font:400 14px/1 var(--mono);color:#ffffff80;text-transform:uppercase;letter-spacing:.06em}
+.pre .bar{position:absolute;left:0;bottom:0;height:2px;background:#8E64FF;width:var(--p,0%)}
+.pre .rays{position:absolute;left:50%;top:50%;width:0;height:0}
+.pre .rays i{position:absolute;left:0;top:0;width:var(--len);height:1px;background:linear-gradient(90deg,#ffffff00,#ffffff66);transform-origin:0 0;rotate:var(--a);scale:0 1;animation:ray 1s var(--ease) forwards;animation-delay:calc(.35s + var(--k) * 60ms)}
+@keyframes ray{to{scale:1 1}}
+.pre.out{clip-path:inset(0 0 100% 0);transition:clip-path 1s var(--ease)}
+.pre{clip-path:inset(0 0 0 0)}
+
+/* ---------- header ---------- */
+.hdr{position:fixed;left:50%;margin-left:-960px;top:0;height:62px;z-index:60;transition:background-color .5s ease,backdrop-filter .5s ease,border-color .5s;border-bottom:1px solid transparent;width:1920px}
+.hdr.sc{background:#00031bb3;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:#ffffff14}
+.hdr .logo{left:20px;top:21px;width:110px;height:18.144px}
+.hdr nav{position:absolute;left:961px;top:20px;display:flex;gap:14px;font:500 16px/20px var(--sans);letter-spacing:-.96px}
+.hdr nav a{color:#ffffff99;transition:color .3s}
+.hdr nav a:hover,.hdr nav a.cur-p{color:#fff}
+.hdr .cs{left:1780px;top:20px;width:120px;display:flex;justify-content:space-between}
+.hdr .cs img{margin-top:5px}
+.burger{display:none}
+
+/* ---------- hero ---------- */
+.hero{height:1200px;overflow:hidden;background:var(--bg)}
+.hero .bgi{position:absolute;left:-225.78px;top:-65px;width:2371.56px;height:1334px;filter:blur(55.6px);object-fit:cover}
+.hero .grain{position:absolute;inset:0;background:url(a/grain.png) 0 0/72px 72px;mix-blend-mode:soft-light;opacity:.5;pointer-events:none}
+.hero .hx{left:0;top:599px;width:1920px;height:1px;background:#ffffff4d}
+.hero .hy{left:960px;top:0;width:1px;height:1200px;background:#ffffff4d}
+.deco{position:absolute;left:471px;top:109px;width:980.2px;height:980.2px;-webkit-mask:url(a/deco-mask.svg) center/100% 100% no-repeat;mask:url(a/deco-mask.svg) center/100% 100% no-repeat}
+.deco img{position:absolute}
+.mo .deco{-webkit-mask-size:0% 0%;mask-size:0% 0%;transition:-webkit-mask-size 1.8s var(--out),mask-size 1.8s var(--out)}
+.mo .deco.in{-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.cards{position:absolute;inset:0;pointer-events:none}
+.card{position:absolute;border-radius:16.515px;pointer-events:auto}
+.card.teal{left:717.2px;top:488.8px;width:429.381px;height:269.74px;background:linear-gradient(57deg,#047857 0%,#8E64FF 96%);rotate:-8.6deg}
+.card.red{left:758.7px;top:474px;width:445.896px;height:280.749px;background:linear-gradient(57deg,#EB001B 0%,#8E64FF 96%);rotate:8.1deg}
+.card.front{left:727.7px;top:462.3px;width:462.411px;height:291.759px;background:linear-gradient(57deg,#6633EE 0%,#8E64FF 96%);rotate:.8deg;overflow:hidden;box-shadow:0 30px 60px -20px #1a0a5a80}
+.card.front::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff2e 48%,transparent 62%);background-size:250% 100%;background-position:120% 0;transition:background-position 1.2s var(--ease)}
+.card.front:hover::after{background-position:-30% 0}
+.chip{position:absolute;left:33.03px;top:38.53px;width:55.049px;height:38.534px;border-radius:6.881px;background:linear-gradient(135deg,#E5E5EB 0%,#9E9EAB 50%,#DBDBE3 100%)}
+.chipl{position:absolute;left:33.03px;top:38.31px;width:55.049px;height:38.97px}
+.cl{position:absolute}
+.cl1{left:395.38px;top:56.12px;width:3.72px;height:8.87px}
+.cl2{left:399.6px;top:52.58px;width:5.02px;height:15.96px}
+.cl3{left:404.86px;top:48.15px;width:6.64px;height:24.82px}
+.cl4{left:410.12px;top:43.71px;width:8.25px;height:33.69px}
+.mo .cl{opacity:.25;animation:nfc 2.4s ease infinite}
+.mo .cl2{animation-delay:.15s}.mo .cl3{animation-delay:.3s}.mo .cl4{animation-delay:.45s}
+@keyframes nfc{0%,100%{opacity:.25}20%,45%{opacity:1}}
+.cnum{position:absolute;left:271.12px;top:243.59px;font:600 13.762px/19.267px "Montserrat",sans-serif;color:#f4f4ffeb;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cbolt{position:absolute;left:394.98px;top:238.09px;width:23.396px;height:30.277px}
+.clogo{position:absolute;left:32.46px;top:248.17px;width:71.564px;height:11.804px;rotate:-.8deg}
+.mo .card{opacity:0;transition:rotate 1.4s var(--out),translate 1.4s var(--out),opacity .8s ease}
+.mo .card.teal,.mo .card.red{rotate:.8deg}
+.mo .card.front{translate:0 40px}
+.mo .cards.in .card{opacity:1}
+.mo .cards.in .card.teal{rotate:-8.6deg;transition-delay:.15s}
+.mo .cards.in .card.red{rotate:8.1deg;transition-delay:.25s}
+.mo .cards.in .card.front{translate:0 0}
+.hero .kick{left:20px;top:542px;width:628px;font:500 18px/20px var(--sans);opacity:.7;letter-spacing:-.54px}
+.hero h1{position:absolute;left:20px;top:620px;width:585px;font:500 56px/53px var(--sans);letter-spacing:-3.24px}
+.hero .h2{position:absolute;right:20px;top:620px;font:500 56px/53px var(--sans);letter-spacing:-3.24px;text-align:right;white-space:nowrap}
+.hero .body{left:20px;top:1108px;width:497px;font:400 16px/18px var(--tight);opacity:.9;letter-spacing:-.32px}
+.hero .mail{left:1565px;top:1162px;font:400 16px/18px var(--sans);letter-spacing:-.48px}
+.hero .glyph{left:1869px;top:1162px;font:500 16px/18px var(--sans)}
+
+/* ---------- industries ---------- */
+.ind{height:1494px;background:var(--bg2)}
+.ind .tag{left:930px;top:160px;width:60px;justify-content:center}
+.ind h2{position:absolute;left:497px;top:240px;width:926px;text-align:center;font:500 52px/54px var(--tight);letter-spacing:-2px}
+.stack{position:absolute;left:496px;top:443px;width:927px;height:930px}
+.icard{position:sticky;top:110px;width:927px;height:454px;background:var(--bg2);overflow:hidden;transition:filter .2s linear}
+.icard+.icard{margin-top:22px}
+.icard .bgr{position:absolute;left:0;top:0;width:925.98px;height:454.2px;pointer-events:none}
+.icard .num{top:35px}
+.icard h3{position:absolute;font:500 32px/31px var(--tight);letter-spacing:-1px;width:300px}
+.icard .dl{position:absolute;width:389px;height:1px}
+.icard .p{position:absolute;width:391px;font:400 14px/16px var(--tight);color:#ffffff99;letter-spacing:-.28px}
+.icard .vis{position:absolute;top:0;height:454px;overflow:hidden}
+.icard .dots{position:absolute;inset:0;background:url(a/dots.png) 0 0/217px 217px;opacity:.6}
+.c1 .num{left:32px}.c1 h3{left:32px;top:82px}.c1 .dl{left:32px;top:360px}.c1 .p{left:32px;top:376px}
+.c1 .vis{left:473px;width:454px}
+.c2 .vis{left:0;width:463px}
+.c2 .num{left:505px;top:35px}.c2 h3{left:505px;top:82px}.c2 .dl{left:505px;top:360px}.c2 .p{left:505px;top:376px}
+.c2 .glow{position:absolute;left:-111px;top:121px;width:696px;height:696px}
+.c2 .ill{position:absolute;left:43px;top:57px;width:386px;height:340px}
+.c1 .ill{position:absolute;left:0;top:0;width:454px;height:454px}
+.icard .shade{position:absolute;inset:0;background:#010314;opacity:var(--dim,0);pointer-events:none}
+
+/* ---------- solutions ---------- */
+.sol{height:2230px;background:var(--bg2)}
+.sol .tag,.feat .tag,.ast .tag{left:421px}
+.sol .tag{top:115px}
+.sol h2{position:absolute;left:418px;top:291px;width:520px;font:500 52px/52px var(--sans);letter-spacing:-2.76px}
+.plat{position:absolute;left:378px;top:434px;width:1164px;height:542px;overflow:hidden}
+.plat img{width:1164px;height:542px}
+.mo .plat{clip-path:inset(0 50% 0 50%);transition:clip-path 1.6s var(--ease)}
+.mo .plat.in{clip-path:inset(0 0 0 0)}
+.rows{position:absolute;left:378px;top:975px;width:1164px}
+.row{position:relative;height:235px;display:block}
+.row .bgon{position:absolute;inset:0;background:#ffffff08;opacity:0;transition:opacity .6s ease}
+.row .v{position:absolute;left:290px;top:0;width:1px;height:235px}
+.row .num{left:32px;top:35px}
+.row h3{position:absolute;left:323px;top:32px;font:500 22px/25px var(--sans);letter-spacing:-.88px;transition:opacity .5s}
+.row .p14{position:absolute;left:323px;top:170px;width:317px;opacity:.7}
+.row .ic{position:absolute;right:37px;top:32px;width:27px;height:27px;opacity:.55;transition:opacity .5s}
+.row .link{left:1038px;top:181px;opacity:0;transition:opacity .5s ease}
+.row .corner{opacity:0;transition:opacity .5s ease}
+.row .corner.tl{left:0;top:0}.row .corner.tr{right:0;top:0}.row .corner.bl{left:0;bottom:0}.row .corner.br{right:0;bottom:0}
+.row .hl{left:0;right:0;bottom:0}
+.row.on .bgon,.row.on .link,.row.on .corner{opacity:1}
+.row.on .ic{opacity:1}
+.row:not(.on) h3{opacity:.8}
+
+/* ---------- features ---------- */
+.feat{height:899px;background:radial-gradient(60% 45% at 50% 62%,#5b3bd02e,transparent 70%),var(--bg2)}
+.feat .tag{top:133px}
+.feat h2{position:absolute;left:418px;top:210px;width:470px}
+.feat .p14{position:absolute;left:418px;top:396px;width:413px}
+.feat .link{left:1405px;top:407px}
+.fc{position:absolute;top:491px;width:257px;height:278px;padding:24px 16px;overflow:hidden;isolation:isolate}
+.fc::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(220px circle at var(--x,50%) var(--y,50%),#ffffff26,transparent 70%);opacity:0;transition:opacity .5s ease}
+.fc:hover::before{opacity:1}
+.fc h3{font:600 16px/18px var(--sans);letter-spacing:-.48px;width:150px}
+.fc .p14{position:absolute;left:16px;top:auto;bottom:16px;width:215px;opacity:.8}
+.fc img.i{position:absolute;right:16px;top:16px}
+.fc.f1{left:410px;background:url(a/hero-bg.png) center/cover}
+.fc.f2{left:691px;background:linear-gradient(180deg,#ffffff1a,#ffffff0d)}
+.fc.f3{left:972px;background:url(a/card-grad2.png) center/cover}
+.fc.f4{left:1253px;background:linear-gradient(180deg,#ffffff1a,#ffffff0d)}
+.mo .fc{opacity:0;transition:opacity 1s ease;transition-delay:calc(var(--k) * 110ms)}
+.mo .fcs.in .fc{opacity:1}
+
+/* ---------- assets ---------- */
+.ast{height:899px;background:radial-gradient(55% 45% at 50% 55%,#3a2aa033,transparent 70%),var(--bg2)}
+.ast .tag{top:133px}
+.ast h2{position:absolute;left:418px;top:210px;width:420px}
+.ast .p14{position:absolute;left:418px;top:352px;width:413px}
+.ast .link{left:1382px;top:363px}
+.alist{position:absolute;left:410px;top:505px;width:530px}
+.ar{position:relative;display:block;height:95px;padding-top:14px;cursor:pointer}
+.ar .n{position:absolute;left:0;top:14px;font:500 12px/14px var(--sans);opacity:.6}
+.ar h3{position:absolute;left:72px;top:14px;font:500 22px/25px var(--sans);letter-spacing:-.88px;transition:opacity .4s}
+.ar .p14{position:absolute;left:72px;top:46px;opacity:.6}
+.ar .bar{position:absolute;left:0;right:0;bottom:0;height:1px;background:#ffffff1a}
+.ar .bar i{position:absolute;inset:0;background:#8E64FF;transform:scaleX(0);transform-origin:left}
+.ar.on .bar i{animation:fill 2.8s linear forwards}
+.alist.hold .ar.on .bar i{animation-play-state:paused}
+@keyframes fill{to{transform:scaleX(1)}}
+.ar:not(.on) h3{opacity:.55}
+.ar:last-child .bar{background:transparent}
+.dia{position:absolute;left:962px;top:499px;width:530px;height:278px;background:url(a/hero-bg.png) center/cover;padding:16px 18px;overflow:hidden}
+.dia .t{font:600 16px/18px var(--sans);letter-spacing:-.48px}
+.dia .s{position:absolute;right:16px;top:16px;font:400 12px/14px var(--sans);opacity:.8}
+.chips{position:absolute;left:16px;right:12px;top:92px;display:flex;flex-wrap:wrap;gap:8px 8px}
+.chips span{padding:6px 10px;background:#ffffff0f;border:1px solid #ffffff59;font:500 12px/14px var(--sans);letter-spacing:-.24px;transition:background-color .45s ease,border-color .45s ease,color .45s,opacity .45s}
+.chips span.lit{background:#ffffff2e;border-color:#fff}
+.chips.sel span:not(.lit){opacity:.45}
+.dia .foot{position:absolute;left:18px;right:18px;bottom:16px;padding-top:14px;border-top:1px solid #ffffff4d;display:flex;justify-content:space-between;font:400 14px/16px var(--sans)}
+.dia .foot b{font-weight:500}
+
+/* ---------- CTA ---------- */
+.cta{height:860px;background:var(--bg2);overflow:hidden;isolation:isolate}
+.cta .wrap{position:absolute;left:378px;top:0;width:1164px;height:860px}
+.cta .glw{position:absolute;left:202px;top:32px;width:760px;height:760px;border-radius:50%;background:radial-gradient(closest-side,#8E64FF47,#8E64FF00)}
+.cta .ax{position:absolute;left:582px;top:0;width:1px;height:860px;background:#ffffff1f}
+.cta .ay{position:absolute;left:-346px;top:372px;width:1856px;height:1px;background:#ffffff1f}
+.cta svg.rays{position:absolute;left:0;top:0;width:1164px;height:860px;overflow:visible}
+.mo .cta svg.rays path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--ease);transition-delay:calc(var(--k) * 90ms + 200ms)}
+.mo .cta svg.rays.in path{stroke-dashoffset:0}
+.cta h2{position:absolute;left:243px;top:239px;width:678px;text-align:center;font:500 72px/70px var(--sans);letter-spacing:-4.56px}
+.cta .go{left:478px;top:589px;font:500 24px/30px var(--sans);letter-spacing:-1.44px;gap:16px;padding-bottom:0}
+.cta .go::after{height:1.5px}
+.cta::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(600px circle at var(--sx,50%) var(--sy,40%),#8E64FF40,#8E64FF12 40%,transparent 70%);opacity:0;transition:opacity .6s ease}
+.cta.glow::before{opacity:1}
+
+/* ---------- footer ---------- */
+.ftr{height:535px;background:#010315}
+.ftr .flogo{left:422px;top:36px;width:110px;height:18.144px}
+.ftr .ftxt{left:422px;top:90px;width:240px;color:#ffffffb3}
+.ftr .link{left:422px;top:210px}
+.ftr .disc{left:422px;top:262px;width:300px;font:400 12px/15px var(--sans);color:#ffffff59}
+.fcol{position:absolute;top:32px}
+.fcol h4{font:400 12px/14px var(--sans);color:#ffffff80;margin-bottom:40px}
+.fcol a{display:block;font:500 16px/32px var(--sans);letter-spacing:-.48px}
+.fcol a .roll{height:1.25em}
+.ftr .bot{position:absolute;left:410px;right:410px;top:487px;display:flex;justify-content:space-between;font:400 14px/16px var(--sans);color:#ffffff80}
+.ftr .bot nav{display:flex;gap:32px}
+.ftr .bot a:hover{color:#fff}
+
+/* ---------- small screens: flow layout ---------- */
+@media (max-width:1099px){
+  body{width:auto}
+  .hdr{width:auto;left:0;right:0;margin:0}
+  .hdr nav,.hdr .cs{display:none}
+  .hdr .logo{position:absolute;left:16px!important;top:22px!important}
+  .burger{display:block;position:absolute;right:16px;top:14px;width:34px;height:34px;border:1px solid #ffffff59;background:none}
+  .burger i{position:absolute;left:9px;right:9px;height:1px;background:#fff;transition:transform .4s var(--ease)}
+  .burger i:first-child{top:13px}.burger i:last-child{top:20px}
+  .menu-open .burger i:first-child{transform:translateY(3.5px) rotate(45deg)}.menu-open .burger i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+  .menu-open .hdr nav{display:flex;flex-direction:column;position:fixed;left:0;right:0;top:62px;padding:24px 20px 32px;gap:14px;background:#00031bf2;font-size:28px;line-height:32px}
+  .hdr.sc,.menu-open .hdr{background:#00031be6}
+  .abs,.tag,.link,.num,.hero h1,.hero .h2,.ind h2,.sol h2,.feat h2,.ast h2,.cta h2,.feat .p14,.ast .p14{position:relative;left:auto!important;top:auto!important;right:auto!important}
+  .hero{height:auto;min-height:100svh;padding:110px 20px 24px;display:flex;flex-direction:column}
+  .hero .hx,.hero .hy{display:none}
+  .hero .bgi{left:-50%;top:-10%;width:200%;height:120%}
+  .stage{position:relative;height:340px;margin:10px -20px 0;overflow:hidden}
+  .stage .deco,.stage .cards{position:absolute;left:50%!important;top:50%!important;transform:translate(-50%,-50%) scale(var(--cz,.62))}
+  .stage .cards{width:1920px;height:1200px;inset:auto}
+  .hero .kick{width:auto;margin-bottom:14px}
+  .hero h1{width:auto;font-size:44px;line-height:42px;letter-spacing:-2.4px}
+  .hero .h2{text-align:left;font-size:44px;line-height:42px;letter-spacing:-2.4px;margin-top:6px}
+  .hero .body{width:auto;margin-top:28px}
+  .hero .mail{margin-top:16px}.hero .glyph{display:none}
+  .ind,.sol,.feat,.ast,.cta,.ftr{height:auto;padding:72px 20px}
+  .ind .tag{display:table;margin:0 auto 20px;width:auto}
+  .ind h2{width:auto;font-size:36px;line-height:38px;letter-spacing:-1.4px}
+  .ind .vl,.sol .vl,.feat .vl,.ast .vl,.ftr .vl,.hl.wide,.corner.sc{display:none}
+  .stack{position:relative;left:auto;top:auto;width:auto;height:auto;margin-top:40px}
+  .icard{position:relative;top:auto;width:auto;height:auto;display:flex;flex-direction:column;padding:28px 20px 24px;border:1px solid #ffffff1a}
+  .icard+.icard{margin-top:16px}
+  .icard .bgr{width:200%;height:100%}
+  .c2 .bgr{left:-100%}
+  .icard .num,.icard h3,.icard .dl,.icard .p{position:relative;left:auto!important;top:auto!important;width:auto}
+  .icard h3{margin-top:24px;font-size:28px;line-height:28px}
+  .icard .vis{position:relative;left:auto!important;width:auto;height:330px;margin:24px -20px;order:5}
+  .c1 .ill{left:50%;top:50%;transform:translate(-50%,-50%) scale(.75)}
+  .c2 .ill{left:50%;top:50%;transform:translate(-50%,-50%) scale(.8)}
+  .c2 .glow{left:50%;top:50%;transform:translate(-50%,-30%)}
+  .icard .dl{max-width:100%;margin-top:6px}.icard .p{margin-top:16px;order:6}
+  .icard .dl{order:6}
+  .sol h2,.feat h2,.ast h2{width:auto;font-size:40px;line-height:40px;letter-spacing:-2px;margin-top:22px}
+  .tag{display:inline-flex}
+  .plat{position:relative;left:auto;top:auto;width:auto;height:auto;margin:40px -20px 0}
+  .plat img{width:100%;height:auto}
+  .rows{position:relative;left:auto;top:auto;width:auto;margin-top:24px}
+  .row{height:auto;padding:24px 0 28px}
+  .row .v,.row .corner{display:none}
+  .row .num{position:relative}
+  .row h3,.row .p14{position:relative;left:auto;top:auto;width:auto;margin-top:14px}
+  .row .ic{top:22px;right:0}
+  .row .link{position:relative;left:auto;top:auto;margin-top:16px;opacity:1}
+  .feat .p14,.ast .p14{width:auto;margin-top:18px}
+  .feat .link,.ast .link{margin-top:18px}
+  .fcs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:36px}
+  .fc{position:relative;left:auto!important;top:auto;width:auto;height:230px;padding:20px}
+  .fcs .fc .p14{position:absolute!important;left:20px!important;right:20px!important;bottom:20px;width:auto;margin:0}
+  .alist{position:relative;left:auto;top:auto;width:auto;margin-top:32px}
+  .ar{height:auto;padding:16px 0 18px}.ar .n,.ar h3,.ar .p14{position:relative;left:auto;top:auto}
+  .ar{display:grid;grid-template-columns:40px 1fr}.ar .p14{grid-column:2;margin-top:6px}
+  .dia{position:relative;left:auto;top:auto;width:auto;height:300px;margin-top:24px}
+  .chips{width:auto;right:16px}
+  .cta{min-height:620px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .cta .wrap{position:relative;left:auto;top:auto;width:auto;height:auto;text-align:center;padding:120px 0}
+  .cta .glw,.cta svg.rays{left:50%;top:50%;transform:translate(-50%,-50%) scale(.6)}
+  .cta .ax{left:50%;height:100%}.cta .ay{left:-20px;right:-20px;width:auto;top:50%}
+  .cta h2{width:auto;font-size:44px;line-height:44px;letter-spacing:-2.6px;z-index:1}
+  .cta .go{margin-top:40px;font-size:22px}
+  .ftr .flogo,.ftr .ftxt,.ftr .link,.ftr .disc{position:relative;left:auto;top:auto}
+  .ftr .ftxt{margin-top:24px}.ftr .link{margin-top:20px}.ftr .disc{margin-top:16px}
+  .fcols{display:flex;gap:64px;margin-top:40px}
+  .fcol{position:relative;left:auto!important;top:auto}
+  .fcol h4{margin-bottom:12px}
+  .ftr .bot{position:relative;left:auto;right:auto;top:auto;flex-direction:column;gap:16px;margin-top:40px}
+  .ftr .bot nav{flex-wrap:wrap;gap:12px 20px}
+}
+@media (max-width:560px){
+  .fcs{grid-template-columns:1fr}
+  .stage{height:270px}
+}
+@media (prefers-reduced-motion:reduce){.pre{display:none}}
+</style>
+</head>
+<body>
+<div class="pre" id="pre" aria-hidden="true">
+  <i class="px"></i><i class="py"></i>
+  <div class="rays" id="prerays"></div>
+  <span class="lbl">Voltage / loading</span>
+  <span class="cnt" id="precnt">000%</span>
+  <i class="bar" id="prebar"></i>
+</div>
+<div class="cur" id="cur"></div>
+
+<header class="hdr" id="hdr">
+  <a href="#top" class="abs logo" aria-label="Voltage home"><img src="a/logo.svg" alt="Voltage" width="110" height="18.1443"></a>
+  <nav id="nav">
+    <a href="#top" class="cur-p"><span class="roll">Home*,</span></a>
+    <a href="#industries"><span class="roll">Product,</span></a>
+    <a href="#solutions"><span class="roll">Solutions,</span></a>
+    <a href="#features"><span class="roll">Resources,</span></a>
+    <a href="#assets"><span class="roll">Developers,</span></a>
+    <a href="#assets"><span class="roll">Pricing,</span></a>
+    <a href="#start"><span class="roll">Support,</span></a>
+  </nav>
+  <a href="#start" class="link cs"><span class="roll">Contact Sales</span><img src="a/arrow-ne.svg" alt="" width="10.55" height="10.55"></a>
+  <button class="burger" id="burger" aria-label="Menu"><i></i><i></i></button>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero" id="hero">
+  <img class="bgi" src="a/hero-bg.png" alt="">
+  <div class="grain"></div>
+  <i class="abs hx dx" data-d="300"></i>
+  <i class="abs hy dy" data-d="450"></i>
+  <div class="stage" id="stage">
+    <div class="deco" id="deco">
+      <img src="a/deco-1.svg" alt="" style="left:282px;top:367px;width:413.901px;height:245.371px">
+      <img src="a/deco-2.svg" alt="" style="left:488px;top:177px;width:252.215px;height:313.578px">
+      <img src="a/deco-3.svg" alt="" style="left:488px;top:489px;width:287.922px;height:160.12px">
+      <img src="a/deco-4.svg" alt="" style="left:296px;top:490px;width:192.886px;height:232.127px">
+      <img src="a/deco-5.svg" alt="" style="left:176px;top:284px;width:313.993px;height:207.586px">
+      <img src="a/deco-6.svg" alt="" style="left:402px;top:368px;width:86.9167px;height:122.55px">
+    </div>
+    <div class="cards" id="cards">
+      <div class="card teal"></div>
+      <div class="card red"></div>
+      <div class="card front" id="front">
+        <i class="chip"></i><img class="chipl" src="a/chip-lines.svg" alt="">
+        <img class="cl cl1" src="a/cl-1.svg" alt=""><img class="cl cl2" src="a/cl-2.svg" alt=""><img class="cl cl3" src="a/cl-3.svg" alt=""><img class="cl cl4" src="a/cl-4.svg" alt="">
+        <span class="cnum" id="cnum">11 / 28</span>
+        <img class="cbolt" src="a/bolt.svg" alt="">
+        <img class="clogo" src="a/logo-card.svg" alt="">
+      </div>
+    </div>
+  </div>
+  <p class="abs kick" data-f data-d="900">Less Admin, More Closing</p>
+  <h1 data-l data-d="950"><span class="ln"><span>Global money</span></span><span class="ln" style="--k:1"><span>infrastructure</span></span></h1>
+  <p class="h2" data-l data-d="1050"><span class="ln"><span>Built on Bitcoin</span></span></p>
+  <p class="abs body" data-f data-d="1250">Voltage makes it dead simple to scale your business using the fastest, most permissionless payments network in the entire world. We give financial platforms the tools to send value instantly, globally, and at scale. Without the drag of legacy rails.</p>
+  <a class="abs mail" href="#start" data-f data-d="1350"><span class="roll">hello@voltage</span></a>
+  <span class="abs glyph" data-f data-d="1350">﹂</span>
+</section>
+
+<!-- INDUSTRIES -->
+<section class="ind" id="industries">
+  <i class="abs vl" style="left:496px;top:0;height:1494px"></i>
+  <i class="abs vl" style="left:1423px;top:0;height:1494px"></i>
+  <span class="tag" data-f>Industries</span>
+  <h2 data-l><span class="ln"><span>Designed for the challenges</span></span><span class="ln" style="--k:1"><span>of <span class="grad">modern business</span></span></span></h2>
+  <i class="hl wide dx" style="left:260px;top:442px;width:1400px"></i>
+  <i class="hl wide dx" style="left:260px;top:1373px;width:1400px"></i>
+  <div class="stack" id="stack">
+    <article class="icard c1" data-r>
+      <img class="bgr" src="a/card1-bg.svg" alt="">
+      <div class="vis"><div class="dots"></div><img class="ill" src="a/ill-problem.svg" alt="Payments held back by chargebacks, fees and limits"></div>
+      <span class="num"><img src="a/label-line.svg" alt=""><b>01</b></span>
+      <h3 data-l><span class="ln"><span>When Payments Hold</span></span><span class="ln" style="--k:1"><span>Your Business Back</span></span></h3>
+      <img class="dl dx l" src="a/desc-line.svg" alt="">
+      <p class="p">Many businesses hit a wall: fees eat margins, chargebacks slow momentum, and payment rails limit who they can serve.</p>
+      <img class="corner tl sc" src="a/corner.svg" alt="" style="left:0;top:0"><img class="corner tr sc" src="a/corner.svg" alt="" style="right:0;top:0">
+      <img class="corner bl sc" src="a/corner.svg" alt="" style="left:0;bottom:0"><img class="corner br sc" src="a/corner.svg" alt="" style="right:0;bottom:0">
+      <i class="shade"></i>
+    </article>
+    <article class="icard c2" data-r>
+      <img class="bgr" src="a/card2-bg.svg" alt="">
+      <div class="vis"><div class="dots"></div><img class="glow" src="a/glow-ell.svg" alt=""><img class="ill" src="a/ill-voltage.svg" alt="Voltage moves USD to Bitcoin instantly"></div>
+      <span class="num"><img src="a/label-line.svg" alt=""><b>02</b></span>
+      <h3 data-l><span class="ln"><span>Move Money</span></span><span class="ln" style="--k:1"><span>Without Limits</span></span></h3>
+      <img class="dl dx l" src="a/desc-line.svg" alt="">
+      <p class="p">Many businesses hit a wall: fees eat margins, chargebacks slow momentum, and payment rails limit who they can serve.</p>
+      <img class="corner tl sc" src="a/corner.svg" alt="" style="left:0;top:0"><img class="corner tr sc" src="a/corner.svg" alt="" style="right:0;top:0">
+      <img class="corner bl sc" src="a/corner.svg" alt="" style="left:0;bottom:0"><img class="corner br sc" src="a/corner.svg" alt="" style="right:0;bottom:0">
+    </article>
+  </div>
+</section>
+
+<!-- SOLUTIONS -->
+<section class="sol" id="solutions">
+  <i class="abs vl" style="left:377px;top:0;height:2230px"></i>
+  <i class="abs vl" style="left:1541px;top:0;height:2230px"></i>
+  <i class="hl wide dx" style="left:260px;top:80px;width:1400px"></i>
+  <i class="hl wide dx" style="left:260px;top:433px;width:1400px"></i>
+  <div data-r>
+    <img class="corner tl sc" src="a/corner.svg" alt="" style="left:378px;top:80px"><img class="corner tr sc" src="a/corner.svg" alt="" style="left:1530px;top:80px">
+    <img class="corner bl sc" src="a/corner.svg" alt="" style="left:378px;top:429px"><img class="corner br sc" src="a/corner.svg" alt="" style="left:1530px;top:429px">
+  </div>
+  <span class="tag" data-f>Solutions</span>
+  <h2 data-l><span class="ln"><span>Serving the <span class="grad">financial</span></span></span><span class="ln" style="--k:1"><span><span class="grad">platforms</span> of the future</span></span></h2>
+  <div class="plat" data-r><img src="a/platforms.jpg" alt="Voltage connects payment service providers, neo-banks, exchanges, wallets and iGaming"></div>
+  <i class="hl wide dx" style="left:260px;top:975px;width:1400px"></i>
+  <div class="rows" id="rows">
+    <a class="row" href="#start"><i class="bgon"></i><img class="v" src="a/row-v.svg" alt=""><span class="num"><img src="a/label-line.svg" alt=""><b>01</b></span><h3>Financial exchanges</h3><p class="p14">For exchanges, every second counts and every basis point matters.</p><img class="ic" src="a/ic-wrench.svg" alt=""><span class="link"><span class="roll">Book a call</span><img src="a/arrow-ne.svg" alt=""></span><img class="corner tl" src="a/corner.svg" alt=""><img class="corner tr" src="a/corner.svg" alt=""><img class="corner bl" src="a/corner.svg" alt=""><img class="corner br" src="a/corner.svg" alt=""><i class="hl"></i></a>
+    <a class="row" href="#start"><i class="bgon"></i><img class="v" src="a/row-v.svg" alt=""><span class="num"><img src="a/label-line.svg" alt=""><b>02</b></span><h3>iGaming</h3><p class="p14">Would you rather spend your time neck-deep in your payments integration, or would you rather be designing awesome games?</p><img class="ic" src="a/ic-nodes.svg" alt=""><span class="link"><span class="roll">Book a call</span><img src="a/arrow-ne.svg" alt=""></span><img class="corner tl" src="a/corner.svg" alt=""><img class="corner tr" src="a/corner.svg" alt=""><img class="corner bl" src="a/corner.svg" alt=""><img class="corner br" src="a/corner.svg" alt=""><i class="hl"></i></a>
+    <a class="row" href="#start"><i class="bgon"></i><img class="v" src="a/row-v.svg" alt=""><span class="num"><img src="a/label-line.svg" alt=""><b>03</b></span><h3>Digital wallets</h3><p class="p14">Your users have Bitcoin. Now give them the speed they expect.</p><img class="ic" src="a/ic-shield.svg" alt=""><span class="link"><span class="roll">Book a call</span><img src="a/arrow-ne.svg" alt=""></span><img class="corner tl" src="a/corner.svg" alt=""><img class="corner tr" src="a/corner.svg" alt=""><img class="corner bl" src="a/corner.svg" alt=""><img class="corner br" src="a/corner.svg" alt=""><i class="hl"></i></a>
+    <a class="row" href="#start"><i class="bgon"></i><img class="v" src="a/row-v.svg" alt=""><span class="num"><img src="a/label-line.svg" alt=""><b>04</b></span><h3>Neo-banks</h3><p class="p14">Your customers expect instant payments and global reach. Traditional rails can't deliver that.</p><img class="ic" src="a/ic-chat.svg" alt=""><span class="link"><span class="roll">Book a call</span><img src="a/arrow-ne.svg" alt=""></span><img class="corner tl" src="a/corner.svg" alt=""><img class="corner tr" src="a/corner.svg" alt=""><img class="corner bl" src="a/corner.svg" alt=""><img class="corner br" src="a/corner.svg" alt=""><i class="hl"></i></a>
+    <a class="row on" href="#start"><i class="bgon"></i><img class="v" src="a/row-v.svg" alt=""><span class="num"><img src="a/label-line.svg" alt=""><b>05</b></span><h3>Payment service providers</h3><p class="p14">If you're a financial service provider, let Voltage take the heavy lifting out of running Bitcoin</p><img class="ic" src="a/ic-bolt.svg" alt=""><span class="link"><span class="roll">Book a call</span><img src="a/arrow-ne.svg" alt=""></span><img class="corner tl" src="a/corner.svg" alt=""><img class="corner tr" src="a/corner.svg" alt=""><img class="corner bl" src="a/corner.svg" alt=""><img class="corner br" src="a/corner.svg" alt=""><i class="hl"></i></a>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="feat" id="features">
+  <i class="abs vl" style="left:377px;top:0;height:899px"></i>
+  <i class="abs vl" style="left:1541px;top:0;height:899px"></i>
+  <div data-r>
+    <img class="corner tl sc" src="a/corner.svg" alt="" style="left:378px;top:89px"><img class="corner tr sc" src="a/corner.svg" alt="" style="left:1530px;top:89px">
+    <img class="corner bl sc" src="a/corner.svg" alt="" style="left:378px;top:459px"><img class="corner br sc" src="a/corner.svg" alt="" style="left:1530px;top:459px">
+  </div>
+  <i class="hl wide dx" style="left:260px;top:464px;width:1400px"></i>
+  <i class="hl wide dx" style="left:260px;top:808px;width:1400px"></i>
+  <span class="tag" data-f>Solutions</span>
+  <h2 class="h52" data-l><span class="ln"><span>Everything you</span></span><span class="ln" style="--k:1"><span>need to move</span></span><span class="ln" style="--k:2"><span class="grad">money on Bitcoin</span></span></h2>
+  <p class="p14" data-f>Real-time payments, flexible credit, compliance and global reach — all in one infrastructure.</p>
+  <a class="link" href="#start"><span class="roll">Book a call</span><img src="a/arrow-ne.svg" alt=""></a>
+  <div class="fcs" data-r>
+    <div class="fc f1" style="--k:0"><h3>Real-time Bitcoin payments</h3><img class="i" src="a/ic-time.svg" alt="" width="21" height="21"><p class="p14">Real-time payments on Bitcoin and Lightning</p></div>
+    <div class="fc f2" style="--k:1"><h3>Flexible credit lines</h3><img class="i" src="a/ic-revenue.svg" alt="" width="21.49" height="21.49"><p class="p14">Flexible lines of credit for payments without pre-funding</p></div>
+    <div class="fc f3" style="--k:2"><h3>Compliance by design</h3><img class="i" src="a/ic-knowledge.svg" alt="" width="24" height="22"><p class="p14">SOC 2 Type II &amp; NMLS compliant<br>infrastructure</p></div>
+    <div class="fc f4" style="--k:3"><h3>Scale without the fees</h3><img class="i" src="a/ic-consistency.svg" alt="" width="22" height="17"><p class="p14">Low-fee, high volume transaction<br>architecture</p></div>
+  </div>
+</section>
+
+<!-- ASSETS -->
+<section class="ast" id="assets">
+  <i class="abs vl" style="left:377px;top:0;height:899px"></i>
+  <i class="abs vl" style="left:1541px;top:0;height:899px"></i>
+  <div data-r>
+    <img class="corner tl sc" src="a/corner.svg" alt="" style="left:378px;top:92px"><img class="corner tr sc" src="a/corner.svg" alt="" style="left:1530px;top:92px">
+    <img class="corner bl sc" src="a/corner.svg" alt="" style="left:378px;top:459px"><img class="corner br sc" src="a/corner.svg" alt="" style="left:1530px;top:459px">
+  </div>
+  <i class="hl wide dx" style="left:260px;top:464px;width:1400px"></i>
+  <i class="hl wide dx" style="left:260px;top:807px;width:1400px"></i>
+  <span class="tag" data-f>Assets</span>
+  <h2 class="h52" data-l><span class="ln"><span>Supported assets</span></span><span class="ln" style="--k:1"><span class="grad">and networks</span></span></h2>
+  <p class="p14" data-f>Send and receive BTC, USDT, and USDC, and settle<br>in USD to your bank.</p>
+  <a class="link" href="#start"><span class="roll">Contact Sales</span><img src="a/arrow-ne.svg" alt=""></a>
+  <div class="alist" id="alist">
+    <div class="ar on" data-k="btc"><span class="n">01</span><h3>Bitcoin</h3><p class="p14">BTC over Lightning and On-chain.</p><i class="bar"><i></i></i></div>
+    <div class="ar" data-k="st"><span class="n">02</span><h3>Stablecoins</h3><p class="p14">USDT and USDC on Solana and Ethereum.</p><i class="bar"><i></i></i></div>
+    <div class="ar" data-k="usd"><span class="n">03</span><h3>USD settlement</h3><p class="p14">USD — settles to your bank account.</p><i class="bar"><i></i></i></div>
+  </div>
+  <div class="dia" data-f>
+    <p class="t">Voltage</p><p class="s">Bitcoin · Stablecoins · USD</p>
+    <div class="chips sel" id="chips">
+      <span data-g="btc">BTC</span><span data-g="btc">Lightning</span><span data-g="btc">On-chain</span><span data-g="st">USDT</span><span data-g="st">USDC</span><span data-g="st">Solana</span><span data-g="st">Ethereum</span><span data-g="usd">USD</span>
+    </div>
+    <div class="foot"><span>Settles to your bank account</span><b>USD ↗</b></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="start">
+  <div class="wrap">
+    <i class="glw"></i>
+    <i class="ax dy"></i><i class="ay dx"></i>
+    <svg class="rays" id="rays" viewBox="0 0 1164 860" fill="none" aria-hidden="true">
+      <g stroke="white" stroke-opacity="0.22">
+        <path pathLength="1" style="--k:0" d="M582 372L193 128M197.1 134.7L193 128L200.8 128.8"/>
+        <path pathLength="1" style="--k:1" d="M582 372L850 50M842.8 53.1L850 50L848.2 57.6"/>
+        <path pathLength="1" style="--k:2" d="M582 372L478 233M479.4 240.7L478 233L485 236.5"/>
+        <path pathLength="1" style="--k:3" d="M582 372L842 234M834.2 234.2L842 234L837.5 240.4"/>
+        <path pathLength="1" style="--k:4" d="M582 372L326 533M333.8 532.2L326 533L330.1 526.3"/>
+        <path pathLength="1" style="--k:5" d="M582 372L943 580M938.7 573.5L943 580L935.2 579.5"/>
+        <path pathLength="1" style="--k:6" d="M582 372L342 675M349.1 671.7L342 675L343.6 667.3"/>
+      </g>
+    </svg>
+    <h2 data-l><span class="ln"><span>Millions of payments.</span></span><span class="ln" style="--k:1"><span>Instant settlement.</span></span><span class="ln" style="--k:2"><span class="grad">Zero compromise</span></span></h2>
+    <a class="link go" href="mailto:hello@example.com"><span class="roll">Get Started Now</span><img src="a/arrow-ne.svg" alt="" width="14" height="14" style="width:14px;height:14px"></a>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer class="ftr" id="footer">
+  <i class="hl wide" style="left:0;top:0;width:1920px"></i>
+  <i class="hl wide" style="left:0;top:451px;width:1920px"></i>
+  <i class="abs vl" style="left:377px;top:0;height:535px"></i>
+  <i class="abs vl" style="left:960px;top:0;height:451px"></i>
+  <i class="abs vl" style="left:1541px;top:0;height:535px"></i>
+  <img class="abs flogo" src="a/logo-foot.svg" alt="Voltage">
+  <p class="abs p14 ftxt">Voltage makes it dead simple to scale your business on Bitcoin's Lightning Network, the fastest, most permissionless payments network in the entire world.</p>
+  <a class="link" href="#start"><span class="roll">Contact Sales</span><img src="a/arrow-ne2.svg" alt=""></a>
+  <p class="abs disc">Design concept for a portfolio, not affiliated with or endorsed by Voltage.</p>
+  <div class="fcols">
+    <div class="fcol" style="left:991px"><h4>Navigation</h4>
+      <a href="#industries"><span class="roll">Product*,</span></a><a href="#features"><span class="roll">Credit*,</span></a><a href="#solutions"><span class="roll">Solutions*,</span></a><a href="#features"><span class="roll">Resources*,</span></a><a href="#assets"><span class="roll">Pricing*,</span></a><a href="#assets"><span class="roll">Developers*,</span></a><a href="#start"><span class="roll">Support*,</span></a>
+    </div>
+    <div class="fcol" style="left:1167px"><h4>Social</h4>
+      <a href="#footer"><span class="roll">X*,</span></a><a href="#footer"><span class="roll">LinkedIn*,</span></a><a href="#footer"><span class="roll">YouTube*,</span></a><a href="#footer"><span class="roll">GitHub*,</span></a>
+    </div>
+  </div>
+  <div class="bot"><span>Copyright © 2020 - 2026 Voltage. All rights reserved.</span>
+    <nav><a href="#start">Support</a><a href="#footer">Privacy Policy</a><a href="#footer">Terms of Service</a><a href="#footer">Cookie settings</a></nav></div>
+</footer>
+
+<script src="../a/lenis.min.js"></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const html = document.documentElement;
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const EMB = window.self !== window.top;
+  if (!RM) html.classList.add('mo');
+
+  // fit the 1920 design between 1100 and 1920
+  const fit = () => {
+    const w = document.documentElement.clientWidth;
+    const z = (w >= 1100 && w < 1920) ? w / 1920 : '';
+    document.body.style.zoom = z; $('#hdr').style.zoom = '';
+    const st = $('#stage'); if (st) st.style.setProperty('--cz', w < 1100 ? Math.min(.62, w / 900) : .62);
+  };
+  fit(); addEventListener('resize', fit);
+  const Z = () => parseFloat(document.body.style.zoom) || 1;
+
+  // letter roll: split text into chars
+  $$('.roll').forEach(el => {
+    const t = el.textContent; el.textContent = ''; el.setAttribute('aria-label', t);
+    [...t].forEach((ch, i) => { const s = document.createElement('span'); s.className = 'c'; s.style.setProperty('--i', i); s.textContent = ch; s.setAttribute('aria-hidden', 'true'); el.appendChild(s); });
+  });
+
+  // stagger delays
+  $$('[data-d]').forEach(el => el.style.setProperty('--d', el.dataset.d));
+
+  // smooth scroll (off inside iframes)
+  const lenis = window.Lenis && !EMB && !RM ? new Lenis({ lerp: .1, wheelMultiplier: 1 }) : null;
+  if (lenis) { const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href'); const t = id === '#top' ? document.body : $(id); if (!t) return;
+    e.preventDefault(); html.classList.remove('menu-open');
+    if (lenis) lenis.scrollTo(id === '#top' ? 0 : t, { offset: -62 * Z(), duration: 1.4 });
+    else scrollTo({ top: id === '#top' ? 0 : t.getBoundingClientRect().top + scrollY - 62 * Z(), behavior: RM ? 'auto' : 'smooth' });
+  }));
+  $('#burger').addEventListener('click', () => html.classList.toggle('menu-open'));
+
+  // reveals
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+  const watch = () => $$('[data-l],[data-f],[data-r],.dx,.dy,#rays').filter(el => !el.closest('.hero')).forEach(el => io.observe(el));
+
+  // hero intro after the preloader
+  const heroIn = () => {
+    $$('.hero [data-l],.hero [data-f],.hero .dx,.hero .dy').forEach(el => el.classList.add('in'));
+    $('#deco').classList.add('in'); $('#cards').classList.add('in');
+  };
+  const pre = $('#pre');
+  if (RM) { pre.remove(); heroIn(); watch(); }
+  else {
+    const rays = $('#prerays');
+    [[-152, 460], [-50, 420], [-128, 180], [-28, 300], [148, 300], [30, 420], [128, 380]].forEach(([a, l], k) => {
+      const i = document.createElement('i'); i.style.setProperty('--a', a + 'deg'); i.style.setProperty('--len', l + 'px'); i.style.setProperty('--k', k); rays.appendChild(i);
+    });
+    const cnt = $('#precnt'), bar = $('#prebar'), T = EMB ? 900 : 1500, t0 = performance.now();
+    const step = now => {
+      const p = Math.min(1, (now - t0) / T), e = 1 - Math.pow(1 - p, 3), v = Math.round(e * 100);
+      cnt.textContent = String(v).padStart(3, '0') + '%'; bar.style.setProperty('--p', v + '%');
+      if (p < 1) requestAnimationFrame(step);
+      else { pre.classList.add('out'); setTimeout(heroIn, 250); setTimeout(() => pre.remove(), 1100); watch(); }
+    };
+    requestAnimationFrame(step);
+  }
+
+  // header state
+  const hdr = $('#hdr');
+  const navLinks = $$('#nav a');
+  const secs = ['#top', '#industries', '#solutions', '#features', '#assets', '#start'];
+  const onScroll = () => {
+    hdr.classList.toggle('sc', scrollY > 40);
+    // active nav item
+    let cur = '#top';
+    secs.slice(1).forEach(s => { const el = $(s); if (el && el.getBoundingClientRect().top < innerHeight * .4) cur = s; });
+    navLinks.forEach(a => a.classList.toggle('cur-p', a.getAttribute('href') === cur && a === navLinks.find(x => x.getAttribute('href') === cur)));
+    stackFx(); rowFx();
+  };
+
+  // industries: stacked cards — first card dims while the second slides over it
+  const c1 = $('.icard.c1'), c2 = $('.icard.c2');
+  const stackFx = () => {
+    if (innerWidth < 1100) { c1.style.setProperty('--dim', 0); c1.style.transform = ''; return; }
+    const a = c1.getBoundingClientRect(), b = c2.getBoundingClientRect();
+    const gap = (b.top - a.top) / Z();                 // 476 -> 0 while stacking
+    const p = Math.max(0, Math.min(1, 1 - gap / 476));
+    c1.style.setProperty('--dim', (p * .7).toFixed(3));
+    c1.style.transform = `scale(${(1 - p * .04).toFixed(4)})`;
+  };
+
+  // solutions: the row closest to the reading line becomes active
+  const rows = $$('.row'); let hoverRow = null;
+  rows.forEach(r => { r.addEventListener('pointerenter', () => { hoverRow = r; setRow(r); }); r.addEventListener('pointerleave', () => { hoverRow = null; rowFx(); }); });
+  const setRow = r => rows.forEach(x => x.classList.toggle('on', x === r));
+  const rowFx = () => {
+    if (hoverRow) return;
+    const mid = innerHeight * .5; let best = null, bd = 1e9;
+    rows.forEach(r => { const b = r.getBoundingClientRect(); const d = Math.abs(b.top + b.height / 2 - mid); if (d < bd) { bd = d; best = r; } });
+    const rb = $('#rows').getBoundingClientRect();
+    if (rb.bottom < 0 || rb.top > innerHeight) best = rows[4];
+    if (best) setRow(best);
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // assets: list drives the chips in the diagram
+  const alist = $('#alist'), ars = $$('.ar'), chips = $$('#chips span');
+  let ai = 0, at = 0;
+  const setA = i => {
+    ai = i; ars.forEach((r, k) => { r.classList.remove('on'); void r.offsetWidth; r.classList.toggle('on', k === i); });
+    const g = ars[i].dataset.k; chips.forEach(c => c.classList.toggle('lit', c.dataset.g === g));
+  };
+  ars.forEach((r, k) => {
+    r.addEventListener('pointerenter', () => { alist.classList.add('hold'); if (k !== ai) setA(k); });
+    r.addEventListener('pointerleave', () => alist.classList.remove('hold'));
+    r.addEventListener('click', () => setA(k));
+    r.querySelector('.bar i').addEventListener('animationend', () => { if (!alist.classList.contains('hold')) setA((ai + 1) % ars.length); });
+  });
+  setA(0);
+  if (RM) { /* no auto-advance without motion */ ars.forEach(r => r.querySelector('.bar i').style.animation = 'none'); }
+
+  // hero card: tap to count the next payment
+  let n = 11; $('#front').addEventListener('click', () => { n = n % 28 + 1; $('#cnum').textContent = n + ' / 28'; });
+
+  // pointer-only effects
+  if (matchMedia('(pointer:fine)').matches && !RM) {
+    html.classList.add('hascur');
+    const cur = $('#cur'); let x = -100, y = -100, cx = -100, cy = -100, on = false;
+    addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; if (!on) { on = true; cx = x; cy = y; cur.classList.add('on'); } }, { passive: true });
+    document.addEventListener('pointerleave', () => { on = false; cur.classList.remove('on'); });
+    const loop = () => { cx += (x - cx) * .35; cy += (y - cy) * .35; const z = Z(); cur.style.transform = `translate3d(${cx / z}px,${cy / z}px,0)`; requestAnimationFrame(loop); };
+    loop();
+    $$('a,button,.ar,.card.front').forEach(el => { el.addEventListener('pointerenter', () => cur.classList.add('big')); el.addEventListener('pointerleave', () => cur.classList.remove('big')); });
+
+    // feature cards: light follows the pointer
+    $$('.fc').forEach(c => c.addEventListener('pointermove', e => {
+      const r = c.getBoundingClientRect(); c.style.setProperty('--x', ((e.clientX - r.left) / r.width * 100) + '%'); c.style.setProperty('--y', ((e.clientY - r.top) / r.height * 100) + '%');
+    }));
+    // CTA glow
+    const cta = $('#start');
+    cta.addEventListener('pointermove', e => { const r = cta.getBoundingClientRect(); cta.style.setProperty('--sx', ((e.clientX - r.left) / r.width * 100) + '%'); cta.style.setProperty('--sy', ((e.clientY - r.top) / r.height * 100) + '%'); cta.classList.add('glow'); });
+    cta.addEventListener('pointerleave', () => cta.classList.remove('glow'));
+  }
+})();
+</script>
+</body>
+</html>
